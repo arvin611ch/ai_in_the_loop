@@ -42,6 +42,8 @@ def run_scenario(name, workflow):
             return result
 
         def edit(action, topic_id=1, client='A', expected=200, **data):
+            if action == 'resolve':
+                data.setdefault('source', 'Technical-verification fixture; no participant claim')
             current = next(t for t in call(client=client)['topics'] if t['id'] == topic_id)
             return call(action, client=client, expected=expected,
                         topic=topic_id, version=current['version'], **data)

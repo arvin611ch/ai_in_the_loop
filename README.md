@@ -67,7 +67,7 @@ One shared board per database. No accounts, access control, edit/delete UI, auto
 
 ## CP2
 
-For the checkpoint write-up and deliverable index, start at [cp2/Group15_CP2.md](cp2/Group15_CP2.md). Build the evidence/source ZIP with:
+For the checkpoint write-up and deliverable index, start at [cp2/Group15_CP2.md](cp2/Group15_CP2.md). The final rubric and packaging check is [cp2/FINAL_CHECK.md](cp2/FINAL_CHECK.md). Build the evidence/source ZIP with:
 
 ```sh
 python3 cp2/package_submission.py

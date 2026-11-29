@@ -14,6 +14,10 @@ The submission reports distinguish current verification, earlier snapshots and o
 | [github-audit-current.json](github-audit-current.json) | Retrieved PRs, file lists, review bodies, issues and comments |
 | [github_prs.json](github_prs.json) | Compact PR-status index from the same audit |
 
+Additional pre-merge checks: [#17 Python](pr17-python-tests.txt), [#17 Worker](pr17-worker-tests.txt), [#18 Python](pr18-python-tests.txt), [#18 Worker](pr18-worker-tests.txt). These results belong to the isolated PR heads, not the currently shipped source.
+
+The [fresh-package verification](packaged-verification.json) records tests run from an extracted ZIP and hashes of the tested source files.
+
 ## Historical context
 
 | File | Contents |

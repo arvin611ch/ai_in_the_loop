@@ -29,3 +29,13 @@ Led by: user-requested evidence preparation; human team adoption/review pending.
 ## Submission editing
 
 The write-ups now use a consistent formal voice and a single overview/deliverable index. Repeated limitations are consolidated, factual claims are linked to their evidence, and a current/historical evidence index is included. The ZIP excludes this PR-description draft while retaining the required source, reports and AI-disclosure records. Internal links and the rebuilt archive are checked separately; no runtime code changes were made during copy editing.
+
+
+## Final rubric/package check
+
+Added FINAL_CHECK.md with the exact 100-point allocation and unresolved evidence requirements. The archive now has a root START_HERE.txt and repository.txt, and excludes the PR-description draft. #17/#18 were tested separately and remain explicitly pending, so their test counts/features are not attributed to the shipped implementation. The extra workflow helper supplies a source for forward compatibility with #18. No real-user sessions, steward approvals or team attendance were synthesized.
+
+
+### Latest review response
+
+Arvin's new substantive approvals on #15/#16 are now included in the collaboration audit. His comment's test-count update is handled by keeping shipped main (15/7) separate from isolated #17 (17/8) and stacked #18 (20/10); the pending heads are not represented as merged/deployed. The two-workflow helper supplies the new source field for compatibility with #18. Decision-log additions will be preserved together if later integration produces conflicts. Fresh-extraction checks pass and their source hashes are recorded.

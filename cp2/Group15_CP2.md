@@ -46,7 +46,7 @@ The local service uses Python's standard library and SQLite. The hosted version 
 
 ## 5. Collaboration
 
-GitHub records Arvin's planning and acceptance criteria in issues #8–#10, Xiao's prototype/deployment in PR #11, and Sean's Windows fix and frontend generator in PRs #12/#14. Sean's approval on #11 explains the workflow and references specific fixes. The Week 12 guidelines and PR template are merged, and the decision log includes a prospective steward rotation.
+GitHub records Arvin's planning and acceptance criteria in issues #8–#10, Xiao's prototype/deployment in PR #11, and Sean's Windows fix and frontend generator in PRs #12/#14. Arvin's code PRs #17/#18 remain open; his substantive approvals on #15/#16 are now recorded. Sean's approval on #11 explains the workflow and references specific fixes. The Week 12 guidelines and PR template are merged, and the decision log includes a prospective steward rotation.
 
 [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) maps each contribution, review and issue to the relevant criterion. The available evidence does not yet establish two substantive code PRs and two substantive steward approvals for every member, or completed four-member walking-skeleton and merge-day sessions.
 
@@ -65,6 +65,8 @@ The product has no runtime AI interaction. People write the explanations, check 
 | Decisions and collaboration evidence | Root `DECISIONS.md`, [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) |
 | Evidence files | [evidence/README.md](evidence/README.md) |
 | Repository link | [repository.txt](repository.txt) |
+
+The [final-check checklist](FINAL_CHECK.md) maps every rubric category to evidence and open gaps. Arvin’s new #17/#18 are tested separately but are not merged or included in the deployed feature set described above.
 
 The remaining work is to document two outside-group trials, complete the four-member team-session and individual contribution/review evidence, and finish the human disposition and full transcript record required by the team's AI policy. The [user-testing protocol](USER_TEST_PROTOCOL.md) is included for those sessions.
 

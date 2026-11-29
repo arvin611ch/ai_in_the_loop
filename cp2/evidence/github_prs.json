@@ -106,5 +106,32 @@
     "merged_at": null,
     "author": "Sean-Fang178",
     "head": "sean/steward-rotation-followup"
+  },
+  {
+    "number": 16,
+    "title": "Update CP2 evaluation and collaboration evidence from the live board and GitHub",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16",
+    "state": "OPEN",
+    "merged_at": null,
+    "author": "xiao-0001",
+    "head": "xiao/cp2-evidence-update"
+  },
+  {
+    "number": 17,
+    "title": "Show what each topic still needs before the guide can be published",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17",
+    "state": "OPEN",
+    "merged_at": null,
+    "author": "arvin611ch",
+    "head": "arvin/publish-blockers"
+  },
+  {
+    "number": 18,
+    "title": "Require a source (\u53c3\u8003\u4f9d\u64da) when an owner confirms a resolution",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18",
+    "state": "OPEN",
+    "merged_at": null,
+    "author": "arvin611ch",
+    "head": "arvin/resolution-source"
   }
 ]

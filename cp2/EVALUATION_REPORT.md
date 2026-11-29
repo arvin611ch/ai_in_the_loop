@@ -17,7 +17,7 @@ CP1 defines the minimum comparison as two complete group sessions with at least 
 | Live-board snapshot | 3 agreed topics and 3 published guide versions | No verified participant context or task timing |
 | Teammate reports in issues #8/#9 | Fresh-clone setup and API workflow on Windows 11/Python 3.13.11; 15 tests passed | Reported by a project member |
 
-Commands and raw results are linked from [TECHNICAL_VERIFICATION.md](TECHNICAL_VERIFICATION.md). [BOARD_OBSERVATIONS.md](BOARD_OBSERVATIONS.md) documents the live snapshot, and [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) covers the collaboration audit.
+Commands and raw results are linked from [TECHNICAL_VERIFICATION.md](TECHNICAL_VERIFICATION.md). [BOARD_OBSERVATIONS.md](BOARD_OBSERVATIONS.md) documents the live snapshot, and [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) covers the collaboration audit, including the latest substantive approvals on #15/#16.
 
 ## Findings
 

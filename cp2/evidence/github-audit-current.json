@@ -1,5 +1,5 @@
 {
-  "retrieved_at_utc": "2026-11-29T14:09:32.037250+00:00",
+  "retrieved_at_utc": "2026-11-29T14:42:42.332359+00:00",
   "data": {
     "repository": {
       "nameWithOwner": "arvin611ch/ai_in_the_loop",
@@ -766,7 +766,7 @@
             "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15",
             "state": "OPEN",
             "createdAt": "2026-11-29T10:08:15Z",
-            "updatedAt": "2026-11-29T10:10:54Z",
+            "updatedAt": "2026-11-29T14:31:33Z",
             "mergedAt": null,
             "author": {
               "login": "Sean-Fang178"
@@ -793,8 +793,287 @@
                   "body": "AI-assisted review comment (OpenAI Codex / GPT-6), not a human approval or acceptance of the proposed schedule.\n\nThis responds to the substance of the #13 comments: the dated handover template makes the evidence auditable, the alternate column avoids assigning someone to review their own PR, and the second round acknowledges CP1's two-turn commitment. Appending an amendment instead of rewriting the merged record also preserves the history.\n\nTwo points still need to be resolved in the actual proposal:\n\n1. CP3's date is already published: **December 14, by the start of class**, not an unknown date. Source: https://csic30216-fall26.denniswang.net/project/cp3/. The table currently schedules the second turns after that deadline, through January 17; even part of the first round is after CP3. Please put a concrete shorter rotation ending before the CP3 deadline into the table now, or explicitly propose and obtain agreement on a changed CP1 commitment. “If CP3 falls before…” does not make the current table satisfy the deadline. I am not selecting periods on behalf of members who have not confirmed availability.\n2. #13 said the order would take effect only after the other three members approved. This amendment says “once another member approves.” That changes the agreement threshold as well as the schedule. Please preserve the original requirement, or call out and obtain explicit agreement for changing it; one PR approval should not implicitly be treated as all members accepting their assigned weeks.\n\n簡惟捷's handle remains honestly marked pending. No software tests are necessary for this documentation-only diff. These comments do not count as a member's personal agreement, a completed steward turn, or evidence of a pre-deadline CP2 rotation.\n",
                   "submittedAt": "2026-11-29T10:10:54Z",
                   "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15#pullrequestreview-6102416766"
+                },
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "APPROVED",
+                  "body": "這個 PR 把 steward 輪值加上第二輪，讓每人當兩次，並加了交接紀錄範本和 alternate 欄位（steward 自己開的 PR 由 alternate 審）。\n\n1. CP2 規定截止前每人至少當過一次 steward，但表上 xiao、Sean、簡惟捷的第一輪都從 11-30 開始，在 CP2 截止之後。這張表本身無法讓三人達到 CP2 這條，CP2 報告要照實寫。\n2. 表上把我 09-21～11-29 算第一輪，但這段期間 #11–#14 是 xiao 和 Sean 合併的，不是我。建議在這筆紀錄補一句說明。\n3. CP3 是 12-14，前面每人要當滿兩次，但第二輪排到 1 月。建議合併後再開一個 PR，把週期縮成兩天一輪，在 12-13 前跑完兩輪。\n\n這三點都可以後續處理，先合併當輪值起點。\n\n（審查重點由 Claude Code 協助整理，我讀過並同意。）\n",
+                  "submittedAt": "2026-11-29T14:31:33Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15#pullrequestreview-6103308778"
                 }
               ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 16,
+            "title": "Update CP2 evaluation and collaboration evidence from the live board and GitHub",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16",
+            "state": "OPEN",
+            "createdAt": "2026-11-29T14:10:17Z",
+            "updatedAt": "2026-11-29T14:31:34Z",
+            "mergedAt": null,
+            "author": {
+              "login": "xiao-0001"
+            },
+            "mergedBy": null,
+            "baseRefName": "main",
+            "headRefName": "xiao/cp2-evidence-update",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 13,
+                  "deletions": 0
+                },
+                {
+                  "path": "README.md",
+                  "additions": 3,
+                  "deletions": 3
+                },
+                {
+                  "path": "cp2/BOARD_OBSERVATIONS.md",
+                  "additions": 27,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/DESIGN_RATIONALE.md",
+                  "additions": 22,
+                  "deletions": 18
+                },
+                {
+                  "path": "cp2/EVALUATION_REPORT.md",
+                  "additions": 26,
+                  "deletions": 19
+                },
+                {
+                  "path": "cp2/Group15_CP2.md",
+                  "additions": 58,
+                  "deletions": 34
+                },
+                {
+                  "path": "cp2/PR_DESCRIPTION.md",
+                  "additions": 16,
+                  "deletions": 18
+                },
+                {
+                  "path": "cp2/TEAM_EVIDENCE.md",
+                  "additions": 36,
+                  "deletions": 23
+                },
+                {
+                  "path": "cp2/TECHNICAL_VERIFICATION.md",
+                  "additions": 31,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/USER_TEST_PROTOCOL.md",
+                  "additions": 29,
+                  "deletions": 21
+                },
+                {
+                  "path": "cp2/evidence/README.md",
+                  "additions": 25,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/automated-tests-current.txt",
+                  "additions": 25,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/board-snapshot.json",
+                  "additions": 117,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/content-check.json",
+                  "additions": 13,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/github-audit-current.json",
+                  "additions": 883,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/github_prs.json",
+                  "additions": 84,
+                  "deletions": 53
+                },
+                {
+                  "path": "cp2/evidence/technical-workflows.json",
+                  "additions": 335,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/worker-tests-current.txt",
+                  "additions": 15,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/package_submission.py",
+                  "additions": 3,
+                  "deletions": 2
+                },
+                {
+                  "path": "cp2/verify_workflows.py",
+                  "additions": 118,
+                  "deletions": 0
+                },
+                {
+                  "path": "prompt_logs/2026-11-29-cp2.md",
+                  "additions": 14,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "APPROVED",
+                  "body": "這個 PR 把 CP2 報告更新成 main 現在的狀態：補上線上看板快照、PR 與 issue 審查紀錄、兩個 HTTP 流程檢查，並讓打包的 zip 一併放入 CP1 文件。\n\n1. `cp2/Group15_CP2.md` 第 4 節和 `cp2/TECHNICAL_VERIFICATION.md` 第 7–8 行寫 Python 15 個、Worker 7 個測試。#17、#18 合併後是 20 和 10，`cp2/evidence/` 的測試紀錄要重跑再打包。\n2. 第 5 節協作只列我的 issue #8–#10，#17、#18 合併後請補上。\n3. 這個 PR 和 #15、#17 都在 DECISIONS.md 最後加段落，後合併的會衝突，兩段都保留。\n\n這些都不擋合併。\n\n（審查重點由 Claude Code 協助整理，我讀過並同意。）\n",
+                  "submittedAt": "2026-11-29T14:31:34Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16#pullrequestreview-6103308876"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 17,
+            "title": "Show what each topic still needs before the guide can be published",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17",
+            "state": "OPEN",
+            "createdAt": "2026-11-29T14:19:29Z",
+            "updatedAt": "2026-11-29T14:19:29Z",
+            "mergedAt": null,
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": null,
+            "baseRefName": "main",
+            "headRefName": "arvin/publish-blockers",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 6,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/index.html",
+                  "additions": 8,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/server.py",
+                  "additions": 19,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/tests/board.test.mjs",
+                  "additions": 12,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/worker/index.js",
+                  "additions": 11,
+                  "deletions": 1
+                },
+                {
+                  "path": "deployment/pages/index.html",
+                  "additions": 8,
+                  "deletions": 0
+                },
+                {
+                  "path": "prompt_logs/2026-11-29-arvin-cp2-code.md",
+                  "additions": 21,
+                  "deletions": 0
+                },
+                {
+                  "path": "tests/test_board.py",
+                  "additions": 27,
+                  "deletions": 1
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": []
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 18,
+            "title": "Require a source (參考依據) when an owner confirms a resolution",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18",
+            "state": "OPEN",
+            "createdAt": "2026-11-29T14:19:32Z",
+            "updatedAt": "2026-11-29T14:19:32Z",
+            "mergedAt": null,
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": null,
+            "baseRefName": "main",
+            "headRefName": "arvin/resolution-source",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 12,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/index.html",
+                  "additions": 11,
+                  "deletions": 3
+                },
+                {
+                  "path": "app/server.py",
+                  "additions": 30,
+                  "deletions": 5
+                },
+                {
+                  "path": "deployment/backend/tests/board.test.mjs",
+                  "additions": 29,
+                  "deletions": 4
+                },
+                {
+                  "path": "deployment/backend/worker/index.js",
+                  "additions": 17,
+                  "deletions": 5
+                },
+                {
+                  "path": "deployment/pages/index.html",
+                  "additions": 11,
+                  "deletions": 3
+                },
+                {
+                  "path": "prompt_logs/2026-11-29-arvin-cp2-code.md",
+                  "additions": 21,
+                  "deletions": 0
+                },
+                {
+                  "path": "tests/test_board.py",
+                  "additions": 65,
+                  "deletions": 4
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": []
             },
             "comments": {
               "nodes": []

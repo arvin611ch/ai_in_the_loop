@@ -1,0 +1,42 @@
+{
+  "recorded_at_utc": "2026-11-29 14:43:33 UTC",
+  "method": "Fresh extraction of Group15_CP2.zip; software checks, not a human usability study",
+  "tested_archive_entries": 55,
+  "source_hashes_sha256": {
+    "Group15_CP2/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Group15_CP2/app/index.html": "1a5316351a05a2faa990e7ae97bfd5013f3f7ed6d94e40a51c31ce1ebdf06f99",
+    "Group15_CP2/app/server.py": "2c4c087ae4ed0a2fda81872379d724f1fd918789b8acb839a0575e44c00f7d9a",
+    "Group15_CP2/cp2/package_submission.py": "75649ebaa4fb0a10ec42213babde178c04eb1c6a4df342eb416a8e7474c9d093",
+    "Group15_CP2/cp2/verify_workflows.py": "e683827174e59ad547ee6a84fa5ff05f9b1223fcb32150dc2d915673e472f236",
+    "Group15_CP2/deployment/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Group15_CP2/deployment/backend/.openai/hosting.json": "136753765ce10f188be324f338e8f3c43deaf26c50f88acbf0c4c06541e297e5",
+    "Group15_CP2/deployment/backend/drizzle/0000_study_board.sql": "e3148bc6b6af9b686088996c41524356ee5944b6d2485c1edb22555d714c9204",
+    "Group15_CP2/deployment/backend/drizzle/meta/_journal.json": "f280242214dc7a8afa5fdb860bcbb09d3c1eba639ddc0385f260123f128f9e87",
+    "Group15_CP2/deployment/backend/package.json": "153db7d3fe9d3c5c9d7628f1529f494ea91b186f881134ee02a3f30decac812e",
+    "Group15_CP2/deployment/backend/scripts/build.mjs": "9a62851859c9dffa6c3f178c8f7ebed98f0b75ebec8d0d31d128068fb70b332c",
+    "Group15_CP2/deployment/backend/tests/board.test.mjs": "51a6144a0f8c1fbc747858a62eb53263049a7c2409bc81644e94590e6112e16d",
+    "Group15_CP2/deployment/backend/worker/index.js": "e6318bca2286b06df30c32039ace21efc2c51c90ae064cf54e39904516d42726",
+    "Group15_CP2/deployment/pages/index.html": "76870f6ff3fdac325fbd5fe4247bcb6a8b6855083c313a18c3b899a01b4518f5",
+    "Group15_CP2/deployment/sync_pages.py": "cf95a7c363405c043571a9dbab204a7fb792088ad02da964930e0ecff89397a1",
+    "Group15_CP2/tests/test_board.py": "0bee3b7e498f3c692cd0d40616a0954a19f7adaf4df69f923eec6adef5f58ad1",
+    "Group15_CP2/tests/test_pages_sync.py": "8c97877952ad1839e3184f19c89baadbd54c3537d8a471fef3b9e1433ab0281d"
+  },
+  "commands": [
+    {
+      "name": "python",
+      "exit_code": 0,
+      "output": "test_blank_names_rejected (test_board.BoardTests.test_blank_names_rejected) ... ok\ntest_concurrent_updates_do_not_silently_overwrite (test_board.BoardTests.test_concurrent_updates_do_not_silently_overwrite) ... ok\ntest_dispute_overrides_confidence (test_board.BoardTests.test_dispute_overrides_confidence) ... ok\ntest_empty_topic_is_uncovered (test_board.BoardTests.test_empty_topic_is_uncovered) ... ok\ntest_high_confidence_does_not_automatically_agree (test_board.BoardTests.test_high_confidence_does_not_automatically_agree) ... ok\ntest_invalid_note_rolls_back (test_board.BoardTests.test_invalid_note_rolls_back) ... ok\ntest_low_confidence_visible (test_board.BoardTests.test_low_confidence_visible) ... ok\ntest_only_assigned_contributor_can_resolve (test_board.BoardTests.test_only_assigned_contributor_can_resolve) ... ok\ntest_persistent_after_reopen (test_board.BoardTests.test_persistent_after_reopen) ... ok\ntest_publish_blocked_for_uncovered_and_empty_board (test_board.BoardTests.test_publish_blocked_for_uncovered_and_empty_board) ... ok\ntest_publishing_snapshot_and_reopening (test_board.BoardTests.test_publishing_snapshot_and_reopening) ... ok\ntest_single_person_cannot_resolve (test_board.BoardTests.test_single_person_cannot_resolve) ... ok\ntest_topic_id_rejects_booleans_and_non_integer_types (test_board.BoardTests.test_topic_id_rejects_booleans_and_non_integer_types) ... ok\ntest_two_http_clients_share_state (test_board.BoardTests.test_two_http_clients_share_state) ... 127.0.0.1 - - [29/Nov/2026 22:42:53] \"POST /api/notes HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"POST /api/notes HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"GET /api/board HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"POST /api/topics HTTP/1.1\" 400 -\nok\ntest_pages_frontend_matches_app_frontend (test_pages_sync.PagesSyncTests.test_pages_frontend_matches_app_frontend) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.549s\n\nOK\n"
+    },
+    {
+      "name": "worker",
+      "exit_code": 0,
+      "output": "✔ confidence and dispute states never auto-agree (0.443583ms)\n✔ owner and two distinct note authors required (0.145541ms)\n✔ publication snapshot survives reopened discussion (3.258791ms)\n✔ stale writes, blank fields and invalid data rejected (0.095333ms)\n✔ separate HTTP clients share persistent state (23.043ms)\n✔ concurrent HTTP topic creates are retained through CAS retry (0.486917ms)\n✔ CORS preflight, malformed body and unknown paths (0.387ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 85.198542\n"
+    },
+    {
+      "name": "workflows",
+      "exit_code": 0,
+      "output": "/private/tmp/cp2-final-extracted-grrie6ym/Group15_CP2/cp2/evidence/technical-workflows.json: 2 technical scenarios passed\n"
+    }
+  ],
+  "note": "The final ZIP adds this verification record. Its runtime/tooling source is checked against the source hashes above."
+}
