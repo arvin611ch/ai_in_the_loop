@@ -73,3 +73,20 @@ Synchronized the CP2 branch with main after PR #7 merged, preserving the Week 12
 The external review found a Windows locale crash and supplied PR #12 against this branch. That PR was inspected and its 13-test suite passed in a separate macOS/Python 3.14.7 checkout with default-encoding warnings enabled; the reviewer's Windows 3.13.11 result is separately attributed to them. PR #12 remains for human approval/integration rather than an AI-authored approval.
 
 The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally for E3 instead of keeping a stale committed artifact. Python now rejects boolean and other non-integer topic IDs before binding SQLite, with a regression test covering all three topic-edit actions. Frontend generation remains a nonblocking follow-up. These are implementation changes, not a human steward approval.
+
+## 2026-11-29 — Code steward rotation (proposal, needs team approval on this PR)
+**What:** The code steward rotates weekly. Each steward is responsible for the 24-hour review fallback and for the final merge call under `AI_USAGE_GUIDELINES.md` §3.
+
+| Period | Code steward |
+|---|---|
+| 2026-09-21 – 2026-11-29 | C.W. Arvin Chiang (`arvin611ch`), initial steward |
+| 2026-11-30 – 2026-12-06 | 蕭群恩 (`xiao-0001`) |
+| 2026-12-07 – 2026-12-13 | 王祥麟 (`Sean-Fang178`) |
+| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle to confirm) |
+| 2026-12-21 – CP3 | C.W. Arvin Chiang (`arvin611ch`) |
+
+**Handover:** On the first day of each period the outgoing steward posts the open PRs in the LINE group, and the incoming steward replies to confirm. A swap between two members is allowed; record it here as a new entry.
+**Why:** Issue #10. Only the initial steward was ever recorded, while PRs #2, #3 and #5 were merged by other members with no recorded steward change. CP1 §1 says that everyone serves as steward, and CP2 asks for each of us to be named here at least once. Arvin goes last because he has already served.
+**Note:** This entry was written on the CP2 due date. It does not claim that any rotation happened before 2026-11-29.
+**Alternative rejected:** Rotating by checkpoint. With three checkpoints and four people, one member would never serve.
+**Led by:** 王祥麟 (proposal). The order takes effect only once the other three members approve this PR.
