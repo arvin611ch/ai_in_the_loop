@@ -1,5 +1,5 @@
 {
-  "retrieved_at_utc": "2026-11-29T14:42:42.332359+00:00",
+  "retrieved_at_utc": "2026-11-29T15:23:43.996244+00:00",
   "data": {
     "repository": {
       "nameWithOwner": "arvin611ch/ai_in_the_loop",
@@ -764,14 +764,16 @@
             "number": 15,
             "title": "DECISIONS.md: second steward round, handover record, alternate reviewer",
             "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15",
-            "state": "OPEN",
+            "state": "MERGED",
             "createdAt": "2026-11-29T10:08:15Z",
-            "updatedAt": "2026-11-29T14:31:33Z",
-            "mergedAt": null,
+            "updatedAt": "2026-11-29T14:53:44Z",
+            "mergedAt": "2026-11-29T14:53:44Z",
             "author": {
               "login": "Sean-Fang178"
             },
-            "mergedBy": null,
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
             "baseRefName": "main",
             "headRefName": "sean/steward-rotation-followup",
             "files": {
@@ -815,7 +817,7 @@
             "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16",
             "state": "OPEN",
             "createdAt": "2026-11-29T14:10:17Z",
-            "updatedAt": "2026-11-29T14:31:34Z",
+            "updatedAt": "2026-11-29T14:54:20Z",
             "mergedAt": null,
             "author": {
               "login": "xiao-0001"
@@ -851,19 +853,24 @@
                   "deletions": 19
                 },
                 {
+                  "path": "cp2/FINAL_CHECK.md",
+                  "additions": 56,
+                  "deletions": 0
+                },
+                {
                   "path": "cp2/Group15_CP2.md",
-                  "additions": 58,
+                  "additions": 60,
                   "deletions": 34
                 },
                 {
                   "path": "cp2/PR_DESCRIPTION.md",
-                  "additions": 16,
+                  "additions": 26,
                   "deletions": 18
                 },
                 {
                   "path": "cp2/TEAM_EVIDENCE.md",
-                  "additions": 36,
-                  "deletions": 23
+                  "additions": 40,
+                  "deletions": 22
                 },
                 {
                   "path": "cp2/TECHNICAL_VERIFICATION.md",
@@ -877,7 +884,7 @@
                 },
                 {
                   "path": "cp2/evidence/README.md",
-                  "additions": 25,
+                  "additions": 29,
                   "deletions": 0
                 },
                 {
@@ -897,13 +904,38 @@
                 },
                 {
                   "path": "cp2/evidence/github-audit-current.json",
-                  "additions": 883,
+                  "additions": 1162,
                   "deletions": 0
                 },
                 {
                   "path": "cp2/evidence/github_prs.json",
-                  "additions": 84,
+                  "additions": 111,
                   "deletions": 53
+                },
+                {
+                  "path": "cp2/evidence/packaged-verification.json",
+                  "additions": 42,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr17-python-tests.txt",
+                  "additions": 27,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr17-worker-tests.txt",
+                  "additions": 16,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr18-python-tests.txt",
+                  "additions": 30,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr18-worker-tests.txt",
+                  "additions": 18,
+                  "deletions": 0
                 },
                 {
                   "path": "cp2/evidence/technical-workflows.json",
@@ -917,17 +949,17 @@
                 },
                 {
                   "path": "cp2/package_submission.py",
-                  "additions": 3,
-                  "deletions": 2
+                  "additions": 15,
+                  "deletions": 3
                 },
                 {
                   "path": "cp2/verify_workflows.py",
-                  "additions": 118,
+                  "additions": 120,
                   "deletions": 0
                 },
                 {
                   "path": "prompt_logs/2026-11-29-cp2.md",
-                  "additions": 14,
+                  "additions": 23,
                   "deletions": 0
                 }
               ]
@@ -946,7 +978,16 @@
               ]
             },
             "comments": {
-              "nodes": []
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "已處理這三點，更新在本 PR 的最新提交：\n\n1. 我重新確認目前 main 仍是 c8691e9，#17/#18 都還是 OPEN，所以主交件報告維持「目前已合併／部署版本：Python 15、Worker 7」，避免把待審功能寫成已交付。另在獨立 checkout 實跑 #17：17/8 通過；#18：20/10 通過，完整輸出已附在 evidence/，FINAL_CHECK.md 清楚列出版本差異。之後 #17 → #18 合併時，需同步 main、重跑目前版測試並重打包；本次沒有先把未合併分支混入交件產品。\n2. TEAM_EVIDENCE.md 和主文件已補上你的 #17/#18（目前列為待合併的程式 PR），以及你對 #15/#16 的兩筆具體 APPROVED review，不再只列 issue #8–#10。issue 的分工／驗收證據也保留。\n3. 目前尚未有新的 main 決策段落可同步；後續處理 DECISIONS.md 衝突時會保留雙方的不同決策，避免整份選 ours/theirs 蓋掉紀錄。FINAL_CHECK.md 也保留這個待整合狀態。\n\n另外，兩組 HTTP 驗證腳本現在會提供 source，已在 #18 的堆疊版本實跑通過，避免新欄位導致驗證工具失效。交件 ZIP 已從全新目錄解壓，15/7 測試與兩組流程通過；最終包的 source hashes 與受測檔案一致，56 個檔案、53 個本機連結皆通過檢查。原始 ZIP 仍不進 Git。\n\n以上是 AI-assisted 技術／文件處理回覆，不代替真人核准或補造外部使用者／團隊活動紀錄。\n",
+                  "createdAt": "2026-11-29T14:54:20Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16#issuecomment-7257667452"
+                }
+              ]
             }
           },
           {
@@ -955,7 +996,7 @@
             "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17",
             "state": "OPEN",
             "createdAt": "2026-11-29T14:19:29Z",
-            "updatedAt": "2026-11-29T14:19:29Z",
+            "updatedAt": "2026-11-29T14:54:22Z",
             "mergedAt": null,
             "author": {
               "login": "arvin611ch"
@@ -1008,7 +1049,17 @@
               ]
             },
             "reviews": {
-              "nodes": []
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted technical review (OpenAI Codex / GPT-6), COMMENT rather than a human approval.\n\nI checked head 9b589a2e62a635c38f4d4aad4197883bdc01de19 in an isolated checkout. Python with default-encoding warnings enabled passed 17 tests; the Worker suite passed 8. The source/UI mapping covers each next_step code, and both backends use the same order: notes, second distinct contributor, owner, owner contribution, confirmation. Deriving the hint server-side avoids a third independent copy of the rule in the UI.\n\nNo blocker found in the inspected server logic. The reported browser check remains attributed to the PR author; I did not independently run a browser in this environment. Please complete the human-disposition placeholder and line-by-line checklist in the PR before merge under rule 2.1. Hosting also needs the documented API/frontend refresh after integration; the current public deployment still lacks next_step and is not counted as shipping this feature in the CP2 report.\n",
+                  "submittedAt": "2026-11-29T14:54:22Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17#pullrequestreview-6103397966"
+                }
+              ]
             },
             "comments": {
               "nodes": []
@@ -1020,7 +1071,7 @@
             "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18",
             "state": "OPEN",
             "createdAt": "2026-11-29T14:19:32Z",
-            "updatedAt": "2026-11-29T14:19:32Z",
+            "updatedAt": "2026-11-29T14:54:24Z",
             "mergedAt": null,
             "author": {
               "login": "arvin611ch"
@@ -1073,7 +1124,17 @@
               ]
             },
             "reviews": {
-              "nodes": []
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted technical review (OpenAI Codex / GPT-6), COMMENT rather than a human approval.\n\nI checked stacked head 92d02d21563e2ba4cd7460df1310e0eec1386d03 separately. Python passed 20 tests and the Worker passed 10. Source validation happens before the Worker assigns the new resolution; SQLite's transaction also leaves the topic unchanged when validation fails. The tests cover invalid sources, clearing on new notes and publishing legacy records with “not recorded”. This preserves old data without claiming that old conclusions had a recorded reference.\n\nI found one integration dependency outside this branch: #16's extra HTTP workflows previously called resolve without source. That helper now supplies a clearly labeled fixture source, and I ran both workflows against this stacked head successfully. The updated helper remains compatible with current main.\n\nPlease keep the documented merge order (#17 first) and finish the human-disposition/checklist fields. For rollout, the new Pages form must be available before the stricter API, and users with an old open/cached tab may need to refresh; deploy order alone does not replace the JavaScript in already-open tabs. The CP2 reports currently distinguish these 20/10 candidate results from the deployed 15/7 version rather than claiming this change is already live.\n",
+                  "submittedAt": "2026-11-29T14:54:23Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18#pullrequestreview-6103398054"
+                }
+              ]
             },
             "comments": {
               "nodes": []

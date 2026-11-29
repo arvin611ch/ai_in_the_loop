@@ -91,6 +91,31 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Alternative rejected:** Rotating by checkpoint. With three checkpoints and four people, one member would never serve.
 **Led by:** 王祥麟 (proposal). The order takes effect only once the other three members approve this PR.
 
+## 2026-11-29 — Steward rotation: second round, handover record and alternate reviewer
+**What:** Amends the rotation entry above in response to the review on PR #13.
+
+| Period | Code steward | Alternate (reviews the steward's own PRs) |
+|---|---|---|
+| 2026-11-30 – 2026-12-06 | 蕭群恩 (`xiao-0001`) | 王祥麟 |
+| 2026-12-07 – 2026-12-13 | 王祥麟 (`Sean-Fang178`) | 簡惟捷 |
+| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle pending) | C.W. Arvin Chiang |
+| 2026-12-21 – 2026-12-27 | C.W. Arvin Chiang (`arvin611ch`) | 蕭群恩 |
+| 2026-12-28 – 2027-01-03 | 蕭群恩 | 王祥麟 |
+| 2027-01-04 – 2027-01-10 | 王祥麟 | 簡惟捷 |
+| 2027-01-11 – 2027-01-17 | 簡惟捷 | C.W. Arvin Chiang |
+
+**Handover record:** At each handover the incoming steward adds a dated entry here, using the template below. The outgoing steward's LINE post is no longer the only record.
+
+```
+## YYYY-MM-DD — Steward handover: <outgoing> → <incoming>
+**Open PRs:** #n, #m (or "none")
+**Acknowledged by incoming steward:** yes, YYYY-MM-DD
+```
+
+**Why:** CP1 §1 says everyone serves as steward at least twice, and the first table gave three of us only one turn. With a second round, everyone serves twice by 2027-01-17. Arvin's initial term (2026-09-21 – 2026-11-29) counts as his first turn. If CP3 falls before 2027-01-17, the team shortens the remaining periods in a new entry instead of dropping anyone's turn. The alternate column closes the review gap when the steward opens a PR.
+**Alternative rejected:** Amending the charter down to one turn each. That would quietly weaken a CP1 commitment.
+**Led by:** 王祥麟 (proposal). Takes effect once another member approves this PR.
+
 
 ## 2026-11-29 — CP2 evidence reconciliation
 
@@ -103,3 +128,12 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Content finding:** A stored LEFT JOIN explanation needs qualification for non-null-rejecting WHERE predicates. A SQLite counterexample was recorded without modifying live notes. The tool does not validate subject-matter correctness.
 
 **Packaging:** Include CP1 files so referenced context links also work in the submission ZIP; keep the generated ZIP ignored/untracked and rebuild immediately before submission. This entry records technical preparation, not human steward approval.
+
+
+## 2026-11-29 — Confirmed participant and team-session records
+
+**Additional evidence:** The project owner confirmed that the board labels Sean/Sean-2 refer to one real external participant and Musk to a second real external participant. Four-member project discussions took place on 21/22 November, and all four participated in merge day on 29 November. The exact confirmation is retained in cp2/evidence/member-confirmations.md.
+
+**Documentation:** cp2/USER_TRIAL_RECORDS.md maps the individuals to their saved contributions without counting aliases as people. cp2/TEAM_SESSIONS.md combines the reported attendance/dates with the GitHub integration sequence, checks and known limitations. The record is retrospective; unlogged session timings, verbatim agendas and coding roles are not invented.
+
+**Integration:** Synchronized main's merged #15 into #16. Both the rotation amendment and CP2 evidence entries were retained in DECISIONS.md when resolving the append conflict, addressing Arvin's review comment. This is a factual documentation/integration record, not a claim that all per-person code/review minimums have been met.

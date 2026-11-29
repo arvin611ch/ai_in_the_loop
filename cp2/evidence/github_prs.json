@@ -102,8 +102,8 @@
     "number": 15,
     "title": "DECISIONS.md: second steward round, handover record, alternate reviewer",
     "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15",
-    "state": "OPEN",
-    "merged_at": null,
+    "state": "MERGED",
+    "merged_at": "2026-11-29T14:53:44Z",
     "author": "Sean-Fang178",
     "head": "sean/steward-rotation-followup"
   },

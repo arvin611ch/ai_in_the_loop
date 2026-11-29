@@ -17,7 +17,7 @@ Refresh and copy-edit the CP2 submission with the actual merged-main state, stor
 
 ## Risks and alternatives
 
-The board snapshot proves stored state, not unique external participants, task duration or successful downloads. Issue ownership is documented as planning/coordination, not reassigned code authorship. The two required outside-group sessions, all-four team sessions and per-person rubric minimums are still not established. A reproducible content check also identifies an overgeneralized LEFT JOIN statement in the existing guide; this audit did not modify any live notes.
+The board snapshot proves stored state; the owner has now separately confirmed two real external participants, the alias mapping and all-four team attendance on 11/21, 11/22 and merge day 11/29. Individual trial and team-session records have been added with that provenance. Timing, controlled-comparison measures and complete per-person code/steward minimums remain limited. Issue ownership is documented as coordination, not reassigned code authorship. A reproducible content check also identifies an overgeneralized LEFT JOIN statement in the existing guide; this audit did not modify any live notes.
 
 ## Decision
 Decision: retain source snapshots and distinguish measured technical outcomes from human evaluation/collaboration claims.
@@ -38,4 +38,9 @@ Added FINAL_CHECK.md with the exact 100-point allocation and unresolved evidence
 
 ### Latest review response
 
-Arvin's new substantive approvals on #15/#16 are now included in the collaboration audit. His comment's test-count update is handled by keeping shipped main (15/7) separate from isolated #17 (17/8) and stacked #18 (20/10); the pending heads are not represented as merged/deployed. The two-workflow helper supplies the new source field for compatibility with #18. Decision-log additions will be preserved together if later integration produces conflicts. Fresh-extraction checks pass and their source hashes are recorded.
+Arvin's new substantive approvals on #15/#16 are now included in the collaboration audit. His comment's test-count update is handled by keeping shipped main (15/7) separate from isolated #17 (17/8) and stacked #18 (20/10); the pending heads are not represented as merged/deployed. The two-workflow helper supplies the new source field for compatibility with #18. Main’s merged #15 was synchronized into this branch; the decision-log append conflict was resolved by retaining both entries. Fresh-extraction checks pass and their source hashes are recorded.
+
+
+### Confirmed external participants and team dates
+
+The owner confirmed that Sean/Sean-2 are one real external participant and Musk a second external participant; they are counted as two people. USER_TRIAL_RECORDS.md maps their saved actions separately. The owner also confirmed all-four participation in project discussions on 21/22 November and merge day on 29 November. TEAM_SESSIONS.md combines that confirmation with the GitHub integration sequence; unlogged timings, agendas and roles remain unspecified. The main report, rationale, evaluation, collaboration audit and final checklist are synchronized with these additions.

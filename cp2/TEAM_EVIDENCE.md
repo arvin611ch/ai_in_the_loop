@@ -8,7 +8,7 @@ This report links the team's work to the repository records available at the aud
 |---|---|---|
 | 江晟維 / arvin611ch | Merged PRs #2/#3/#5/#6/#7; authored and assigned issues #8–#10; initial steward entry; open code PRs #17/#18 | Evaluation planning, discovery evidence, AI rules, PR template, work breakdown and acceptance criteria |
 | 蕭群恩 / xiao-0001 | Merged PR #11 and its review follow-ups; earlier PRs #1/#4 | Shared prototype, deployment, interface, tests and checkpoint documentation |
-| 王祥麟 / Sean-Fang178 | Merged PRs #12/#14, merged documentation PR #13, follow-up #15 open at audit | Windows fix/README, frontend generator and drift test, rotation proposal, fresh-clone verification and substantive review |
+| 王祥麟 / Sean-Fang178 | Merged PRs #12/#14, merged documentation PRs #13/#15 | Windows fix/README, frontend generator and drift test, rotation proposal, fresh-clone verification and substantive review |
 | 簡惟捷 | GitHub handle remains pending in the rotation record | Attribution requires confirmation |
 
 The contributor list also contains Jackson8787. That account approved PR #2, and issue #10 refers to a merge by it. The available records do not confirm its mapping to a named member, so this report leaves that attribution open.
@@ -19,7 +19,7 @@ Arvin's three issues provide concrete coordination evidence:
 
 - [#8 — Main task runs end to end](https://github.com/arvin611ch/ai_in_the_loop/issues/8) defines the CP1 interaction, a minimal walking skeleton, work division and a fresh-clone acceptance condition. Sean's closing comment links #11/#12/#14 and reports 15 passing tests on Windows 11/Python 3.13.11, with a contributed topic and an untouched topic visible to another client.
 - [#9 — README setup](https://github.com/arvin611ch/ai_in_the_loop/issues/9) identifies the missing setup, run and test instructions and project-document links. Sean reports following the README from a fresh clone; #12 contains the Windows correction. The issue describes the team's own Week 12 check, rather than feedback from an outside reviewing team.
-- [#10 — Steward rotation](https://github.com/arvin611ch/ai_in_the_loop/issues/10) identifies missing handovers and the individual approval requirement. #13 records a prospective rotation, and #15 proposes a second round and documented handovers.
+- [#10 — Steward rotation](https://github.com/arvin611ch/ai_in_the_loop/issues/10) identifies missing handovers and the individual approval requirement. #13 records a prospective rotation, and #15, now merged, adds a prospective second round and documented handovers.
 
 Issue authorship and assignment document planning and ownership of the task. Code authorship is assessed separately through the implementation PRs. Arvin has since opened [#17](https://github.com/arvin611ch/ai_in_the_loop/pull/17) (publication-blocker guidance) and [#18](https://github.com/arvin611ch/ai_in_the_loop/pull/18) (required resolution source). Both contain application code and tests, but remain open at the final check and are not counted as merged contributions.
 
@@ -42,10 +42,11 @@ The repository therefore documents meaningful shared work, but does not yet esta
 
 ## Team sessions
 
-Issue #8, PR #11 and the fresh-clone report establish an end-to-end implementation and a peer check. No all-four-member walking-skeleton worksheet, attendance record or session reflection was supplied.
+The owner has confirmed that all four members attended project discussions on 21 and 22 November, and participated in merge day on 29 November. [TEAM_SESSIONS.md](TEAM_SESSIONS.md) combines this attendance/date confirmation with the traceable PR sequence, fixes and checks. It was compiled retrospectively, with exact times and unrecorded roles left unspecified.
 
-Merged fixes demonstrate integration work, but no four-member merge-day record with the plan, attendance and reflection was supplied. These session artifacts remain outstanding alongside the individual evidence gaps above.
+The walking-skeleton implementation is linked through issue #8 and merged #11, with the Windows correction and frontend-sync changes in #12/#14 and a teammate fresh-clone check. The earlier discussion meetings are not relabeled as completed coding sessions; a separate synchronous build-turn worksheet was not captured.
 
+The merge-day record now describes actual integration and review events rather than a future rotation plan. It does not treat meeting attendance as authorship of every merged change or as proof of an earlier steward turn.
 
 ## Final-check update
 

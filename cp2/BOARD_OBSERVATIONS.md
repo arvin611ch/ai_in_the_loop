@@ -1,6 +1,6 @@
 # Live-board observations
 
-This report describes the read-only [board snapshot](evidence/board-snapshot.json). It records stored outcomes rather than a participant study.
+This report describes the read-only [board snapshot](evidence/board-snapshot.json). It records stored outcomes and is supplemented by the owner-confirmed [external-user trial records](USER_TRIAL_RECORDS.md).
 
 ## Stored topics
 
@@ -18,9 +18,9 @@ The API returned three guide versions. Version 2, published by 測試 A at `2026
 
 ## Interpretation
 
-The snapshot confirms that the deployed service stores separate explanations, owner resolutions and successive guide versions. It does not establish that the labels represent different people or outside-team participants. The API has no authentication, per-event audit history or download-completion log, so session timing, facilitator assistance and successful file downloads remain unverified.
+The snapshot confirms that the deployed service stores separate explanations, owner resolutions and successive guide versions. The owner has since confirmed that 測試人員Sean and 測試人員Sean-2 are one real person, while Musk is a second real person, and that both are outside Group 15. This [confirmation](evidence/member-confirmations.md) establishes the participant mapping; it is not inferred from the number of labels. The API has no authentication, per-event audit history or download-completion log, so session timing, facilitator assistance and successful file downloads remain unverified.
 
-The first two topics explicitly identify themselves as demonstrations or functional verification. The third lacks the participant context needed to classify it as an external-user session.
+The first two topics explicitly identify themselves as demonstrations or functional verification. The third is now linked to two confirmed external participants and their individual activity records. The two aliases for Sean count as one person. No controlled comparison or independently timed session boundary is inferred from these stored contributions.
 
 ## Content finding
 

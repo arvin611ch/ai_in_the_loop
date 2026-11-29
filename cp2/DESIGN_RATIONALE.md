@@ -31,6 +31,16 @@ Browser-only storage was unsuitable because it would not share records between d
 
 Project-owner feedback described the original interface as too generic. The revision replaces the large introductory banner, rounded cards and pill labels with a compact reading workspace: expandable topic rows, text status labels, local filters, a desktop progress sidebar and guide-version history. The core review and publication rules remain unchanged.
 
+## External-user observations
+
+The owner confirmed two real users outside Group 15 in the saved LEFT JOIN topic: U1 used Sean/Sean-2, and U2 used Musk. The [individual trial records](USER_TRIAL_RECORDS.md) distinguish their contributions and link the confirmation and board snapshot.
+
+U1 expanded the initial explanation to include multiple right-side matches and a WHERE-condition qualification. U2 explicitly challenged the simplified explanation and used the disagreement flag. Their saved notes show that competing explanations can remain visible while an owner records a shared result. They do not provide a direct ease-of-use rating or completion-time comparison.
+
+One design limitation is concrete: two different labels were used by the same person. The contributor-name rule supports the workflow but does not prove two-person participation; the participant count required separate confirmation. Another is that agreement did not guarantee factual precision: the final WHERE explanation still needs the qualification recorded in the evaluation report.
+
+The required source field proposed in #18 is consistent with these reference-checking concerns, but the report does not claim that it was caused by feedback unless the decision record says so. It remains a pending feature at this check.
+
 ## Evaluation status
 
-The design is informed by discovery interviews, project-owner feedback and technical verification. Two qualifying outside-group prototype sessions are not yet documented, so no usability improvement is claimed. The next sessions should examine whether members understand “needs review”, find the owner controls and use the disagreement flag rather than returning to chat. The procedure and recording sheet are in [USER_TEST_PROTOCOL.md](USER_TEST_PROTOCOL.md).
+Discovery evidence, project-owner feedback, the two confirmed individual external trials and technical checks now inform this rationale. Controlled outside-group comparisons, task timing and direct usability observations remain limited. Future sessions should examine whether members understand “needs review”, find the owner controls and use the disagreement flag rather than returning to chat; [USER_TEST_PROTOCOL.md](USER_TEST_PROTOCOL.md) provides the procedure.

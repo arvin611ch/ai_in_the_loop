@@ -30,7 +30,7 @@
     {
       "name": "worker",
       "exit_code": 0,
-      "output": "✔ confidence and dispute states never auto-agree (0.443583ms)\n✔ owner and two distinct note authors required (0.145541ms)\n✔ publication snapshot survives reopened discussion (3.258791ms)\n✔ stale writes, blank fields and invalid data rejected (0.095333ms)\n✔ separate HTTP clients share persistent state (23.043ms)\n✔ concurrent HTTP topic creates are retained through CAS retry (0.486917ms)\n✔ CORS preflight, malformed body and unknown paths (0.387ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 85.198542\n"
+      "output": "\u2714 confidence and dispute states never auto-agree (0.443583ms)\n\u2714 owner and two distinct note authors required (0.145541ms)\n\u2714 publication snapshot survives reopened discussion (3.258791ms)\n\u2714 stale writes, blank fields and invalid data rejected (0.095333ms)\n\u2714 separate HTTP clients share persistent state (23.043ms)\n\u2714 concurrent HTTP topic creates are retained through CAS retry (0.486917ms)\n\u2714 CORS preflight, malformed body and unknown paths (0.387ms)\n\u2139 tests 7\n\u2139 suites 0\n\u2139 pass 7\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 85.198542\n"
     },
     {
       "name": "workflows",
@@ -38,5 +38,5 @@
       "output": "/private/tmp/cp2-final-extracted-grrie6ym/Group15_CP2/cp2/evidence/technical-workflows.json: 2 technical scenarios passed\n"
     }
   ],
-  "note": "The final ZIP adds this verification record. Its runtime/tooling source is checked against the source hashes above."
+  "note": "The final ZIP adds verification and documentation evidence. Its runtime/tooling source is checked against the source hashes above."
 }
