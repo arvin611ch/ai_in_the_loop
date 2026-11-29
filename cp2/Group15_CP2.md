@@ -1,9 +1,9 @@
 # Checkpoint 2 — Group 15
 
-**Project:** Study Alignment Board  
-**Team:** 蕭群恩 (114950007)、江晟維 (113611097)、王祥麟 (113304035)、簡惟捷 (110654013)  
-**Repository:** https://github.com/arvin611ch/ai_in_the_loop  
-**Evidence audit:** 2026-11-29  
+**Project:** Study Alignment Board
+**Team:** 蕭群恩 (114950007)、江晟維 (113611097)、王祥麟 (113304035)、簡惟捷 (110654013)
+**Repository:** https://github.com/arvin611ch/ai_in_the_loop
+**Evidence audit:** 2026-11-29
 **Status:** Interim submission package; technical prototype implemented, required human evaluation and collaboration evidence incomplete.
 
 ## Prototype

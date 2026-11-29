@@ -9,7 +9,7 @@ OUTPUT = ROOT / 'cp2' / 'Group15_CP2.zip'
 def main():
     files = [ROOT / name for name in (
         'README.md', 'AI_USAGE_GUIDELINES.md', 'DECISIONS.md',
-        'EVALUATION_PLAN.md', '.gitignore', '.github/PULL_REQUEST_TEMPLATE.md')]
+        'EVALUATION_PLAN.md', '.gitignore', '.github/pull_request_template.md')]
     for directory in ('app', 'tests', 'cp2', 'prompt_logs', 'deployment'):
         files.extend(p for p in (ROOT / directory).rglob('*')
                      if p.is_file() and not {'__pycache__', 'node_modules', 'dist', '.git'}.intersection(p.parts)

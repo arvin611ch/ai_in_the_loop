@@ -4,6 +4,18 @@
 **What:** C.W. Arvin Chiang (arvin611ch) is the initial code steward for the team.
 **Why:** Arvin created and initialized the team's shared repository during the Week 3 setup.
 
+## 2026-11-24 — Adopt the course PR template (Week 12)
+**What:** Replace `.github/PULL_REQUEST_TEMPLATE.md` with the Week 12 course template at `.github/pull_request_template.md`, keeping our Decision block at the end.
+**Why:** Our old template only asked what the PR does and whether a decision was made. Across PRs #1–#5 every PR was AI-assisted, but none said what the author changed after the AI or how the change was checked. None of the six approvals said anything about the change itself. Their texts were "ok" three times, two empty ones and one "look great!". The new template asks for both.
+**Alternative rejected:** Keeping both files. GitHub picks one template, and two files with names that differ only in case is confusing.
+**Led by:** C.W. Arvin Chiang
+
+## 2026-11-24 — Make three AI usage rules checkable from a PR; approve Claude Code (Week 12)
+**What:** Rewrite rules 1.1 (approved tools), 2.1 (AI assistance in every PR) and 3.1 (an approval explains the change) in `AI_USAGE_GUIDELINES.md`, and add Claude Code to the approved tools.
+**Why:** In PRs #1–#5, three PRs used Claude Code while the guidelines named only Codex. No PR said what the author changed after the AI, and none of the six approvals said anything about the change. The Week 3 wording could not be checked from a PR.
+**Alternative rejected:** Keep the Week 3 wording and remind each other in LINE.
+**Led by:** C.W. Arvin Chiang
+
 
 ## 2026-11-29 — CP2 implementation proposals (not a historical team decision)
 
@@ -49,3 +61,8 @@ The requested personal-domain deployment is live at https://xiaoce.me/study-boar
 **Scope:** Frontend presentation and view filtering; the shared API, stored content, two-contributor rule and publication gate are unchanged. Local Python and deployed frontend are synchronized. Human visual/usability review is still pending; JavaScript syntax and source consistency were checked.
 
 **Implementation:** AI-assisted at the user's request. Team steward review and merge remain pending.
+
+
+### CP2 PR preparation and technical review
+
+Synchronized the CP2 branch with main after PR #7 merged, preserving the Week 12 decisions and guidelines. Technical review found that the submission packager still referenced the old uppercase PR-template filename; changed it to the current lowercase path so packaging works on case-sensitive filesystems. Refreshed the ZIP and reran checks. A pull request is being opened under the user's explicit instruction; human steward approval is not asserted.
