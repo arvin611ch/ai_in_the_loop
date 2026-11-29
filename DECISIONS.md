@@ -142,3 +142,14 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 ### Discussion roles and worksheet clarification
 
 The owner confirmed Xiao's implementation responsibility, Arvin/Sean's review responsibility and 簡惟捷's design responsibility, and clarified that the meetings were discussions. cp2/WALKING_SKELETON_WORKSHEET.md records these roles, the minimal shared task, GitHub workflow questions, a later actual decision-log conflict, and lessons drawn from the repository follow-through. It does not relabel the discussions as a synchronous four-person coding exercise or invent meeting dialogue.
+
+
+## 2026-11-29 — Merge-day record and outcome
+
+**Goal:** Integrate a runnable shared board and its fixes into main. Four-member participation in the discussion is owner-confirmed; the following sequence is reconstructed from GitHub rather than asserted as a pre-session plan.
+
+**Recorded order/outcome:** #7/#6 process updates, #12/#14 prototype fixes, #11 implementation and #13 rotation are merged; #15's rotation amendment is also merged. #16 contains the refreshed evidence/worksheets. #17 then #18 are pending feature integrations. The DECISIONS.md append conflicts were resolved in the pending branches while retaining the independent entries.
+
+**Done condition:** All intended PRs merged or explicitly closed, then a fresh main checkout runs the README task and tests. Main's existing product passes 15 Python/7 Worker tests plus the two HTTP scenarios; candidate #17 passed 17/8 and stacked #18 passed 20/10 separately. The all-open-PR cleanup and feature deployment remain unfinished at this record.
+
+**Reflection/follow-up:** Link acceptance criteria to issues and tested revisions to PRs, verify cross-platform setup, and preserve each decision when resolving append conflicts. The guide's canonical worksheet files are docs/walking_skeleton.md and docs/merge_day.md. Their retrospective nature, discussion-only clarification and unrecorded live steps remain explicit.

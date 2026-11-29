@@ -45,6 +45,7 @@ The package preserves the currently merged product implementation rather than si
 - [x] Current and historical evidence are indexed separately.
 - [x] Generated ZIP is ignored and untracked; the PR-description draft is excluded.
 - [x] CP1 context, source, reports, guidelines, decision log and plain-text repository URL are included.
+- [x] The official worksheet paths `docs/walking_skeleton.md` and `docs/merge_day.md` are included; their limits and retrospective status are explicit.
 - [x] Report links and ZIP contents checked; no Git metadata, database files or credentials included.
 - [x] Extracted-package tests and workflows pass; see [packaged-verification.json](evidence/packaged-verification.json).
 

@@ -62,6 +62,7 @@ The product has no runtime AI interaction. People write the explanations, check 
 | Design rationale | [DESIGN_RATIONALE.md](DESIGN_RATIONALE.md) |
 | Interim evaluation and external-user records | [EVALUATION_REPORT.md](EVALUATION_REPORT.md), [USER_TRIAL_RECORDS.md](USER_TRIAL_RECORDS.md), verification and board-observation reports |
 | AI usage guidelines | Root `AI_USAGE_GUIDELINES.md` |
+| Required team-session worksheets | [docs/walking_skeleton.md](../docs/walking_skeleton.md), [docs/merge_day.md](../docs/merge_day.md) |
 | Decisions and collaboration evidence | Root `DECISIONS.md`, [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md), [TEAM_SESSIONS.md](TEAM_SESSIONS.md), [walking-skeleton worksheet](WALKING_SKELETON_WORKSHEET.md) |
 | Evidence files | [evidence/README.md](evidence/README.md) |
 | Repository link | [repository.txt](repository.txt) |

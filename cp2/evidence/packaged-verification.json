@@ -1,12 +1,12 @@
 {
-  "recorded_at_utc": "2026-11-29 14:43:33 UTC",
-  "method": "Fresh extraction of Group15_CP2.zip; software checks, not a human usability study",
-  "tested_archive_entries": 55,
+  "recorded_at_utc": "2026-11-29 15:42:05 UTC",
+  "method": "Fresh extraction of Group15_CP2.zip including the official docs/ worksheets; technical checks, not a human usability study",
+  "tested_archive_entries": 62,
   "source_hashes_sha256": {
     "Group15_CP2/app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Group15_CP2/app/index.html": "1a5316351a05a2faa990e7ae97bfd5013f3f7ed6d94e40a51c31ce1ebdf06f99",
     "Group15_CP2/app/server.py": "2c4c087ae4ed0a2fda81872379d724f1fd918789b8acb839a0575e44c00f7d9a",
-    "Group15_CP2/cp2/package_submission.py": "75649ebaa4fb0a10ec42213babde178c04eb1c6a4df342eb416a8e7474c9d093",
+    "Group15_CP2/cp2/package_submission.py": "e92dc230dff9fca5af9de3f0be9fe44a6bdd0ad3a3d3cc75173d193c9fe3677a",
     "Group15_CP2/cp2/verify_workflows.py": "e683827174e59ad547ee6a84fa5ff05f9b1223fcb32150dc2d915673e472f236",
     "Group15_CP2/deployment/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "Group15_CP2/deployment/backend/.openai/hosting.json": "136753765ce10f188be324f338e8f3c43deaf26c50f88acbf0c4c06541e297e5",
@@ -25,18 +25,23 @@
     {
       "name": "python",
       "exit_code": 0,
-      "output": "test_blank_names_rejected (test_board.BoardTests.test_blank_names_rejected) ... ok\ntest_concurrent_updates_do_not_silently_overwrite (test_board.BoardTests.test_concurrent_updates_do_not_silently_overwrite) ... ok\ntest_dispute_overrides_confidence (test_board.BoardTests.test_dispute_overrides_confidence) ... ok\ntest_empty_topic_is_uncovered (test_board.BoardTests.test_empty_topic_is_uncovered) ... ok\ntest_high_confidence_does_not_automatically_agree (test_board.BoardTests.test_high_confidence_does_not_automatically_agree) ... ok\ntest_invalid_note_rolls_back (test_board.BoardTests.test_invalid_note_rolls_back) ... ok\ntest_low_confidence_visible (test_board.BoardTests.test_low_confidence_visible) ... ok\ntest_only_assigned_contributor_can_resolve (test_board.BoardTests.test_only_assigned_contributor_can_resolve) ... ok\ntest_persistent_after_reopen (test_board.BoardTests.test_persistent_after_reopen) ... ok\ntest_publish_blocked_for_uncovered_and_empty_board (test_board.BoardTests.test_publish_blocked_for_uncovered_and_empty_board) ... ok\ntest_publishing_snapshot_and_reopening (test_board.BoardTests.test_publishing_snapshot_and_reopening) ... ok\ntest_single_person_cannot_resolve (test_board.BoardTests.test_single_person_cannot_resolve) ... ok\ntest_topic_id_rejects_booleans_and_non_integer_types (test_board.BoardTests.test_topic_id_rejects_booleans_and_non_integer_types) ... ok\ntest_two_http_clients_share_state (test_board.BoardTests.test_two_http_clients_share_state) ... 127.0.0.1 - - [29/Nov/2026 22:42:53] \"POST /api/notes HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"POST /api/notes HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"GET /api/board HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 22:42:53] \"POST /api/topics HTTP/1.1\" 400 -\nok\ntest_pages_frontend_matches_app_frontend (test_pages_sync.PagesSyncTests.test_pages_frontend_matches_app_frontend) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.549s\n\nOK\n"
+      "output": "test_blank_names_rejected (test_board.BoardTests.test_blank_names_rejected) ... ok\ntest_concurrent_updates_do_not_silently_overwrite (test_board.BoardTests.test_concurrent_updates_do_not_silently_overwrite) ... ok\ntest_dispute_overrides_confidence (test_board.BoardTests.test_dispute_overrides_confidence) ... ok\ntest_empty_topic_is_uncovered (test_board.BoardTests.test_empty_topic_is_uncovered) ... ok\ntest_high_confidence_does_not_automatically_agree (test_board.BoardTests.test_high_confidence_does_not_automatically_agree) ... ok\ntest_invalid_note_rolls_back (test_board.BoardTests.test_invalid_note_rolls_back) ... ok\ntest_low_confidence_visible (test_board.BoardTests.test_low_confidence_visible) ... ok\ntest_only_assigned_contributor_can_resolve (test_board.BoardTests.test_only_assigned_contributor_can_resolve) ... ok\ntest_persistent_after_reopen (test_board.BoardTests.test_persistent_after_reopen) ... ok\ntest_publish_blocked_for_uncovered_and_empty_board (test_board.BoardTests.test_publish_blocked_for_uncovered_and_empty_board) ... ok\ntest_publishing_snapshot_and_reopening (test_board.BoardTests.test_publishing_snapshot_and_reopening) ... ok\ntest_single_person_cannot_resolve (test_board.BoardTests.test_single_person_cannot_resolve) ... ok\ntest_topic_id_rejects_booleans_and_non_integer_types (test_board.BoardTests.test_topic_id_rejects_booleans_and_non_integer_types) ... ok\ntest_two_http_clients_share_state (test_board.BoardTests.test_two_http_clients_share_state) ... 127.0.0.1 - - [29/Nov/2026 23:41:24] \"POST /api/notes HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 23:41:24] \"POST /api/notes HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 23:41:24] \"GET /api/board HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 23:41:24] \"GET / HTTP/1.1\" 200 -\n127.0.0.1 - - [29/Nov/2026 23:41:24] \"POST /api/topics HTTP/1.1\" 400 -\nok\ntest_pages_frontend_matches_app_frontend (test_pages_sync.PagesSyncTests.test_pages_frontend_matches_app_frontend) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.547s\n\nOK\n"
     },
     {
       "name": "worker",
       "exit_code": 0,
-      "output": "\u2714 confidence and dispute states never auto-agree (0.443583ms)\n\u2714 owner and two distinct note authors required (0.145541ms)\n\u2714 publication snapshot survives reopened discussion (3.258791ms)\n\u2714 stale writes, blank fields and invalid data rejected (0.095333ms)\n\u2714 separate HTTP clients share persistent state (23.043ms)\n\u2714 concurrent HTTP topic creates are retained through CAS retry (0.486917ms)\n\u2714 CORS preflight, malformed body and unknown paths (0.387ms)\n\u2139 tests 7\n\u2139 suites 0\n\u2139 pass 7\n\u2139 fail 0\n\u2139 cancelled 0\n\u2139 skipped 0\n\u2139 todo 0\n\u2139 duration_ms 85.198542\n"
+      "output": "✔ confidence and dispute states never auto-agree (0.841125ms)\n✔ owner and two distinct note authors required (0.165875ms)\n✔ publication snapshot survives reopened discussion (4.283208ms)\n✔ stale writes, blank fields and invalid data rejected (0.101709ms)\n✔ separate HTTP clients share persistent state (25.069792ms)\n✔ concurrent HTTP topic creates are retained through CAS retry (0.476334ms)\n✔ CORS preflight, malformed body and unknown paths (0.460292ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 94.004208\n"
     },
     {
       "name": "workflows",
       "exit_code": 0,
-      "output": "/private/tmp/cp2-final-extracted-grrie6ym/Group15_CP2/cp2/evidence/technical-workflows.json: 2 technical scenarios passed\n"
+      "output": "/private/tmp/cp2-canonical-final-p7uamzli/Group15_CP2/cp2/evidence/technical-workflows.json: 2 technical scenarios passed\n"
+    },
+    {
+      "name": "package",
+      "exit_code": 0,
+      "output": "/private/tmp/cp2-canonical-final-p7uamzli/Group15_CP2/cp2/Group15_CP2.zip: 62 files\n"
     }
   ],
-  "note": "The final ZIP adds verification and documentation evidence. Its runtime/tooling source is checked against the source hashes above."
+  "note": "Final archive source hashes identify the checked runtime and tooling. Later documentation edits do not change those sources."
 }
