@@ -1,0 +1,25 @@
+"""Create a repeatable source/evidence ZIP; omit databases and Git metadata."""
+from pathlib import Path
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parents[1]
+OUTPUT = ROOT / 'cp2' / 'Group15_CP2.zip'
+
+
+def main():
+    files = [ROOT / name for name in (
+        'README.md', 'AI_USAGE_GUIDELINES.md', 'DECISIONS.md',
+        'EVALUATION_PLAN.md', '.gitignore', '.github/PULL_REQUEST_TEMPLATE.md')]
+    for directory in ('app', 'tests', 'cp2', 'prompt_logs'):
+        files.extend(p for p in (ROOT / directory).rglob('*')
+                     if p.is_file() and '__pycache__' not in p.parts
+                     and p.suffix not in ('.zip', '.pyc', '.sqlite3'))
+    with ZipFile(OUTPUT, 'w', ZIP_DEFLATED) as archive:
+        for path in sorted(set(files)):
+            archive.write(path, Path('Group15_CP2') / path.relative_to(ROOT))
+        assert archive.testzip() is None
+    print(f'{OUTPUT}: {len(set(files))} files')
+
+
+if __name__ == '__main__':
+    main()

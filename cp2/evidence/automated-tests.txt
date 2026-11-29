@@ -1,0 +1,27 @@
+Verification date: 2026-11-29
+Python: 3.14.7
+Command: python3 -m unittest discover -s tests -v
+
+Final observed output (HTTP access-log timestamps omitted):
+test_blank_names_rejected ... ok
+test_concurrent_updates_do_not_silently_overwrite ... ok
+test_dispute_overrides_confidence ... ok
+test_empty_topic_is_uncovered ... ok
+test_high_confidence_does_not_automatically_agree ... ok
+test_invalid_note_rolls_back ... ok
+test_low_confidence_visible ... ok
+test_only_assigned_contributor_can_resolve ... ok
+test_persistent_after_reopen ... ok
+test_publish_blocked_for_uncovered_and_empty_board ... ok
+test_publishing_snapshot_and_reopening ... ok
+test_single_person_cannot_resolve ... ok
+test_two_http_clients_share_state ... ok
+
+Ran 13 tests in 0.548s
+OK
+
+Initial attempt: 12 passed; HTTP test blocked by sandbox binding restriction.
+Authorized full rerun: 13 passed; resource warnings exposed unclosed SQLite connections.
+Fix: context-managed transactions now close connections in finally; HTTPError test response closed.
+Final rerun above: 13 passed without those warnings.
+This is a software-test record, not external-user testing or a prompt test suite.
