@@ -25,3 +25,8 @@ The resolution is free text: reviewers should record the reference or executable
 No outside-team prototype-testing records were found in the local checkout or audited GitHub PR list. Accordingly there are no observed CP2 findings or validated usability improvements to report yet. The two discovery interviews above cannot substitute for the required two prototype sessions.
 
 Use `USER_TEST_PROTOCOL.md` for Session S1 and S2. For each actual finding, add participant pseudonyms, observed task, behavior/quote, severity, chosen change, rejected alternative, and a linked decision/PR. Preserve surprising and negative findings as well as successes. Specifically test whether users understand “needs review”, whether the owner gate is discoverable, and whether they use the disagreement flag rather than returning to chat.
+
+
+## Later interface revision requested by the project owner
+
+On 2026-11-29 the owner asked for a less generic visual design. The revised frontend uses a compact white workspace, fine dividers, expandable topic rows, a desktop progress sidebar and text-based status labels. View filters help focus on unresolved or disputed topics; published guides are listed as versions with expandable content. The existing confidence, disagreement, ownership and review rules remain the same. This revision follows the owner's feedback, not findings from the two required external-user sessions; those sessions are still pending.

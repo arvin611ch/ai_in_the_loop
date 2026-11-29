@@ -24,7 +24,7 @@ Both devices open `http://<server-LAN-IP>:8000`. Allow the port through the loca
 
 ## Two-person demo
 
-1. Alice adds “Database transactions”. It appears as 尚未涵蓋.
+1. Alice adds “Database transactions”. It appears as 尚未涵蓋. Open the topic row, then “新增筆記與整理結論” to contribute.
 2. Alice adds an explanation, confidence low. Bob sees 信心偏低.
 3. Bob adds a competing explanation and checks the disagreement box. The topic becomes 有分歧.
 4. Assign Bob as owner. Bob checks a reference, writes the agreed explanation including how it was verified, and confirms it.

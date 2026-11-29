@@ -36,3 +36,16 @@
 ### Hosting completion record — 2026-11-29
 
 The requested personal-domain deployment is live at https://xiaoce.me/study-board/. Frontend commit 4f7ef6f was published by the existing personal-site Pages deployment. The backend version built from 6d8ab71 deployed successfully; exact Site/version/deployment IDs and checks are recorded in deployment/README.md. Live CORS and the two-demo-contributor workflow through publication passed. This is implementation evidence, not human user-test or team approval evidence.
+
+
+## 2026-11-29 — Reading-focused interface revision
+
+**Trigger:** The user described the existing visual design as “太ai” and asked for a redesign.
+
+**Implemented:** Replace the large green introduction, rounded cards and pill labels with a compact header, white background, fine rules, a topic list and a desktop progress sidebar. Topics expand to show contributions and review forms. Add local view filters for pending, disputed and agreed topics; show confidence in Chinese. Published guides are compact rows with expandable text.
+
+**Reason:** Put the shared notes and review work first, using a quieter document-like visual hierarchy. The user's design feedback shaped the change; no outside-team usability findings are claimed. The responsive sidebar is omitted on phones, while progress counts remain next to the topic heading.
+
+**Scope:** Frontend presentation and view filtering; the shared API, stored content, two-contributor rule and publication gate are unchanged. Local Python and deployed frontend are synchronized. Human visual/usability review is still pending; JavaScript syntax and source consistency were checked.
+
+**Implementation:** AI-assisted at the user's request. Team steward review and merge remain pending.

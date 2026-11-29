@@ -29,3 +29,8 @@ The hosted adaptation preserves CP1: human explanations, confidence and explicit
 - Browser visual/interaction testing was not performed in this environment. API checks and JavaScript syntax checks do not substitute for it.
 
 The shared classroom board currently includes that small demonstration. All visitors can see and contribute to the same board; use non-sensitive notes.
+
+
+## Interface update
+
+The frontend now uses expandable topic rows, local status filters, a desktop progress sidebar and compact guide history. Tap a topic to read notes; open “新增筆記與整理結論” to contribute or record a resolution. The update changes presentation and view filtering without changing the deployed backend or stored notes. Source is mirrored in app/index.html, deployment/pages/index.html and the personal-site study-board/index.html; only the API base differs for local use.
