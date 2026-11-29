@@ -7,6 +7,24 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+# What still stands between a topic and "agreed", in the order the board checks it.
+NEXT_STEPS = ('add notes', 'second contributor', 'assign owner', 'owner must add a note', 'owner confirms')
+
+
+def next_step(topic):
+    """Return the first unmet requirement for resolving a topic, or '' once it is agreed."""
+    if topic['resolution']:
+        return ''
+    authors = {n['author'] for n in topic['notes']}
+    if len(authors) < 2:
+        return 'second contributor' if authors else 'add notes'
+    if not topic['owner']:
+        return 'assign owner'
+    if topic['owner'] not in authors:
+        return 'owner must add a note'
+    return 'owner confirms'
+
+
 class Board:
     def __init__(self, path):
         self.path = str(path)
@@ -58,6 +76,7 @@ class Board:
                 'disputed' if any(n['disputed'] for n in notes) else
                 'low confidence' if any(n['confidence'] == 'low' for n in notes) else
                 'needs review')
+            topic['next_step'] = next_step(topic)
             topics.append(topic)
         return {'topics': topics, 'publications': [dict(p) for p in db.execute(
             'SELECT * FROM publications ORDER BY id DESC')]}

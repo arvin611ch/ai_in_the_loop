@@ -90,3 +90,9 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Note:** This entry was written on the CP2 due date. It does not claim that any rotation happened before 2026-11-29.
 **Alternative rejected:** Rotating by checkpoint. With three checkpoints and four people, one member would never serve.
 **Led by:** 王祥麟 (proposal). The order takes effect only once the other three members approve this PR.
+
+## 2026-11-29 — Show what each topic still needs before the guide can be published
+**What:** The server returns a `next_step` for every topic, the first unmet requirement in the order the board checks it: add notes, a second contributor, assign an owner, the owner adds a note, the owner confirms. Each open topic shows its next step, and the guide section lists every topic that blocks publishing, with a link that opens it. Python and the Worker compute the same codes, and both have a test for the order.
+**Why:** Before this change a blocked board showed only one general sentence under a greyed-out button. `cp2/DESIGN_RATIONALE.md` lists the strict publication gate as a risk ("may frustrate users"), and `cp2/USER_TEST_PROTOCOL.md` asks us to test whether the owner gate is discoverable. One case was especially hidden. If the owner had written no note, "確認結論" failed with an error, and the board never said why.
+**Alternative rejected:** Computing the step only in the browser. The rule already lives in two backends, so a third copy in JavaScript could drift from them. The page only translates the codes, and a test checks that it has text for every code.
+**Led by:** 江晟維 (arvin611ch). Claude Code suggested the feature in a CP2 session, and 江晟維 chose to build it. PR: arvin/publish-blockers.

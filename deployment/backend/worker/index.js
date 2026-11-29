@@ -15,8 +15,18 @@ function status(t) {
     t.notes.some(n => n.confidence === 'low') ? 'low confidence' : 'needs review';
 }
 
+// Same order and codes as NEXT_STEPS in app/server.py: the first unmet requirement for resolving.
+export function nextStep(t) {
+  if (t.resolution) return '';
+  const authors = new Set(t.notes.map(n => n.author));
+  if (authors.size < 2) return authors.size ? 'second contributor' : 'add notes';
+  if (!t.owner) return 'assign owner';
+  if (!authors.has(t.owner)) return 'owner must add a note';
+  return 'owner confirms';
+}
+
 export function view(state) {
-  return {...state, topics: state.topics.map(t => ({...t, status: status(t)}))};
+  return {...state, topics: state.topics.map(t => ({...t, status: status(t), next_step: nextStep(t)}))};
 }
 
 export function mutate(state, action, data) {
