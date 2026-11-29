@@ -42,6 +42,18 @@ test('stale writes, blank fields and invalid data rejected',()=>{
   assert.throws(()=>note(s,'Bob',{disputed:1}));
   assert.throws(()=>mutate(s,'topics',[]));
 });
+test('next_step matches the Python order of requirements',()=>{
+  const s=fresh();act(s,'topics',{title:'SQL'});const step=()=>view(s).topics[0].next_step;
+  assert.equal(step(),'add notes');
+  note(s);assert.equal(step(),'second contributor');
+  note(s);assert.equal(step(),'second contributor');
+  note(s,'Bob');assert.equal(step(),'assign owner');
+  act(s,'owner',{owner:'Carol'});assert.equal(step(),'owner must add a note');
+  act(s,'owner',{owner:'Bob'});assert.equal(step(),'owner confirms');
+  act(s,'resolve',{actor:'Bob',resolution:'Checked against lecture notes'});assert.equal(step(),'');
+  note(s,'Alice',{disputed:true});assert.equal(step(),'owner confirms');
+  assert.equal(s.topics[0].next_step,undefined,'next_step is derived in view(), not stored');
+});
 class MemoryD1 {
   row=null;
   withSession(){return this;}

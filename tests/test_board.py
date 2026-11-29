@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from app.server import Board, handler
+from app.server import NEXT_STEPS, Board, handler
 
 
 class BoardTests(unittest.TestCase):
@@ -99,6 +99,32 @@ class BoardTests(unittest.TestCase):
                             'resolution': 'Test',
                         })
         self.assertEqual(self.board.state(), before)
+
+    def test_next_step_names_the_first_unmet_requirement(self):
+        step = lambda: self.board.state()['topics'][0]['next_step']
+        self.assertEqual(step(), 'add notes')
+        self.note()
+        self.assertEqual(step(), 'second contributor')
+        self.note()  # a second note by the same person is still one contributor
+        self.assertEqual(step(), 'second contributor')
+        self.note('Bob')
+        self.assertEqual(step(), 'assign owner')
+        self.act('owner', owner='Carol')  # Carol wrote no note, so she cannot resolve yet
+        self.assertEqual(step(), 'owner must add a note')
+        with self.assertRaises(ValueError):
+            self.act('resolve', 'Carol', resolution='Not a contributor')
+        self.act('owner', owner='Bob')
+        self.assertEqual(step(), 'owner confirms')
+        self.act('resolve', 'Bob', resolution='Checked against lecture notes.')
+        self.assertEqual(step(), '')
+        self.note(disputed=True)  # a new note reopens the topic for the same owner
+        self.assertEqual(step(), 'owner confirms')
+
+    def test_frontend_has_text_for_every_next_step(self):
+        page = (Path(__file__).resolve().parents[1] / 'app' / 'index.html').read_text(encoding='utf-8')
+        for code in NEXT_STEPS:
+            with self.subTest(code=code):
+                self.assertIn(f"'{code}':", page)
 
     def test_concurrent_updates_do_not_silently_overwrite(self):
         data = dict(actor='Alice', topic=1, version=0, owner='Alice')
