@@ -127,7 +127,7 @@ def handler(board):
             if self.path == '/api/board':
                 self.reply(200, board.state())
             elif self.path == '/':
-                self.reply(200, Path(__file__).with_name('index.html').read_text(), 'text/html; charset=utf-8')
+                self.reply(200, Path(__file__).with_name('index.html').read_text(encoding='utf-8'), 'text/html; charset=utf-8')
             else:
                 self.reply(404, {'error': 'Not found'})
 
