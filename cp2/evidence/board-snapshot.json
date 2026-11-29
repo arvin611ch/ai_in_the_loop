@@ -1,0 +1,117 @@
+{
+  "retrieved_at_utc": "2026-11-29T14:09:32.037250+00:00",
+  "source": "https://study-alignment-board-xiaoce.xiao-ce.chatgpt.site/api/board",
+  "board": {
+    "topics": [
+      {
+        "id": 1,
+        "title": "示範：交易的原子性（非使用者測試紀錄）",
+        "owner": "示範 B",
+        "resolution": "示範結論：原子性代表交易作為一個整體完成或不完成；失敗時回滾交易內的變更。本內容僅供部署功能驗證，非真實使用者測試。",
+        "resolver": "示範 B",
+        "version": 4,
+        "notes": [
+          {
+            "id": 1,
+            "topic": 1,
+            "author": "示範 A",
+            "explanation": "示範筆記：交易中的操作應全部成功或全部失敗。這是功能驗證用的範例內容。",
+            "confidence": "low",
+            "disputed": false
+          },
+          {
+            "id": 2,
+            "topic": 1,
+            "author": "示範 B",
+            "explanation": "示範補充：若交易失敗，已執行的變更應回滾，避免留下部分完成的結果。",
+            "confidence": "high",
+            "disputed": true
+          }
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": 2,
+        "title": "功能驗證：LEFT JOIN",
+        "owner": "測試 A",
+        "resolution": "功能驗證結論：LEFT JOIN 保留左表全部列，右表無對應時欄位為 NULL。對右表的篩選條件應寫在 ON；寫在 WHERE 會濾掉 NULL 列，結果接近 INNER JOIN。本內容僅供功能驗證，非真實使用者測試。",
+        "resolver": "測試 A",
+        "version": 4,
+        "notes": [
+          {
+            "id": 1,
+            "topic": 2,
+            "author": "測試 A",
+            "explanation": "功能驗證用筆記：LEFT JOIN 會保留左表的所有列；右表沒有對應的列時，右表欄位補 NULL。",
+            "confidence": "high",
+            "disputed": false
+          },
+          {
+            "id": 2,
+            "topic": 2,
+            "author": "測試 B",
+            "explanation": "功能驗證用筆記：補充——ON 條件和 WHERE 條件位置不同結果會不同；把右表條件寫在 WHERE 會濾掉補 NULL 的列，效果接近 INNER JOIN。",
+            "confidence": "medium",
+            "disputed": true
+          }
+        ],
+        "status": "agreed"
+      },
+      {
+        "id": 3,
+        "title": "LEFT JOIN 的結果",
+        "owner": "測試人員Sean",
+        "resolution": "LEFT JOIN 保留左表所有列，右表無對應時補 NULL；右表若有多列對應，左表該列會重複，結果列數可能多於左表。右表的篩選條件要放在 ON 而不是 WHERE，否則 NULL 列被濾掉，效果等同 INNER JOIN。（已核對講義）",
+        "resolver": "測試人員Sean",
+        "version": 5,
+        "notes": [
+          {
+            "id": 1,
+            "topic": 3,
+            "author": "測試人員Sean",
+            "explanation": "LEFT JOIN 會保留左表的每一列；右表沒有對應的列時，右表欄位補 NULL。",
+            "confidence": "high",
+            "disputed": false
+          },
+          {
+            "id": 2,
+            "topic": 3,
+            "author": "測試人員Sean-2",
+            "explanation": "補充：如果右表有多列對應，左表那一列會重複出現多次，所以結果列數可能大於左表。另外把右表條件寫在 WHERE 會把 NULL 列濾掉，變得像 INNER JOIN。",
+            "confidence": "medium",
+            "disputed": true
+          },
+          {
+            "id": 3,
+            "topic": 3,
+            "author": "Musk",
+            "explanation": "我不同意「只是補 NULL」這麼簡單：右表有多列對應時，左表那一列會重複出現，結果列數可能比左表多。另外右表的條件如果寫在 WHERE，會把補 NULL 的列濾掉，結果就跟 INNER JOIN 一樣。",
+            "confidence": "medium",
+            "disputed": true
+          }
+        ],
+        "status": "agreed"
+      }
+    ],
+    "publications": [
+      {
+        "id": 3,
+        "created": "2026-11-29 13:49:05",
+        "publisher": "測試人員Sean",
+        "guide": "## 示範：交易的原子性（非使用者測試紀錄）\n\n示範結論：原子性代表交易作為一個整體完成或不完成；失敗時回滾交易內的變更。本內容僅供部署功能驗證，非真實使用者測試。\n\nReviewed by: 示範 B\n\n## 功能驗證：LEFT JOIN\n\n功能驗證結論：LEFT JOIN 保留左表全部列，右表無對應時欄位為 NULL。對右表的篩選條件應寫在 ON；寫在 WHERE 會濾掉 NULL 列，結果接近 INNER JOIN。本內容僅供功能驗證，非真實使用者測試。\n\nReviewed by: 測試 A\n\n## LEFT JOIN 的結果\n\nLEFT JOIN 保留左表所有列，右表無對應時補 NULL；右表若有多列對應，左表該列會重複，結果列數可能多於左表。右表的篩選條件要放在 ON 而不是 WHERE，否則 NULL 列被濾掉，效果等同 INNER JOIN。（已核對講義）\n\nReviewed by: 測試人員Sean"
+      },
+      {
+        "id": 2,
+        "created": "2026-11-29 10:22:25",
+        "publisher": "測試 A",
+        "guide": "## 示範：交易的原子性（非使用者測試紀錄）\n\n示範結論：原子性代表交易作為一個整體完成或不完成；失敗時回滾交易內的變更。本內容僅供部署功能驗證，非真實使用者測試。\n\nReviewed by: 示範 B\n\n## 功能驗證：LEFT JOIN\n\n功能驗證結論：LEFT JOIN 保留左表全部列，右表無對應時欄位為 NULL。對右表的篩選條件應寫在 ON；寫在 WHERE 會濾掉 NULL 列，結果接近 INNER JOIN。本內容僅供功能驗證，非真實使用者測試。\n\nReviewed by: 測試 A"
+      },
+      {
+        "id": 1,
+        "created": "2026-11-29 09:16:00",
+        "publisher": "示範 B",
+        "guide": "## 示範：交易的原子性（非使用者測試紀錄）\n\n示範結論：原子性代表交易作為一個整體完成或不完成；失敗時回滾交易內的變更。本內容僅供部署功能驗證，非真實使用者測試。\n\nReviewed by: 示範 B"
+      }
+    ]
+  }
+}

@@ -90,3 +90,16 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Note:** This entry was written on the CP2 due date. It does not claim that any rotation happened before 2026-11-29.
 **Alternative rejected:** Rotating by checkpoint. With three checkpoints and four people, one member would never serve.
 **Led by:** 王祥麟 (proposal). The order takes effect only once the other three members approve this PR.
+
+
+## 2026-11-29 — CP2 evidence reconciliation
+
+**Trigger:** The user requested checking newly saved board data and GitHub collaboration evidence, including Arvin's issues.
+
+**Recorded evidence:** Preserve a read-only board snapshot, full PR/issue/review audit, current 15-test Python and 7-test Worker logs, plus two reproducible fresh-database HTTP workflows. Update CP2 reports to reflect merged #11/#12/#14 and the real planning/acceptance criteria in Arvin's #8–#10. Preserve historical snapshots rather than rewriting them as if captured later.
+
+**Boundary:** Stored names are not verified participant identities. Technical scenarios, synthetic examples and teammate fresh-clone checks do not substitute for two outside-team user studies or four-member team sessions. One substantive APPROVED review on #11 is now documented; generic approvals and AI-assisted COMMENT reviews are not counted toward the substantive steward-approval requirement.
+
+**Content finding:** A stored LEFT JOIN explanation needs qualification for non-null-rejecting WHERE predicates. A SQLite counterexample was recorded without modifying live notes. The tool does not validate subject-matter correctness.
+
+**Packaging:** Include CP1 files so referenced context links also work in the submission ZIP; keep the generated ZIP ignored/untracked and rebuild immediately before submission. This entry records technical preparation, not human steward approval.

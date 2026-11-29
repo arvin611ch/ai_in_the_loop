@@ -1,34 +1,40 @@
-# Interim evaluation report — 2026-11-29
+# Interim evaluation report — updated evidence
 
-## Question and success threshold
+## Question and threshold
 
-Does the board help an outside-team study group turn individual explanations into a shared guide with fewer unresolved/unassigned topics than its chat/document workflow? CP1 calls for two complete comparisons with external groups, at least four participants total. In both comparisons, the board must leave no more unresolved topics and improve either completion time or clarification-message count. We retain that threshold; it has not been met.
+Does an outside-team study group produce a shared guide with fewer unresolved/unassigned topics than with its usual chat/document workflow? CP1 sets a threshold of two complete group comparisons, at least four external participants total, no more unresolved topics in both tool sessions and improvement in time or clarification count. That external-user threshold is not yet established by the available evidence.
 
-## Evidence collected
+## Evidence now available
 
-| Evidence | What it supports | What it cannot establish |
+| Evidence | Supported result | Limit |
 |---|---|---|
-| Two CP1 discovery conversations reported in merged PR #5 | Missing coverage, buried decisions and version uncertainty motivated the problem | Prototype usability or improvement against baseline |
-| 13 automated software tests | State rules, input checks, ownership, persistence, publication snapshots, competing updates and two-client HTTP access | Real-user task success, satisfaction, learning, browser usability |
-| GitHub PR-list snapshot retrieved 2026-11-29 | PRs #1–#5 merged; #6–#7 open at retrieval | Four substantive code contributors or required steward-review quality |
+| Two CP1 discovery conversations (merged #5) | Coverage and lost discussion records motivated the design | Discovery, not prototype trial |
+| Main software suite: 15 Python tests | Validation, states, owner rules, persistence, concurrency, snapshots, UTF-8 serving and frontend sync behavior | Software behavior, not human outcomes |
+| Worker suite: 7 tests | Equivalent hosted rules, CORS and competing writes | Mocked technical checks, not a participant study |
+| Two fresh-database HTTP-client workflows | Coverage/owner handoff and reopening/snapshot workflows pass | Automated scenarios, not two external-user sessions |
+| Live board: 3 agreed topics and 3 guide versions | Stored notes, owner resolutions and published snapshots exist | Names are unverified; no participant context, start/end times or download log |
+| Sean's issue #8/#9 reports | Fresh-clone setup and end-to-end client check on Windows 11/Python 3.13.11; 15 tests passed | Reported by a teammate, not an external study group |
+| GitHub PR/issue/review audit | Real implementation, fixes, planning and one substantive approval identified | All-four collaboration minimum and team sessions remain unestablished |
 
-The complete machine test output is `evidence/automated-tests.txt`. No real-user measures, browser screenshots or Week 12 demo records were available at preparation time. Tests use synthetic explanations and named clients; these clients are not research participants.
+See `TECHNICAL_VERIFICATION.md`, `BOARD_OBSERVATIONS.md`, `TEAM_EVIDENCE.md` and the raw JSON/text files under `evidence/`. Existing early snapshots remain historical records; the current audit supersedes their outdated PR statuses/test counts.
 
-## Hosted implementation verification
+## Required outside-team sessions
 
-The prototype is live at https://xiaoce.me/study-board/. Seven additional Worker tests passed. The deployed API returned the correct CORS headers for the personal domain and passed the create-topic → two demo contributors → dispute → owner → resolution → published-guide walkthrough against D1. The board contains one clearly labeled synthetic demonstration. This is deployment verification, not a real-user study or evidence of improved study outcomes. Browser visual testing remains pending. See `../deployment/README.md`.
-
-## Results so far
-
-| Session | Participants | Baseline time / clarifications / unresolved | Board time / clarifications / unresolved | Outcome |
+| Session | Participants/context | Baseline measures | Board measures | Status |
 |---|---|---|---|---|
-| S1 | Not conducted/documented | Not measured | Not measured | Pending |
-| S2 | Not conducted/documented | Not measured | Not measured | Pending |
+| External S1 | Not documented | Not measured | Not measured | Pending |
+| External S2 | Not documented | Not measured | Not measured | Pending |
 
-No claim of faster work, fewer clarification messages, accurate study content or successful real-world collaboration is supported yet. The current result is a runnable technical prototype with behavior verified at the model/API level.
+The two automated workflows and multiple board names must not be placed in these rows as if they were human sessions. No evidence yet supports a speed improvement, lower clarification count, participant satisfaction or better learning.
 
-## Limitations and next evaluation
+## Findings and unresolved questions
 
-The board uses self-reported names and confidence. Two contributors plus an owner's conclusion do not prove agreement, and a high-confidence false explanation can still be accepted by humans. The publication gate may add overhead or encourage rushed approval. Polling defers redraw while a form has focus; stale submissions reject instead of overwriting. Browser behavior, mobile layout, network interruption and accessibility need direct checks.
+Technical checks confirm that disagreement is not silently treated as agreement, an uncovered topic blocks publication, new contributions reopen review, stale updates fail and earlier guide snapshots remain stable. The live deployment contains successful stored outcomes consistent with that workflow.
 
-Run S1 and S2 with the supplied protocol, recording timestamps, clarification counts and unresolved/unassigned topics for each condition. Use comparable task sets and reverse condition order in the second session to reduce practice effects; report the order explicitly. Retain guide exports and anonymized observations. Revise this report with raw measures, findings, design changes and unaddressed issues; preserve missing data rather than estimating it.
+The board snapshot also reveals an overgeneralized SQL conclusion: not every right-table WHERE predicate makes a LEFT JOIN behave as INNER JOIN. `WHERE r.id IS NULL` is a counterexample, reproduced in `evidence/content-check.json`. The application structures review but does not guarantee that a human-approved explanation is correct. No live note was changed during this content audit.
+
+The public board has no identity verification or delete UI, and several demonstration topics remain in the same shared workspace. User/session provenance, facilitator help and actual download outcomes cannot be reconstructed from stored state. Browser visual/interaction checks and external-group usability outcomes still need direct evidence.
+
+## Next evidence collection
+
+Use `USER_TEST_PROTOCOL.md` for actual external participants. Record date, pseudonyms/group context, condition order, task set, start/end, clarification count, unresolved/unassigned topics, assistance, observations and guide export. Preserve missing data. Link subsequent design choices and actual team handovers to their PR/decision entries.
