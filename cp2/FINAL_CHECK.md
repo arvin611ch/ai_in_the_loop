@@ -14,7 +14,7 @@ The product contains no runtime AI. The published rubric therefore reallocates t
 | Code contributions | 15 | Merged #11 for Xiao and #12/#14 for Sean; code and tests available for review | Arvin's #17/#18 remain open; each person's two merged-code minimum is not established, and the fourth member's attribution remains unresolved |
 | Review quality and steward role | 15 | Detailed reviews; Sean's substantive approval on #11 and Arvin's two on #15/#16 | Two substantive approvals made as steward for every member, with actual assignments/handoffs |
 | Decisions log | 10 | Historical entries, implementation choices and prospective rotation | Retrospective meeting/merge-day record now included; completed handoffs still need evidence, and merged #15 retains deadline/agreement questions |
-| Team sessions | 10 | End-to-end skeleton PR and peer check; owner-confirmed four-member meetings on 11/21–22 and merge day on 11/29 | Separate synchronous skeleton worksheet, exact session roles/times and contemporaneous merge plan/reflection were not captured |
+| Team sessions | 10 | End-to-end skeleton PR and peer check; owner-confirmed four-member meetings on 11/21–22 and merge day on 11/29 | Discussion-based worksheet and responsibilities are now recorded; live-coding turns, exact times and a contemporaneous merge plan/reflection were not captured |
 | **Total** | **100** | | |
 
 The current package is a runnable, documented interim submission. The evidence above does not establish every full-mark requirement. The owner-confirmed human trials and team activities are now recorded separately from technical checks; missing timing or per-person rubric evidence is not filled by inference.

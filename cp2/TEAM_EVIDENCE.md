@@ -9,7 +9,7 @@ This report links the team's work to the repository records available at the aud
 | 江晟維 / arvin611ch | Merged PRs #2/#3/#5/#6/#7; authored and assigned issues #8–#10; initial steward entry; open code PRs #17/#18 | Evaluation planning, discovery evidence, AI rules, PR template, work breakdown and acceptance criteria |
 | 蕭群恩 / xiao-0001 | Merged PR #11 and its review follow-ups; earlier PRs #1/#4 | Shared prototype, deployment, interface, tests and checkpoint documentation |
 | 王祥麟 / Sean-Fang178 | Merged PRs #12/#14, merged documentation PRs #13/#15 | Windows fix/README, frontend generator and drift test, rotation proposal, fresh-clone verification and substantive review |
-| 簡惟捷 | GitHub handle remains pending in the rotation record | Attribution requires confirmation |
+| 簡惟捷 | Design responsibility confirmed by the owner; GitHub handle remains pending | Design contribution recorded; code/account attribution remains unresolved |
 
 The contributor list also contains Jackson8787. That account approved PR #2, and issue #10 refers to a merge by it. The available records do not confirm its mapping to a named member, so this report leaves that attribution open.
 
@@ -44,7 +44,7 @@ The repository therefore documents meaningful shared work, but does not yet esta
 
 The owner has confirmed that all four members attended project discussions on 21 and 22 November, and participated in merge day on 29 November. [TEAM_SESSIONS.md](TEAM_SESSIONS.md) combines this attendance/date confirmation with the traceable PR sequence, fixes and checks. It was compiled retrospectively, with exact times and unrecorded roles left unspecified.
 
-The walking-skeleton implementation is linked through issue #8 and merged #11, with the Windows correction and frontend-sync changes in #12/#14 and a teammate fresh-clone check. The earlier discussion meetings are not relabeled as completed coding sessions; a separate synchronous build-turn worksheet was not captured.
+The walking-skeleton implementation is linked through issue #8 and merged #11, with the Windows correction and frontend-sync changes in #12/#14 and a teammate fresh-clone check. The [discussion-based planning worksheet](WALKING_SKELETON_WORKSHEET.md) now records the owner-confirmed roles: Xiao leads implementation, Arvin/Sean review and 簡惟捷 handles design. It links problems and lessons to GitHub evidence while leaving unrecorded live-coding turns unspecified.
 
 The merge-day record now describes actual integration and review events rather than a future rotation plan. It does not treat meeting attendance as authorship of every merged change or as proof of an earlier steward turn.
 

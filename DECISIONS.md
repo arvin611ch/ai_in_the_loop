@@ -137,3 +137,8 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Documentation:** cp2/USER_TRIAL_RECORDS.md maps the individuals to their saved contributions without counting aliases as people. cp2/TEAM_SESSIONS.md combines the reported attendance/dates with the GitHub integration sequence, checks and known limitations. The record is retrospective; unlogged session timings, verbatim agendas and coding roles are not invented.
 
 **Integration:** Synchronized main's merged #15 into #16. Both the rotation amendment and CP2 evidence entries were retained in DECISIONS.md when resolving the append conflict, addressing Arvin's review comment. This is a factual documentation/integration record, not a claim that all per-person code/review minimums have been met.
+
+
+### Discussion roles and worksheet clarification
+
+The owner confirmed Xiao's implementation responsibility, Arvin/Sean's review responsibility and 簡惟捷's design responsibility, and clarified that the meetings were discussions. cp2/WALKING_SKELETON_WORKSHEET.md records these roles, the minimal shared task, GitHub workflow questions, a later actual decision-log conflict, and lessons drawn from the repository follow-through. It does not relabel the discussions as a synchronous four-person coding exercise or invent meeting dialogue.

@@ -25,3 +25,16 @@ The owner supplied these additional statements:
 In the conversation, this supplemented the request to record merge day as today and the question about whether all four members participated. Relative to Sunday 29 November 2026, last Saturday/Sunday were 21 and 22 November. The report records four-member project discussions on those dates and four-member merge-day participation on 29 November, based on this confirmation.
 
 Exact meeting times, a verbatim agenda, individual speaking roles, session durations and facilitator-assistance counts were not supplied. GitHub provides the separate evidence for the implementation and review events described in the report.
+
+
+## Responsibilities and discussion format
+
+The owner added:
+
+> 我的話就主要去寫城市，如同你做的事，江和王去做review，簡是設計
+
+In context, the implementation responsibility belongs to 蕭群恩, review to 江晟維 and 王祥麟, and design to 簡惟捷. The owner then clarified:
+
+> 啊就討論而已
+
+The worksheet therefore describes discussion/planning and the subsequent implementation trail, not a four-person live-coding event. The owner also identified GitHub upload, issue/merge discussion and workflow coordination as material for the problems/reflection sections; those sections use the actual issue/PR history and recorded merge conflict as examples.

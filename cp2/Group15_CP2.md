@@ -48,7 +48,7 @@ The local service uses Python's standard library and SQLite. The hosted version 
 
 GitHub records Arvin's planning and acceptance criteria in issues #8–#10, Xiao's prototype/deployment in PR #11, and Sean's Windows fix and frontend generator in PRs #12/#14. Arvin's code PRs #17/#18 remain open; his substantive approvals on #15/#16 are now recorded. Sean's approval on #11 explains the workflow and references specific fixes. The Week 12 guidelines and PR template are merged, and the decision log includes a prospective steward rotation.
 
-[TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) maps each contribution, review and issue to the relevant criterion. All four members attended discussions on 21/22 November and merge day on 29 November, as confirmed by the owner; [TEAM_SESSIONS.md](TEAM_SESSIONS.md) links those reports to the actual integration events. A separate synchronous skeleton worksheet and complete individual code/steward minimums are not yet established.
+[TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) maps each contribution, review and issue to the relevant criterion. All four members attended discussions on 21/22 November and merge day on 29 November, as confirmed by the owner; [TEAM_SESSIONS.md](TEAM_SESSIONS.md) links those reports to the actual integration events. A [discussion-based skeleton worksheet](WALKING_SKELETON_WORKSHEET.md) records the confirmed responsibilities and later implementation trail. It does not claim a synchronous four-person coding exercise; complete individual code/steward minimums remain to be established.
 
 ## 6. AI scope
 
@@ -62,7 +62,7 @@ The product has no runtime AI interaction. People write the explanations, check 
 | Design rationale | [DESIGN_RATIONALE.md](DESIGN_RATIONALE.md) |
 | Interim evaluation and external-user records | [EVALUATION_REPORT.md](EVALUATION_REPORT.md), [USER_TRIAL_RECORDS.md](USER_TRIAL_RECORDS.md), verification and board-observation reports |
 | AI usage guidelines | Root `AI_USAGE_GUIDELINES.md` |
-| Decisions and collaboration evidence | Root `DECISIONS.md`, [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md), [TEAM_SESSIONS.md](TEAM_SESSIONS.md) |
+| Decisions and collaboration evidence | Root `DECISIONS.md`, [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md), [TEAM_SESSIONS.md](TEAM_SESSIONS.md), [walking-skeleton worksheet](WALKING_SKELETON_WORKSHEET.md) |
 | Evidence files | [evidence/README.md](evidence/README.md) |
 | Repository link | [repository.txt](repository.txt) |
 

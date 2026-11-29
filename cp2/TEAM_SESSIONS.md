@@ -2,13 +2,13 @@
 
 ## Dates and participation
 
-All four members—蕭群恩, 江晟維, 王祥麟 and 簡惟捷—participated in project discussions on 21 and 22 November and in merge day on 29 November 2026, as confirmed by the project owner. The [confirmation record](evidence/member-confirmations.md) supplies these attendance and date details; the repository provides the implementation and integration evidence below.
+All four members—蕭群恩, 江晟維, 王祥麟 and 簡惟捷—participated in project discussions on 21 and 22 November and in the merge-day discussion on 29 November 2026, as confirmed by the project owner. The owner clarified that the meetings were discussions, not a synchronous four-person coding exercise. The [confirmation record](evidence/member-confirmations.md) supplies these attendance and date details; the repository provides the implementation and integration evidence below.
 
 | Date (Taiwan) | Activity | Record |
 |---|---|---|
 | 21 November, Saturday | Project discussion | Four-member attendance confirmed; exact agenda and times not retained |
 | 22 November, Sunday | Project discussion | Four-member attendance confirmed; exact agenda and times not retained |
-| 29 November, Sunday | Merge day and CP2 integration | Four-member participation confirmed; related PRs, reviews and checks recorded in GitHub |
+| 29 November, Sunday | Merge-day discussion and CP2 integration review | Four-member participation confirmed; related PRs, reviews and checks recorded in GitHub |
 
 This account was compiled on 29 November from the confirmation and repository history. The earlier meetings are recorded as discussions, without implying that the executable prototype was already complete. Individual code and review contributions are mapped in [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md).
 
@@ -18,7 +18,7 @@ This account was compiled on 29 November from the confirmation and repository hi
 
 [Merged PR #11](https://github.com/arvin611ch/ai_in_the_loop/pull/11) provides the implementation. [#12](https://github.com/arvin611ch/ai_in_the_loop/pull/12) fixes Windows serving/setup, and [#14](https://github.com/arvin611ch/ai_in_the_loop/pull/14) adds frontend generation and a synchronization check. Sean's closing comment on issue #8 reports a fresh-clone Windows verification of the shared task. The technical workflows reproduce the corresponding states.
 
-The implementation and peer check are therefore traceable. A separate worksheet identifying each person's coding turns in a synchronous skeleton-building session was not captured.
+The implementation and peer check are therefore traceable. The [planning worksheet and implementation follow-through](WALKING_SKELETON_WORKSHEET.md) records responsibilities, the minimum task, problems and lessons. It distinguishes discussion from subsequent coding; a live-coding turn record was not captured.
 
 ## Merge day — 29 November
 

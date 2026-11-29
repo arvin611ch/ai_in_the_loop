@@ -44,3 +44,8 @@ Arvin's new substantive approvals on #15/#16 are now included in the collaborati
 ### Confirmed external participants and team dates
 
 The owner confirmed that Sean/Sean-2 are one real external participant and Musk a second external participant; they are counted as two people. USER_TRIAL_RECORDS.md maps their saved actions separately. The owner also confirmed all-four participation in project discussions on 21/22 November and merge day on 29 November. TEAM_SESSIONS.md combines that confirmation with the GitHub integration sequence; unlogged timings, agendas and roles remain unspecified. The main report, rationale, evaluation, collaboration audit and final checklist are synchronized with these additions.
+
+
+### Discussion worksheet and responsibilities
+
+The owner clarified the group responsibilities and that the meetings were discussions. A new WALKING_SKELETON_WORKSHEET.md records implementation/review/design roles, the minimal shared task, GitHub workflow questions and lessons supported by the later repository history. It does not present discussion attendance as a synchronous four-person build exercise.
