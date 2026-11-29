@@ -1,0 +1,146 @@
+import json
+import tempfile
+import threading
+import unittest
+from concurrent.futures import ThreadPoolExecutor
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+from app.server import Board, handler
+
+
+class BoardTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.board = Board(Path(self.temp.name) / 'test.sqlite3')
+        self.board.mutate('topics', {'actor': 'Alice', 'title': 'Transactions'})
+
+    def tearDown(self):
+        self.temp.cleanup()
+
+    def act(self, action, actor='Alice', **extra):
+        t = self.board.state()['topics'][0]
+        return self.board.mutate(action, dict(actor=actor, topic=t['id'], version=t['version'], **extra))
+
+    def note(self, actor='Alice', **extra):
+        return self.act('notes', actor, explanation='Atomicity means all or nothing',
+                        confidence=extra.get('confidence', 'high'), disputed=extra.get('disputed', False))
+
+    def ready(self):
+        self.note()
+        self.note('Bob')
+        self.act('owner', owner='Bob')
+        return self.act('resolve', 'Bob', resolution='Checked against lecture notes: all or nothing.')
+
+    def test_empty_topic_is_uncovered(self):
+        self.assertEqual(self.board.state()['topics'][0]['status'], 'not covered')
+
+    def test_high_confidence_does_not_automatically_agree(self):
+        self.assertEqual(self.note()['topics'][0]['status'], 'needs review')
+
+    def test_low_confidence_visible(self):
+        self.assertEqual(self.note(confidence='low')['topics'][0]['status'], 'low confidence')
+
+    def test_dispute_overrides_confidence(self):
+        self.note(confidence='low')
+        self.assertEqual(self.note('Bob', disputed=True)['topics'][0]['status'], 'disputed')
+
+    def test_single_person_cannot_resolve(self):
+        self.note()
+        self.act('owner', owner='Alice')
+        with self.assertRaises(ValueError):
+            self.act('resolve', resolution='Self approved')
+
+    def test_only_assigned_contributor_can_resolve(self):
+        self.note()
+        self.note('Bob')
+        self.act('owner', owner='Bob')
+        with self.assertRaises(ValueError):
+            self.act('resolve', resolution='Wrong reviewer')
+
+    def test_publishing_snapshot_and_reopening(self):
+        self.ready()
+        published = self.act('publish')['publications'][0]['guide']
+        self.note(disputed=True)
+        state = self.board.state()
+        self.assertEqual(state['topics'][0]['status'], 'disputed')
+        self.assertEqual(state['publications'][0]['guide'], published)
+        with self.assertRaises(ValueError):
+            self.act('publish')
+
+    def test_publish_blocked_for_uncovered_and_empty_board(self):
+        with self.assertRaises(ValueError):
+            self.act('publish')
+        empty = Board(Path(self.temp.name) / 'empty.sqlite3')
+        with self.assertRaises(ValueError):
+            empty.mutate('publish', {'actor': 'Alice'})
+
+    def test_invalid_note_rolls_back(self):
+        with self.assertRaises(ValueError):
+            self.act('notes', explanation='test', confidence='certain', disputed=False)
+        self.assertEqual(self.board.state()['topics'][0]['notes'], [])
+
+    def test_blank_names_rejected(self):
+        with self.assertRaises(ValueError):
+            self.act('owner', actor=' ', owner='Bob')
+
+    def test_topic_id_rejects_booleans_and_non_integer_types(self):
+        before = self.board.state()
+        for action in ('notes', 'owner', 'resolve'):
+            for invalid in (True, False, 1.0, '1', None, [], {}):
+                with self.subTest(action=action, topic=invalid):
+                    with self.assertRaisesRegex(ValueError, 'Topic id must be an integer'):
+                        self.board.mutate(action, {
+                            'actor': 'Alice', 'topic': invalid, 'version': 0,
+                            'owner': 'Bob', 'explanation': 'Test',
+                            'confidence': 'high', 'disputed': False,
+                            'resolution': 'Test',
+                        })
+        self.assertEqual(self.board.state(), before)
+
+    def test_concurrent_updates_do_not_silently_overwrite(self):
+        data = dict(actor='Alice', topic=1, version=0, owner='Alice')
+        def change():
+            try:
+                self.board.mutate('owner', data)
+                return True
+            except ValueError:
+                return False
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            self.assertEqual(sorted(pool.map(lambda _: change(), range(2))), [False, True])
+
+    def test_persistent_after_reopen(self):
+        self.ready()
+        self.assertEqual(Board(self.board.path).state()['topics'][0]['status'], 'agreed')
+
+    def test_two_http_clients_share_state(self):
+        server = ThreadingHTTPServer(('127.0.0.1', 0), handler(self.board))
+        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        base = f'http://127.0.0.1:{server.server_port}'
+        try:
+            for name, version in [('Alice', 0), ('Bob', 1)]:
+                request = Request(base + '/api/notes', data=json.dumps(dict(
+                    actor=name, topic=1, version=version, explanation=f'{name} notes',
+                    confidence='high', disputed=False)).encode(),
+                    headers={'Content-Type': 'application/json'})
+                with urlopen(request) as response:
+                    self.assertEqual(response.status, 200)
+            with urlopen(base + '/api/board') as response:
+                self.assertEqual(len(json.load(response)['topics'][0]['notes']), 2)
+            with urlopen(base + '/') as response:
+                self.assertIn('Study Alignment Board', response.read().decode())
+            with self.assertRaises(HTTPError) as error:
+                urlopen(Request(base + '/api/topics', data=b'[]'))
+            self.assertEqual(error.exception.code, 400)
+            error.exception.close()
+        finally:
+            server.shutdown()
+            server.server_close()
+            thread.join()
+
+
+if __name__ == '__main__':
+    unittest.main()

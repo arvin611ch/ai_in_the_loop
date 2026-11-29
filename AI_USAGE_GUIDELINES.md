@@ -42,3 +42,15 @@ The current code steward has final responsibility for deciding whether AI-assist
 **Rule 3.1 (an approval explains the change).** The approving review says in the reviewer's own words what the change does, in one or two sentences. It also makes at least one specific comment or question about the diff, such as a file and line or a check the reviewer ran. An approval that is empty or only says "ok" does not count, and the steward does not merge until one review meets this rule.
 
 For a disagreement about correctness, the team will reproduce the behavior and add or run a test that distinguishes the competing claims. For a disagreement about style, the existing formatter, linter, and documented project conventions take precedence. If evidence does not settle a significant disagreement, the code steward makes the final call and records the choice and rationale in `DECISIONS.md`.
+
+
+## 4. CP2 implementation addendum — proposed 2026-11-29
+
+This addendum is an AI-assisted proposal for team review, not a claim of a completed team policy meeting. The Week 12 revision from PR #7 is now merged into main and retained above. Its earlier open-PR snapshot is preserved in `cp2/evidence/WEEK12_GUIDELINES_PR7.md` for audit history. The addendum below remains proposed for team review.
+
+- Distinguish development assistance from runtime AI: this prototype calls no model. AI-generated implementation must still be disclosed by file and prompt-log reference in its PR.
+- Do not generate research participants, user quotes, timings, PR approvals, attendance or historical decisions. Discovery interviews must not be relabeled as prototype testing. Missing evidence is explicitly marked pending.
+- For retained code, include the actual check command and observed result. State whether verification is automated, browser-based, or with outside-team users; one does not stand in for another.
+- Have a human reviewer explain the state transitions, publication gate and concurrent-update behavior in their own words, then leave a specific question, concern or tested observation before approval.
+- Do not put grades, private chats, credentials or identifying user-test recordings into prompts or committed fixtures. Use non-sensitive examples and pseudonyms.
+- The proposed larger prototype generation in this change extends the Week 3 small-boilerplate scope. The team must decide whether to accept that scope change, review the generated work and record its decision before merging. No human adoption or approval is implied by this addendum.
