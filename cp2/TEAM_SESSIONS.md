@@ -1,39 +1,43 @@
-# Team discussions and merge-day record
+# Team discussions and merge day
 
-## Participants and provenance
+## Dates and participation
 
-The project owner confirmed that all four members participated: 蕭群恩, 江晟維, 王祥麟 and 簡惟捷. The [confirmation record](evidence/member-confirmations.md) supplies attendance and dates; GitHub supplies the implementation, integration and review history. This document was compiled retrospectively on 29 November 2026. It is not presented as contemporaneous minutes.
+All four members—蕭群恩, 江晟維, 王祥麟 and 簡惟捷—participated in project discussions on 21 and 22 November and in merge day on 29 November 2026, as confirmed by the project owner. The [confirmation record](evidence/member-confirmations.md) supplies these attendance and date details; the repository provides the implementation and integration evidence below.
 
-| Date (Taiwan) | Activity | Supported details |
+| Date (Taiwan) | Activity | Record |
 |---|---|---|
-| 21 November 2026, Saturday | Project discussion meeting | All four attended, as confirmed by the owner; exact agenda and times not recorded |
-| 22 November 2026, Sunday | Project discussion meeting | All four attended, as confirmed by the owner; exact agenda and times not recorded |
-| 29 November 2026, Sunday | Merge day / CP2 integration | All four participation confirmed; GitHub records the integrated prototype, fixes, process documents and review exchanges |
+| 21 November, Saturday | Project discussion | Four-member attendance confirmed; exact agenda and times not retained |
+| 22 November, Sunday | Project discussion | Four-member attendance confirmed; exact agenda and times not retained |
+| 29 November, Sunday | Merge day and CP2 integration | Four-member participation confirmed; related PRs, reviews and checks recorded in GitHub |
 
-The earlier meetings are recorded as project discussions, not relabeled as completed coding sessions. Roles in the code and review history are listed separately in [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md).
+This account was compiled on 29 November from the confirmation and repository history. The earlier meetings are recorded as discussions, without implying that the executable prototype was already complete. Individual code and review contributions are mapped in [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md).
 
 ## Walking-skeleton artifact
 
-The smallest end-to-end task is defined in [issue #8](https://github.com/arvin611ch/ai_in_the_loop/issues/8): A adds a topic explanation and confidence; B reads the same board and distinguishes covered from untouched topics. Arvin supplied the acceptance criteria and work breakdown.
+[Issue #8](https://github.com/arvin611ch/ai_in_the_loop/issues/8) defines the minimum shared task: member A adds an explanation and confidence level; member B reads the same board and distinguishes a covered topic from an untouched one. Arvin supplied the acceptance criteria and work breakdown.
 
-The implementation artifact is [merged PR #11](https://github.com/arvin611ch/ai_in_the_loop/pull/11), with [#12](https://github.com/arvin611ch/ai_in_the_loop/pull/12) fixing Windows setup/serving and [#14](https://github.com/arvin611ch/ai_in_the_loop/pull/14) checking frontend synchronization. Sean's closing comment on issue #8 reports a fresh-clone Windows check of that task. Current technical verification also reproduces the shared states.
+[Merged PR #11](https://github.com/arvin611ch/ai_in_the_loop/pull/11) provides the implementation. [#12](https://github.com/arvin611ch/ai_in_the_loop/pull/12) fixes Windows serving/setup, and [#14](https://github.com/arvin611ch/ai_in_the_loop/pull/14) adds frontend generation and a synchronization check. Sean's closing comment on issue #8 reports a fresh-clone Windows verification of the shared task. The technical workflows reproduce the corresponding states.
 
-This provides the implemented skeleton and its peer check. No separate timed worksheet identifies who performed each coding turn in a synchronous four-person skeleton session; the November 21/22 attendance confirmation does not establish that the executable skeleton was already complete then.
+The implementation and peer check are therefore traceable. A separate worksheet identifying each person's coding turns in a synchronous skeleton-building session was not captured.
 
 ## Merge day — 29 November
 
-**Goal:** Integrate a runnable shared board, its fixes and CP2 materials into the common repository.
+The integration goal was a runnable shared board, its fixes and CP2 materials in the common repository. GitHub records the following sequence:
 
-**Integration sequence, reconstructed from GitHub:**
+1. #7/#6 integrated the Week 12 AI guidelines and PR template.
+2. #12 and #14 brought the Windows correction and generated-frontend check into the prototype branch.
+3. #11 merged the working prototype into main, and #13 recorded the initial prospective steward rotation.
+4. #15 added the second-round, handover and alternate-reviewer proposal. Review identified further questions about its dates and agreement threshold.
+5. #16 contains the revised reports and verification records. #17/#18 remained pending at this check and are not listed as completed product integrations.
 
-1. The Week 12 AI-guideline and PR-template updates were merged through #7/#6.
-2. #12 and #14 integrated the Windows correction and generated-frontend check into the prototype branch.
-3. #11 merged the working prototype into main; #13 recorded the initial prospective rotation.
-4. #15 subsequently added the second-round/handover/alternate proposal. Its dates and team-agreement threshold remain subjects of review.
-5. #16 contains the refreshed reports and verification records. #17/#18 were still pending at this report's check and are not listed as completed product integrations.
+### Checks and integration issues
 
-**Checks and issues:** The merged implementation passes 15 Python and 7 Worker tests, and the two HTTP workflows. Review found and addressed the default-encoding crash, the tracked generated ZIP, topic-ID validation and frontend drift. Concurrent additions to DECISIONS.md produced a conflict when #15 was synchronized into #16; both entries were retained instead of choosing one side wholesale.
+The merged implementation passes 15 Python tests, 7 Worker tests and the two independent HTTP workflows. Review identified the default-encoding crash, a tracked generated ZIP, topic-ID validation and duplicated frontend maintenance; the corresponding fixes are linked above.
 
-**Technical reflection:** Cross-platform setup, generated artifacts and appended decision records all needed explicit integration checks. A merged PR and an approval should be linked to the exact tested revision. Future feature rollouts need synchronized frontend/API changes, especially the required source field in #18.
+Synchronizing #15 into #16 produced an append conflict in DECISIONS.md. Both entries were retained, preserving the rotation amendment and the CP2 evidence record.
 
-**Record limits:** The order above comes from repository events, not a pre-recorded meeting agenda. Exact session times, live speaking/coding roles, a contemporaneous rollback plan and a verbatim four-person reflection were not captured. This record establishes the reported meeting participation and the traceable integration work without assigning unrecorded actions to individual attendees.
+### Reflection
+
+The integration work highlighted three practical needs: verify setup across platforms, check generated files for drift, and preserve independent decision-log additions when resolving conflicts. Reviews should refer to the tested revision, and frontend/API rollouts should be coordinated when an input contract changes, as proposed in #18.
+
+The sequence and technical observations are reconstructed from repository events. Exact session times, live speaking/coding roles, a contemporaneous rollback plan and a verbatim four-person reflection were not retained. They are left unspecified rather than attributed to individual attendees.

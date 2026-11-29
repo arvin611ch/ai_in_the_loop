@@ -1,31 +1,27 @@
 # External-user trial records
 
-## Participants and source
+## Participants and method
 
-The project owner confirmed two real participants outside Group 15: U1 used the labels 測試人員Sean and 測試人員Sean-2; U2 used Musk. This mapping is documented in [member-confirmations.md](evidence/member-confirmations.md). Their saved contributions appear in topic 3, “LEFT JOIN 的結果”, in the [board snapshot](evidence/board-snapshot.json).
+Two people outside Group 15 tried the shared LEFT JOIN task. Participant U1 used the labels 測試人員Sean and 測試人員Sean-2; participant U2 used Musk. The project owner confirmed this mapping and their outside-team status in the [participant confirmation record](evidence/member-confirmations.md). U1's two aliases are counted as one person.
 
-The records below reconstruct each person's contribution to the same shared task. They are not two controlled baseline/tool comparisons. Individual start/end times, separate session boundaries and facilitator assistance were not logged. The shared outcome appears in guide version 3, published on 29 November 2026 at 13:49:05 UTC (21:49:05 Taiwan time).
+The account below combines that confirmation with the saved notes, owner conclusion and guide in the [board snapshot](evidence/board-snapshot.json). Both participants worked on topic 3, “LEFT JOIN 的結果”. Its outcome appears in guide version 3, published on 29 November 2026 at 13:49:05 UTC (21:49:05 Taiwan time). Individual session start/end times and facilitator assistance were not recorded.
 
-## U1 — Sean, also using Sean-2
+## U1 — Initial explanation and shared conclusion
 
-**Task:** Explain LEFT JOIN, consider a competing explanation and produce a checked conclusion.
+U1 first explained that LEFT JOIN preserves every left-side row and fills unmatched right-side columns with NULL, marking the explanation with high confidence. A second note, entered under the Sean-2 alias, used medium confidence and a disagreement flag to add two qualifications: multiple right-side matches can duplicate a left row, and a WHERE condition can remove NULL-extended rows.
 
-**Stored actions:** U1's first note explains that unmatched right-side columns become NULL, with high confidence. Their second note uses the Sean-2 alias, medium confidence and a disagreement flag to add two qualifications: multiple right-side matches can duplicate a left row, and WHERE conditions can remove NULL-extended rows. The topic records U1 as the assigned owner and resolver; guide version 3 is also published under U1's label.
+The saved topic identifies U1 as its owner and resolver. The conclusion addresses preservation of left rows, multiple matches, NULL extension and condition placement. The topic is agreed, and U1's label appears as the publisher of guide version 3. These records support the contribution, resolution and publication outcomes; they do not record elapsed time or download completion.
 
-**Observed result:** The stored conclusion covers preservation of left rows, multiple matches, NULL extension and the placement of a condition. The topic is agreed, and the guide version contains that conclusion. This supports completion of the recorded contribution/owner/publication actions, without establishing elapsed time or download success.
+The use of two aliases by one participant also illustrates an important boundary. The contributor-name rule helps organize a review, but does not verify identities or prove that two people contributed. The participant count was established separately rather than inferred from the labels.
 
-**Design finding:** The interface allowed one person to contribute under two labels. The owner's clarification was needed to establish the participant count. The two-name resolution rule is therefore a workflow aid, not identity verification or proof that two people contributed.
+## U2 — Competing explanation
 
-## U2 — Musk
+U2 added a medium-confidence note and flagged disagreement with the simplified account. The note challenged the idea that LEFT JOIN is merely “只是補 NULL”, pointing to multiple right-side matches and the effect of WHERE conditions.
 
-**Task contribution:** U2 challenged the simplified explanation in the same topic, using medium confidence and the disagreement flag.
+This contribution remains visible alongside U1's notes, and the issues it raises are covered in the saved conclusion. It is substantive feedback on the study content. The record does not attribute resolution, publication or download actions to U2, nor does it contain a direct rating of the interface.
 
-**Stored feedback:** U2 wrote that the behavior is more complicated than “只是補 NULL”, pointing to multiple matches and right-table WHERE conditions. These are substantive observations about the study content rather than a rating of interface quality.
+## Findings
 
-**Observed result:** The note remains visible beside U1's explanations, and its topics are represented in the stored owner conclusion. The record does not show U2 separately resolving the topic, publishing or downloading a guide; those actions are attributed to U1.
+The shared topic preserves competing explanations and an explicit resolution rather than replacing discussion with a single unqualified answer. At the same time, the notes and conclusion overgeneralize WHERE behavior. The [SQLite counterexample](evidence/content-check.json) demonstrates why an agreed status still requires careful reference checking.
 
-**Design finding:** Keeping competing notes visible supports a concrete content discussion. However, the note and final conclusion overgeneralize WHERE behavior. The [SQLite counterexample](evidence/content-check.json) shows why an agreed status still needs reference checking.
-
-## Interpretation and remaining measures
-
-These records now provide outside-user activity and findings for the design rationale. They do not supply the baseline task, completion times, clarification counts or four external participants specified in the original CP1 comparison threshold. The initial two demonstration topics are kept separate and are not counted as user trials. No direct usability quotes about ease, satisfaction or hesitation were supplied.
+These two individual trial records provide outside-user activity and content findings. They are not controlled baseline/tool comparisons and do not meet CP1's original four-external-participant comparison threshold. Completion times, clarification counts and direct usability feedback remain unmeasured. The two earlier demonstration topics are excluded from the participant count.
