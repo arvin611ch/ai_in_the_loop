@@ -90,3 +90,28 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Note:** This entry was written on the CP2 due date. It does not claim that any rotation happened before 2026-11-29.
 **Alternative rejected:** Rotating by checkpoint. With three checkpoints and four people, one member would never serve.
 **Led by:** 王祥麟 (proposal). The order takes effect only once the other three members approve this PR.
+
+## 2026-11-29 — Steward rotation: second round, handover record and alternate reviewer
+**What:** Amends the rotation entry above in response to the review on PR #13.
+
+| Period | Code steward | Alternate (reviews the steward's own PRs) |
+|---|---|---|
+| 2026-11-30 – 2026-12-06 | 蕭群恩 (`xiao-0001`) | 王祥麟 |
+| 2026-12-07 – 2026-12-13 | 王祥麟 (`Sean-Fang178`) | 簡惟捷 |
+| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle pending) | C.W. Arvin Chiang |
+| 2026-12-21 – 2026-12-27 | C.W. Arvin Chiang (`arvin611ch`) | 蕭群恩 |
+| 2026-12-28 – 2027-01-03 | 蕭群恩 | 王祥麟 |
+| 2027-01-04 – 2027-01-10 | 王祥麟 | 簡惟捷 |
+| 2027-01-11 – 2027-01-17 | 簡惟捷 | C.W. Arvin Chiang |
+
+**Handover record:** At each handover the incoming steward adds a dated entry here, using the template below. The outgoing steward's LINE post is no longer the only record.
+
+```
+## YYYY-MM-DD — Steward handover: <outgoing> → <incoming>
+**Open PRs:** #n, #m (or "none")
+**Acknowledged by incoming steward:** yes, YYYY-MM-DD
+```
+
+**Why:** CP1 §1 says everyone serves as steward at least twice, and the first table gave three of us only one turn. With a second round, everyone serves twice by 2027-01-17. Arvin's initial term (2026-09-21 – 2026-11-29) counts as his first turn. If CP3 falls before 2027-01-17, the team shortens the remaining periods in a new entry instead of dropping anyone's turn. The alternate column closes the review gap when the steward opens a PR.
+**Alternative rejected:** Amending the charter down to one turn each. That would quietly weaken a CP1 commitment.
+**Led by:** 王祥麟 (proposal). Takes effect once another member approves this PR.
