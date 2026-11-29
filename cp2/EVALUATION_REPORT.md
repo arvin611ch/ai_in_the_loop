@@ -1,34 +1,46 @@
-# Interim evaluation report — 2026-11-29
+# Interim evaluation report
 
-## Question and success threshold
+## Evaluation question
 
-Does the board help an outside-team study group turn individual explanations into a shared guide with fewer unresolved/unassigned topics than its chat/document workflow? CP1 calls for two complete comparisons with external groups, at least four participants total. In both comparisons, the board must leave no more unresolved topics and improve either completion time or clarification-message count. We retain that threshold; it has not been met.
+Does the board help an outside-team study group produce a shared guide with fewer unresolved or unassigned topics than its usual chat-and-document workflow?
+
+CP1 defines the minimum comparison as two complete group sessions with at least four external participants in total. In both comparisons, the tool should leave no more unresolved topics and improve either completion time or clarification count. The current evidence does not yet establish that threshold.
 
 ## Evidence collected
 
-| Evidence | What it supports | What it cannot establish |
+| Evidence | Result supported | Limitation |
 |---|---|---|
-| Two CP1 discovery conversations reported in merged PR #5 | Missing coverage, buried decisions and version uncertainty motivated the problem | Prototype usability or improvement against baseline |
-| 13 automated software tests | State rules, input checks, ownership, persistence, publication snapshots, competing updates and two-client HTTP access | Real-user task success, satisfaction, learning, browser usability |
-| GitHub PR-list snapshot retrieved 2026-11-29 | PRs #1–#5 merged; #6–#7 open at retrieval | Four substantive code contributors or required steward-review quality |
+| Two CP1 discovery conversations | Missing coverage and lost discussion records motivated the design | Discovery interviews, not prototype trials |
+| 20 Python tests | State rules, validation, ownership, persistence, concurrency, guide snapshots, HTTP serving and frontend synchronization | Software behavior |
+| 10 Worker tests | Hosted interaction rules, CORS and competing writes | Mocked technical checks |
+| Two fresh-database HTTP workflows | Coverage/owner handoff and reopening/versioned publication pass | Automated clients |
+| Live-board snapshot and owner confirmation | 3 agreed topics, 3 guide versions; two external participants identified in topic 3 | Individual session timing, facilitator help and downloads not logged |
+| Two individual external-user trial records | U1 contributes under Sean/Sean-2 and records the conclusion; U2/Musk contributes a competing explanation | Same shared task; no baseline or task-duration measures |
+| Teammate reports in issues #8/#9 | Fresh-clone setup and API workflow on Windows 11/Python 3.13.11; 20 tests passed | Reported by a project member |
 
-The complete machine test output is `evidence/automated-tests.txt`. No real-user measures, browser screenshots or Week 12 demo records were available at preparation time. Tests use synthetic explanations and named clients; these clients are not research participants.
+Commands and raw results are linked from [TECHNICAL_VERIFICATION.md](TECHNICAL_VERIFICATION.md). [BOARD_OBSERVATIONS.md](BOARD_OBSERVATIONS.md) documents the live snapshot, and [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) covers the collaboration audit, including the latest substantive approvals on #15/#16.
 
-## Hosted implementation verification
+## Findings
 
-The prototype is live at https://xiaoce.me/study-board/. Seven additional Worker tests passed. The deployed API returned the correct CORS headers for the personal domain and passed the create-topic → two demo contributors → dispute → owner → resolution → published-guide walkthrough against D1. The board contains one clearly labeled synthetic demonstration. This is deployment verification, not a real-user study or evidence of improved study outcomes. Browser visual testing remains pending. See `../deployment/README.md`.
+The technical workflows verify the intended state transitions. An uncovered topic blocks publication; high confidence alone does not establish agreement; a contributing owner must record the resolution; and a new note reopens review. Stale writes are rejected, while an earlier published guide remains unchanged after a later revision. Independent clients read the same state, and data persists when the database is reopened.
 
-## Results so far
+The live board contains outcomes consistent with this workflow, including separate explanations, disagreement flags, owner conclusions and successive guide versions. The project owner has confirmed two external participants and the alias mapping, allowing their saved actions to be attributed in [USER_TRIAL_RECORDS.md](USER_TRIAL_RECORDS.md). The lack of an event history still prevents reconstructing exact individual task durations or facilitator assistance. Download completion is not recorded by the API.
 
-| Session | Participants | Baseline time / clarifications / unresolved | Board time / clarifications / unresolved | Outcome |
-|---|---|---|---|---|
-| S1 | Not conducted/documented | Not measured | Not measured | Pending |
-| S2 | Not conducted/documented | Not measured | Not measured | Pending |
+A content check also found an overgeneralized LEFT JOIN statement in the saved guide. A right-table WHERE predicate removes unmatched rows only if it rejects their NULL-extended values; `WHERE r.id IS NULL` is a counterexample. The [SQLite check](evidence/content-check.json) demonstrates the difference. This illustrates the boundary of the tool: it records human agreement but does not guarantee a correct explanation. The audit left the live notes unchanged.
 
-No claim of faster work, fewer clarification messages, accurate study content or successful real-world collaboration is supported yet. The current result is a runnable technical prototype with behavior verified at the model/API level.
+## External-user records and comparison status
 
-## Limitations and next evaluation
+| Record | Participant context | Stored activity and outcome | Measures unavailable |
+|---|---|---|---|
+| U1 | One external participant using Sean and Sean-2 | Two explanations; owner/resolver; publication of guide 3 under the participant's label | Start/end time, clarification count, assistance and download completion |
+| U2 | A second external participant, Musk | Medium-confidence competing note and explicit disagreement; the issue appears in the recorded conclusion | Separate completion time, direct usability rating and independent publishing/download outcome |
 
-The board uses self-reported names and confidence. Two contributors plus an owner's conclusion do not prove agreement, and a high-confidence false explanation can still be accepted by humans. The publication gate may add overhead or encourage rushed approval. Polling defers redraw while a form has focus; stale submissions reject instead of overwriting. Browser behavior, mobile layout, network interruption and accessibility need direct checks.
+The project owner confirmed that both are real people outside Group 15. Their activity is documented separately even though it concerns the same shared topic. The first two demonstration topics and automated clients are not counted as external participants.
 
-Run S1 and S2 with the supplied protocol, recording timestamps, clarification counts and unresolved/unassigned topics for each condition. Use comparable task sets and reverse condition order in the second session to reduce practice effects; report the order explicitly. Retain guide exports and anonymized observations. Revise this report with raw measures, findings, design changes and unaddressed issues; preserve missing data rather than estimating it.
+The two individual records provide real-user content findings, but do not constitute the two controlled group comparisons with at least four external participants specified in CP1. Baseline measures and individual session boundaries were not recorded. There is therefore no measured claim of faster preparation, fewer clarification messages, improved satisfaction or better learning.
+
+The owner also confirmed four-member project discussions on 21/22 November and merge-day participation on 29 November. These are documented with their provenance in [TEAM_SESSIONS.md](TEAM_SESSIONS.md), separately from product-outcome measures.
+
+## Next steps
+
+For subsequent comparative sessions, use [USER_TEST_PROTOCOL.md](USER_TEST_PROTOCOL.md), recording condition order, task familiarity, start/end times, clarification counts, unresolved/unassigned topics and facilitator help. Keep the resulting guides and observations, then link each design change to its finding and decision record. Browser usability, mobile interaction and the cost of the publication gate remain open questions.

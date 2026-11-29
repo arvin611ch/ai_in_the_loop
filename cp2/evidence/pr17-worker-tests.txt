@@ -1,0 +1,16 @@
+✔ confidence and dispute states never auto-agree (1.018083ms)
+✔ owner and two distinct note authors required (0.13875ms)
+✔ publication snapshot survives reopened discussion (2.704959ms)
+✔ stale writes, blank fields and invalid data rejected (0.097375ms)
+✔ next_step matches the Python order of requirements (0.074625ms)
+✔ separate HTTP clients share persistent state (21.498167ms)
+✔ concurrent HTTP topic creates are retained through CAS retry (0.453916ms)
+✔ CORS preflight, malformed body and unknown paths (0.789791ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 80.928042

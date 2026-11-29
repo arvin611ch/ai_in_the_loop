@@ -1,79 +1,137 @@
 [
   {
-    "number": 7,
-    "title": "Week 12: rewrite three AI usage rules so they can be checked from a PR",
-    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/7",
-    "state": "open",
-    "merged_at": null,
-    "created_at": "2026-11-24T09:39:34Z",
-    "updated_at": "2026-11-24T09:41:12Z",
-    "author": "arvin611ch",
-    "head": "arvin/guidelines-week12"
-  },
-  {
-    "number": 6,
-    "title": "Add the Week 12 PR template (.github/pull_request_template.md)",
-    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/6",
-    "state": "open",
-    "merged_at": null,
-    "created_at": "2026-11-24T09:38:41Z",
-    "updated_at": "2026-11-24T09:41:15Z",
-    "author": "arvin611ch",
-    "head": "arvin/pr-template-week12"
-  },
-  {
-    "number": 5,
-    "title": "CP1 \u00a72: add the two user conversations (evidence criterion)",
-    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/5",
-    "state": "closed",
-    "merged_at": "2026-10-25T15:25:33Z",
-    "created_at": "2026-10-25T14:56:49Z",
-    "updated_at": "2026-10-25T15:25:34Z",
-    "author": "arvin611ch",
-    "head": "arvin/cp1-evidence-status"
-  },
-  {
-    "number": 4,
-    "title": "Add CP1 draft (Study Alignment Board)",
-    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/4",
-    "state": "closed",
-    "merged_at": "2026-10-25T14:23:07Z",
-    "created_at": "2026-10-25T11:54:11Z",
-    "updated_at": "2026-10-25T14:23:24Z",
+    "number": 1,
+    "title": "Add placeholder HELLO.md (PR workflow test)",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/1",
+    "state": "MERGED",
+    "merged_at": "2026-09-21T04:15:09Z",
     "author": "xiao-0001",
-    "head": "xiao/cp1-draft"
-  },
-  {
-    "number": 3,
-    "title": "Add draft evaluation plan",
-    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/3",
-    "state": "closed",
-    "merged_at": "2026-09-21T15:32:56Z",
-    "created_at": "2026-09-21T14:34:40Z",
-    "updated_at": "2026-09-21T15:32:56Z",
-    "author": "arvin611ch",
-    "head": "arvin/evaluation-plan"
+    "head": "hello-xiao"
   },
   {
     "number": 2,
     "title": "Add draft AI usage guidelines",
     "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/2",
-    "state": "closed",
+    "state": "MERGED",
     "merged_at": "2026-09-21T04:14:26Z",
-    "created_at": "2026-09-21T03:50:44Z",
-    "updated_at": "2026-09-21T04:14:26Z",
     "author": "arvin611ch",
     "head": "arvin/ai-usage-guidelines"
   },
   {
-    "number": 1,
-    "title": "Add placeholder HELLO.md (PR workflow test)",
-    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/1",
-    "state": "closed",
-    "merged_at": "2026-09-21T04:15:09Z",
-    "created_at": "2026-09-21T03:50:10Z",
-    "updated_at": "2026-09-21T04:15:10Z",
+    "number": 3,
+    "title": "Add draft evaluation plan",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/3",
+    "state": "MERGED",
+    "merged_at": "2026-09-21T15:32:56Z",
+    "author": "arvin611ch",
+    "head": "arvin/evaluation-plan"
+  },
+  {
+    "number": 4,
+    "title": "Add CP1 draft (Study Alignment Board)",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/4",
+    "state": "MERGED",
+    "merged_at": "2026-10-25T14:23:07Z",
     "author": "xiao-0001",
-    "head": "hello-xiao"
+    "head": "xiao/cp1-draft"
+  },
+  {
+    "number": 5,
+    "title": "CP1 \u00a72: add the two user conversations (evidence criterion)",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/5",
+    "state": "MERGED",
+    "merged_at": "2026-10-25T15:25:33Z",
+    "author": "arvin611ch",
+    "head": "arvin/cp1-evidence-status"
+  },
+  {
+    "number": 6,
+    "title": "Add the Week 12 PR template (.github/pull_request_template.md)",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/6",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T09:50:55Z",
+    "author": "arvin611ch",
+    "head": "arvin/pr-template-week12"
+  },
+  {
+    "number": 7,
+    "title": "Week 12: rewrite three AI usage rules so they can be checked from a PR",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/7",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T09:50:53Z",
+    "author": "arvin611ch",
+    "head": "arvin/guidelines-week12"
+  },
+  {
+    "number": 11,
+    "title": "Build and deploy the CP1 Study Alignment Board for CP2",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/11",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T10:06:34Z",
+    "author": "xiao-0001",
+    "head": "xiao/cp2-prototype"
+  },
+  {
+    "number": 12,
+    "title": "Fix Windows crash on GET / and complete README setup (#8, #9)",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/12",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T10:06:05Z",
+    "author": "Sean-Fang178",
+    "head": "sean/cp2-prototype-fixes"
+  },
+  {
+    "number": 13,
+    "title": "DECISIONS.md: propose a weekly code steward rotation (#10)",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/13",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T10:07:29Z",
+    "author": "Sean-Fang178",
+    "head": "sean/steward-rotation"
+  },
+  {
+    "number": 14,
+    "title": "Generate the Pages frontend from app/index.html and test for drift",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/14",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T10:06:08Z",
+    "author": "Sean-Fang178",
+    "head": "sean/sync-pages-frontend"
+  },
+  {
+    "number": 15,
+    "title": "DECISIONS.md: second steward round, handover record, alternate reviewer",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T14:53:44Z",
+    "author": "Sean-Fang178",
+    "head": "sean/steward-rotation-followup"
+  },
+  {
+    "number": 16,
+    "title": "Update CP2 evaluation and collaboration evidence from the live board and GitHub",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16",
+    "state": "OPEN",
+    "merged_at": null,
+    "author": "xiao-0001",
+    "head": "xiao/cp2-evidence-update"
+  },
+  {
+    "number": 17,
+    "title": "Show what each topic still needs before the guide can be published",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T15:39:48Z",
+    "author": "arvin611ch",
+    "head": "arvin/publish-blockers"
+  },
+  {
+    "number": 18,
+    "title": "Require a source (\u53c3\u8003\u4f9d\u64da) when an owner confirms a resolution",
+    "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18",
+    "state": "MERGED",
+    "merged_at": "2026-11-29T15:40:06Z",
+    "author": "arvin611ch",
+    "head": "arvin/resolution-source"
   }
 ]

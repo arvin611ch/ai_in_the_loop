@@ -1,0 +1,1301 @@
+{
+  "retrieved_at_utc": "2026-11-29T15:50:01.095568+00:00",
+  "data": {
+    "repository": {
+      "nameWithOwner": "arvin611ch/ai_in_the_loop",
+      "pullRequests": {
+        "nodes": [
+          {
+            "number": 1,
+            "title": "Add placeholder HELLO.md (PR workflow test)",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/1",
+            "state": "MERGED",
+            "createdAt": "2026-09-21T03:50:10Z",
+            "updatedAt": "2026-09-21T04:15:10Z",
+            "mergedAt": "2026-09-21T04:15:09Z",
+            "author": {
+              "login": "xiao-0001"
+            },
+            "mergedBy": {
+              "login": "arvin611ch"
+            },
+            "baseRefName": "main",
+            "headRefName": "hello-xiao",
+            "files": {
+              "nodes": [
+                {
+                  "path": "HELLO.md",
+                  "additions": 7,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "COMMENTED",
+                  "body": "okay",
+                  "submittedAt": "2026-09-21T04:14:29Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/1#pullrequestreview-5263007735"
+                },
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "APPROVED",
+                  "body": "ok",
+                  "submittedAt": "2026-09-21T04:15:02Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/1#pullrequestreview-5263009484"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 2,
+            "title": "Add draft AI usage guidelines",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/2",
+            "state": "MERGED",
+            "createdAt": "2026-09-21T03:50:44Z",
+            "updatedAt": "2026-09-21T04:14:26Z",
+            "mergedAt": "2026-09-21T04:14:26Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": {
+              "login": "Jackson8787"
+            },
+            "baseRefName": "main",
+            "headRefName": "arvin/ai-usage-guidelines",
+            "files": {
+              "nodes": [
+                {
+                  "path": "AI_USAGE_GUIDELINES.md",
+                  "additions": 40,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "Jackson8787"
+                  },
+                  "state": "APPROVED",
+                  "body": "",
+                  "submittedAt": "2026-09-21T04:13:46Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/2#pullrequestreview-5263005577"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 3,
+            "title": "Add draft evaluation plan",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/3",
+            "state": "MERGED",
+            "createdAt": "2026-09-21T14:34:40Z",
+            "updatedAt": "2026-09-21T15:32:56Z",
+            "mergedAt": "2026-09-21T15:32:56Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
+            "baseRefName": "main",
+            "headRefName": "arvin/evaluation-plan",
+            "files": {
+              "nodes": [
+                {
+                  "path": "EVALUATION_PLAN.md",
+                  "additions": 46,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "APPROVED",
+                  "body": "look great!",
+                  "submittedAt": "2026-09-21T15:32:47Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/3#pullrequestreview-5268549211"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 4,
+            "title": "Add CP1 draft (Study Alignment Board)",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/4",
+            "state": "MERGED",
+            "createdAt": "2026-10-25T11:54:11Z",
+            "updatedAt": "2026-10-25T14:23:24Z",
+            "mergedAt": "2026-10-25T14:23:07Z",
+            "author": {
+              "login": "xiao-0001"
+            },
+            "mergedBy": {
+              "login": "arvin611ch"
+            },
+            "baseRefName": "main",
+            "headRefName": "xiao/cp1-draft",
+            "files": {
+              "nodes": [
+                {
+                  "path": "cp1/Group15_CP1.md",
+                  "additions": 175,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp1/Group15_CP1.pdf",
+                  "additions": 0,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "APPROVED",
+                  "body": "ok",
+                  "submittedAt": "2026-10-25T14:22:54Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/4#pullrequestreview-5643648767"
+                },
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "APPROVED",
+                  "body": "",
+                  "submittedAt": "2026-10-25T14:23:24Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/4#pullrequestreview-5643650265"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "body": "okay",
+                  "createdAt": "2026-10-25T14:22:30Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/4#issuecomment-6398815135"
+                }
+              ]
+            }
+          },
+          {
+            "number": 5,
+            "title": "CP1 §2: add the two user conversations (evidence criterion)",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/5",
+            "state": "MERGED",
+            "createdAt": "2026-10-25T14:56:49Z",
+            "updatedAt": "2026-10-25T15:25:34Z",
+            "mergedAt": "2026-10-25T15:25:33Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
+            "baseRefName": "main",
+            "headRefName": "arvin/cp1-evidence-status",
+            "files": {
+              "nodes": [
+                {
+                  "path": "cp1/Group15_CP1.md",
+                  "additions": 23,
+                  "deletions": 16
+                },
+                {
+                  "path": "cp1/Group15_CP1.pdf",
+                  "additions": 0,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "APPROVED",
+                  "body": "ok",
+                  "submittedAt": "2026-10-25T15:25:25Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/5#pullrequestreview-5643854980"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 6,
+            "title": "Add the Week 12 PR template (.github/pull_request_template.md)",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/6",
+            "state": "MERGED",
+            "createdAt": "2026-11-24T09:38:41Z",
+            "updatedAt": "2026-11-29T09:50:55Z",
+            "mergedAt": "2026-11-29T09:50:55Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": null,
+            "baseRefName": "main",
+            "headRefName": "arvin/pr-template-week12",
+            "files": {
+              "nodes": [
+                {
+                  "path": ".github/PULL_REQUEST_TEMPLATE.md",
+                  "additions": 0,
+                  "deletions": 8
+                },
+                {
+                  "path": ".github/pull_request_template.md",
+                  "additions": 23,
+                  "deletions": 0
+                },
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 6,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": []
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 7,
+            "title": "Week 12: rewrite three AI usage rules so they can be checked from a PR",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/7",
+            "state": "MERGED",
+            "createdAt": "2026-11-24T09:39:34Z",
+            "updatedAt": "2026-11-29T09:50:53Z",
+            "mergedAt": "2026-11-29T09:50:53Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
+            "baseRefName": "main",
+            "headRefName": "arvin/guidelines-week12",
+            "files": {
+              "nodes": [
+                {
+                  "path": ".github/PULL_REQUEST_TEMPLATE.md",
+                  "additions": 0,
+                  "deletions": 8
+                },
+                {
+                  "path": ".github/pull_request_template.md",
+                  "additions": 23,
+                  "deletions": 0
+                },
+                {
+                  "path": "AI_USAGE_GUIDELINES.md",
+                  "additions": 9,
+                  "deletions": 5
+                },
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 12,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "APPROVED",
+                  "body": "look great!",
+                  "submittedAt": "2026-11-29T09:50:33Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/7#pullrequestreview-6102351444"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 11,
+            "title": "Build and deploy the CP1 Study Alignment Board for CP2",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/11",
+            "state": "MERGED",
+            "createdAt": "2026-11-29T09:52:32Z",
+            "updatedAt": "2026-11-29T10:06:34Z",
+            "mergedAt": "2026-11-29T10:06:34Z",
+            "author": {
+              "login": "xiao-0001"
+            },
+            "mergedBy": {
+              "login": "Sean-Fang178"
+            },
+            "baseRefName": "main",
+            "headRefName": "xiao/cp2-prototype",
+            "files": {
+              "nodes": [
+                {
+                  "path": ".gitignore",
+                  "additions": 5,
+                  "deletions": 0
+                },
+                {
+                  "path": "AI_USAGE_GUIDELINES.md",
+                  "additions": 12,
+                  "deletions": 0
+                },
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 58,
+                  "deletions": 0
+                },
+                {
+                  "path": "README.md",
+                  "additions": 76,
+                  "deletions": 1
+                },
+                {
+                  "path": "app/__init__.py",
+                  "additions": 0,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/index.html",
+                  "additions": 145,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/server.py",
+                  "additions": 169,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/DESIGN_RATIONALE.md",
+                  "additions": 32,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/EVALUATION_REPORT.md",
+                  "additions": 34,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/Group15_CP2.md",
+                  "additions": 49,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/PR_DESCRIPTION.md",
+                  "additions": 33,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/TEAM_EVIDENCE.md",
+                  "additions": 34,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/USER_TEST_PROTOCOL.md",
+                  "additions": 34,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/CP1_REMOTE_2026-11-29.md",
+                  "additions": 182,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/WEEK12_GUIDELINES_PR7.md",
+                  "additions": 46,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/automated-tests.txt",
+                  "additions": 27,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/github_prs.json",
+                  "additions": 79,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/package_submission.py",
+                  "additions": 25,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/repository.txt",
+                  "additions": 1,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/README.md",
+                  "additions": 36,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/__init__.py",
+                  "additions": 0,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/.gitignore",
+                  "additions": 3,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/.openai/hosting.json",
+                  "additions": 5,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/README.md",
+                  "additions": 9,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/drizzle/0000_study_board.sql",
+                  "additions": 1,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/drizzle/meta/_journal.json",
+                  "additions": 13,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/package.json",
+                  "additions": 9,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/scripts/build.mjs",
+                  "additions": 6,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/tests/board.test.mjs",
+                  "additions": 82,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/worker/index.js",
+                  "additions": 109,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/pages/index.html",
+                  "additions": 145,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/sync_pages.py",
+                  "additions": 29,
+                  "deletions": 0
+                },
+                {
+                  "path": "prompt_logs/2026-11-29-cp2.md",
+                  "additions": 52,
+                  "deletions": 0
+                },
+                {
+                  "path": "tests/test_board.py",
+                  "additions": 146,
+                  "deletions": 0
+                },
+                {
+                  "path": "tests/test_pages_sync.py",
+                  "additions": 13,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted technical self-review (not a human code-steward approval):\n\nThe change carries the CP1 workflow through both runtimes: explanations remain separate, a human flags disagreement, a contributing assigned owner records a resolution after two distinct named contributors have added notes, and the publication gate is checked server-side. New notes clear the current resolution while old published guides remain snapshots.\n\nA concrete issue found and fixed during review: `cp2/package_submission.py` referenced the old uppercase `.github/PULL_REQUEST_TEMPLATE.md`. Main now uses `.github/pull_request_template.md`; the helper was corrected and the ZIP rebuilt so packaging also works on case-sensitive filesystems. The main-branch decision-log conflict was resolved by retaining both the Week 12 entries and CP2 implementation entries.\n\nValidation after syncing main: 13 Python tests and 7 Worker tests passed; JavaScript syntax and frontend-source consistency checks passed. In particular, the concurrency tests verify that competing topic writes cannot silently overwrite each other, and the publication test verifies that a new disputed note reopens review without rewriting a published snapshot.\n\nRemaining reviewer checks: run the two-browser UI workflow and confirm that self-reported names plus owner confirmation are an acceptable classroom boundary. This implementation does not authenticate identities or collect unanimous approval. External-user sessions, per-person collaboration evidence, full verbatim AI transcript and human author disposition remain pending as stated in the report. No human approval or completed research session is claimed by this comment.\n",
+                  "submittedAt": "2026-11-29T09:52:52Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/11#pullrequestreview-6102358913"
+                },
+                {
+                  "author": {
+                    "login": "Sean-Fang178"
+                  },
+                  "state": "COMMENTED",
+                  "body": "Review comments, not an approval. This review is AI-assisted (Claude Code, Claude Opus 5.5). Under rule 3.1 the approval itself has to be in a human reviewer's own words, so I am not approving here.\n\nWhat I checked: I ran the tests on Windows 11 with Python 3.13.11, followed the README on a fresh clone, and read `app/server.py`, `deployment/backend/worker/index.js` and the frontend's rendering code. User text is inserted with text nodes, and `innerHTML` is only used for static form markup, so I found no XSS.\n\n1. **Blocking on Windows: `GET /` crashes.** `Path.read_text()` with no encoding uses cp950 on Taiwanese Windows, and `index.html` contains Chinese text, so `test_two_http_clients_share_state` errors and the browser gets a dropped connection. #12 fixes it (`encoding='utf-8'`) and targets this branch. Please merge #12 into `xiao/cp2-prototype` before this PR goes into main.\n2. **`cp2/Group15_CP2.zip` is both tracked and listed in `.gitignore`.** It is a build output of `cp2/package_submission.py`, so the committed copy will go stale as soon as any document changes. Suggest `git rm --cached` it and attaching the ZIP to the E3 submission instead.\n3. **The two backends disagree on the topic id type.** Python accepts `{\"topic\": true, ...}` as topic 1, because `bool` is an `int` and SQLite binds it as 1. The Worker rejects it, because `true !== 1`. This is minor, but the README says the server enforces the rules even against crafted requests. An `isinstance(data.get('topic'), int) and not isinstance(..., bool)` check would make Python match the Worker.\n4. **The frontend is duplicated.** `app/index.html` and `deployment/pages/index.html` differ only in `API_BASE` (line 73), so any UI fix has to be made twice. This does not need to block CP2, but a follow-up could generate the Pages copy from the app copy in `scripts/build.mjs`.\n\nBefore merge, items 1 and 2 matter. Items 3 and 4 could be follow-up issues.\n",
+                  "submittedAt": "2026-11-29T09:55:20Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/11#pullrequestreview-6102366618"
+                },
+                {
+                  "author": {
+                    "login": "Sean-Fang178"
+                  },
+                  "state": "APPROVED",
+                  "body": "這個 PR 實作了 CP1 的 Study Alignment Board：筆記、信心程度、標記有分歧、指派負責人，全部 agreed 才能發布。我照 README 在乾淨的 clone 上跑過，沒人碰的主題會顯示 not covered。我在 review 提的 zip 檔和 topic id 型別檢查，你都修好了（fbd1e8f）。",
+                  "submittedAt": "2026-11-29T10:06:20Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/11#pullrequestreview-6102402106"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "Thanks for the concrete checks. AI-assisted author response (OpenAI Codex / GPT-6), not a steward approval:\n\n1. I inspected #12 and ran its exact head in a separate checkout with `python3 -X warn_default_encoding -m unittest discover -s tests -v`: all 13 tests passed on macOS/Python 3.14.7. The UTF-8 fix and README changes are kept in #12 so its contribution remains distinct; I left the results there. It still needs a human review before integration into this branch, so the Windows blocker is not being marked resolved here yet.\n2. Fixed: removed `cp2/Group15_CP2.zip` from the Git index and retained its ignore rule. `python3 cp2/package_submission.py` still builds the ZIP locally for E3; that artifact is no longer committed.\n3. Fixed: Python now requires `type(topic) is int` before SQLite binding. A new regression test rejects booleans, floats, strings, null, lists and objects across notes/owner/resolve without changing the board. The CP2 branch now passes 14 Python tests.\n4. Agreed as a nonblocking follow-up: generate the hosted page from app/index.html rather than hand-editing the API_BASE variant. The current copies remain synchronized; this response does not claim the duplication has already been removed.\n\nI also read #13 and left specific questions about CP1's two-turn commitment and keeping handover evidence in GitHub. Neither COMMENT review is represented as a human approval.\n",
+                  "createdAt": "2026-11-29T09:59:51Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/11#issuecomment-7254136413"
+                },
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "Review follow-up: the frontend-generation item now has a concrete fix in #14, targeting this branch. I checked its exact head, ran all 15 tests, verified regeneration produces no diff, and confirmed that intentional source drift and missing/duplicate API anchors are detected. I left the detailed review there. #12's rebased current head also passes all 14 tests with default-encoding warnings enabled. Both are still open; this comment does not claim either has been integrated or human-approved.\n",
+                  "createdAt": "2026-11-29T10:05:36Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/11#issuecomment-7254202118"
+                }
+              ]
+            }
+          },
+          {
+            "number": 12,
+            "title": "Fix Windows crash on GET / and complete README setup (#8, #9)",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/12",
+            "state": "MERGED",
+            "createdAt": "2026-11-29T09:52:37Z",
+            "updatedAt": "2026-11-29T10:06:05Z",
+            "mergedAt": "2026-11-29T10:06:05Z",
+            "author": {
+              "login": "Sean-Fang178"
+            },
+            "mergedBy": {
+              "login": "Sean-Fang178"
+            },
+            "baseRefName": "xiao/cp2-prototype",
+            "headRefName": "sean/cp2-prototype-fixes",
+            "files": {
+              "nodes": [
+                {
+                  "path": "README.md",
+                  "additions": 19,
+                  "deletions": 1
+                },
+                {
+                  "path": "app/server.py",
+                  "additions": 1,
+                  "deletions": 1
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted review comment (OpenAI Codex / GPT-6), not an approval under rule 3.1.\n\nI checked both changed files and tested commit df03a450597fa0c74caca6afc5ef702b6f43710f in a separate checkout. `python3 -X warn_default_encoding -m unittest discover -s tests -v` passed all 13 tests on macOS/Python 3.14.7, including `GET /`, without default-encoding warnings. I did not rerun Windows; the Windows 3.13.11 result remains your reported validation.\n\nThe explicit UTF-8 read is the right fix: it matches the HTML bytes and the response charset, and does not rely on every user remembering an environment setting. The README additions also supply the missing clone/root-directory steps, Windows command name and project-document links.\n\nOne verification detail for testing before the parent PR merges: a fresh clone currently lands on main, so check out this PR branch to test the prototype. The README's final main-branch setup becomes correct after #11 merges. The independent browser walkthrough checkbox remains open; these API tests do not complete it.\n\nNo additional blocker identified in this two-file diff. This comment records the technical checks only; a human steward still needs to supply their own review before integration into xiao/cp2-prototype. I am keeping this fix in your PR rather than duplicating the one-line patch in #11.\n",
+                  "submittedAt": "2026-11-29T09:59:47Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/12#pullrequestreview-6102380693"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "Follow-up on the rebased head ee9f6e2e24a1e83c8b0c7d25739908a0bea2f0dc: I reran `python3 -X warn_default_encoding -m unittest discover -s tests -v` in a separate checkout. All 14 tests passed on macOS/Python 3.14.7, including the newly added topic-ID regression and GET /. My earlier result referred to the old head and its 13-test suite; this updates the verification to the current commit. No default-encoding warnings were emitted. This remains an AI-assisted technical comment, not a human approval or a Windows rerun.\n",
+                  "createdAt": "2026-11-29T10:05:34Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/12#issuecomment-7254201833"
+                }
+              ]
+            }
+          },
+          {
+            "number": 13,
+            "title": "DECISIONS.md: propose a weekly code steward rotation (#10)",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/13",
+            "state": "MERGED",
+            "createdAt": "2026-11-29T09:52:40Z",
+            "updatedAt": "2026-11-29T10:07:29Z",
+            "mergedAt": "2026-11-29T10:07:29Z",
+            "author": {
+              "login": "Sean-Fang178"
+            },
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
+            "baseRefName": "main",
+            "headRefName": "sean/steward-rotation",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 17,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted review comment (OpenAI Codex / GPT-6), not an approval or personal acceptance of the proposed schedule.\n\nThe entry usefully distinguishes a future rotation proposal from past activity, names the incoming steward and requires confirmation at handover. I checked the diff against the existing CP1 charter and the current guidelines. Two points need an explicit decision:\n\n1. CP1 §1 says everyone serves as steward at least twice. This table gives 蕭群恩, 王祥麟 and 簡惟捷 one scheduled turn each. Please either add a second turn for everyone or explicitly propose a charter amendment with the reason; this schedule should not silently replace the earlier commitment.\n2. The handover currently leaves its evidence only in LINE. Please also put the handover date, incoming/outgoing names, outstanding PR links and acknowledgement in a dated DECISIONS.md entry or a linked GitHub thread. That makes the rotation auditable from the repository. A designated alternate for the steward's own PR would also avoid a review gap.\n\n簡惟捷's GitHub handle is still unconfirmed. Please keep that marked pending until they supply it, and keep the proposed order subject to the other members' own responses. This prospective schedule does not establish that the CP2 per-person steward requirement was met before its deadline.\n\nNo software tests are needed for this documentation-only change. These are review comments for the team to resolve, not a generated human approval.\n",
+                  "submittedAt": "2026-11-29T09:59:49Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/13#pullrequestreview-6102380795"
+                },
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "APPROVED",
+                  "body": "look great, merged!",
+                  "submittedAt": "2026-11-29T10:07:16Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/13#pullrequestreview-6102405210"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 14,
+            "title": "Generate the Pages frontend from app/index.html and test for drift",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/14",
+            "state": "MERGED",
+            "createdAt": "2026-11-29T10:02:54Z",
+            "updatedAt": "2026-11-29T10:06:09Z",
+            "mergedAt": "2026-11-29T10:06:08Z",
+            "author": {
+              "login": "Sean-Fang178"
+            },
+            "mergedBy": {
+              "login": "Sean-Fang178"
+            },
+            "baseRefName": "xiao/cp2-prototype",
+            "headRefName": "sean/sync-pages-frontend",
+            "files": {
+              "nodes": [
+                {
+                  "path": "deployment/README.md",
+                  "additions": 1,
+                  "deletions": 1
+                },
+                {
+                  "path": "deployment/__init__.py",
+                  "additions": 0,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/sync_pages.py",
+                  "additions": 29,
+                  "deletions": 0
+                },
+                {
+                  "path": "tests/test_pages_sync.py",
+                  "additions": 13,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted review comment (OpenAI Codex / GPT-6), not a human approval under rule 3.1.\n\nI checked head 47ff260ab852b2d33e440d0fc3675379ef5e6267 in an isolated checkout:\n- `python3 -X utf8 -m unittest discover -s tests -v`: 15/15 passed on macOS/Python 3.14.7.\n- `python3 deployment/sync_pages.py`, followed by `git diff --exit-code -- deployment/pages/index.html`: no change.\n- With a temporary SOURCE containing one extra HTML comment, the new sync test failed with the expected actionable “out of date; run python deployment/sync_pages.py” message.\n- With the API anchor missing or duplicated in that temporary source, `render()` raised ValueError. The committed target remained unchanged throughout those negative checks.\n\nThis addresses point 4 on #11: there is now one editable UI source, a deterministic API-base substitution and an automated drift check. Explicit UTF-8 reads and byte writes also avoid reintroducing locale/newline surprises. Keeping it separate from the Worker build is a reasonable boundary: these changes do not alter the working API deployment.\n\nNo additional blocking issue found in this diff. #12 is still needed for the Windows GET / crash; passing here with UTF-8 mode does not resolve that dependency. After human review and integration, the personal-site copy still needs its documented copy/deploy step, as the description correctly states. The old mirror-only wording in deployment/README.md could be shortened later to “app source → generated Pages file → published personal-site copy”.\n",
+                  "submittedAt": "2026-11-29T10:05:33Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/14#pullrequestreview-6102399427"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 15,
+            "title": "DECISIONS.md: second steward round, handover record, alternate reviewer",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15",
+            "state": "MERGED",
+            "createdAt": "2026-11-29T10:08:15Z",
+            "updatedAt": "2026-11-29T14:53:44Z",
+            "mergedAt": "2026-11-29T14:53:44Z",
+            "author": {
+              "login": "Sean-Fang178"
+            },
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
+            "baseRefName": "main",
+            "headRefName": "sean/steward-rotation-followup",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 25,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted review comment (OpenAI Codex / GPT-6), not a human approval or acceptance of the proposed schedule.\n\nThis responds to the substance of the #13 comments: the dated handover template makes the evidence auditable, the alternate column avoids assigning someone to review their own PR, and the second round acknowledges CP1's two-turn commitment. Appending an amendment instead of rewriting the merged record also preserves the history.\n\nTwo points still need to be resolved in the actual proposal:\n\n1. CP3's date is already published: **December 14, by the start of class**, not an unknown date. Source: https://csic30216-fall26.denniswang.net/project/cp3/. The table currently schedules the second turns after that deadline, through January 17; even part of the first round is after CP3. Please put a concrete shorter rotation ending before the CP3 deadline into the table now, or explicitly propose and obtain agreement on a changed CP1 commitment. “If CP3 falls before…” does not make the current table satisfy the deadline. I am not selecting periods on behalf of members who have not confirmed availability.\n2. #13 said the order would take effect only after the other three members approved. This amendment says “once another member approves.” That changes the agreement threshold as well as the schedule. Please preserve the original requirement, or call out and obtain explicit agreement for changing it; one PR approval should not implicitly be treated as all members accepting their assigned weeks.\n\n簡惟捷's handle remains honestly marked pending. No software tests are necessary for this documentation-only diff. These comments do not count as a member's personal agreement, a completed steward turn, or evidence of a pre-deadline CP2 rotation.\n",
+                  "submittedAt": "2026-11-29T10:10:54Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15#pullrequestreview-6102416766"
+                },
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "APPROVED",
+                  "body": "這個 PR 把 steward 輪值加上第二輪，讓每人當兩次，並加了交接紀錄範本和 alternate 欄位（steward 自己開的 PR 由 alternate 審）。\n\n1. CP2 規定截止前每人至少當過一次 steward，但表上 xiao、Sean、簡惟捷的第一輪都從 11-30 開始，在 CP2 截止之後。這張表本身無法讓三人達到 CP2 這條，CP2 報告要照實寫。\n2. 表上把我 09-21～11-29 算第一輪，但這段期間 #11–#14 是 xiao 和 Sean 合併的，不是我。建議在這筆紀錄補一句說明。\n3. CP3 是 12-14，前面每人要當滿兩次，但第二輪排到 1 月。建議合併後再開一個 PR，把週期縮成兩天一輪，在 12-13 前跑完兩輪。\n\n這三點都可以後續處理，先合併當輪值起點。\n\n（審查重點由 Claude Code 協助整理，我讀過並同意。）\n",
+                  "submittedAt": "2026-11-29T14:31:33Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/15#pullrequestreview-6103308778"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": []
+            }
+          },
+          {
+            "number": 16,
+            "title": "Update CP2 evaluation and collaboration evidence from the live board and GitHub",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16",
+            "state": "OPEN",
+            "createdAt": "2026-11-29T14:10:17Z",
+            "updatedAt": "2026-11-29T15:44:44Z",
+            "mergedAt": null,
+            "author": {
+              "login": "xiao-0001"
+            },
+            "mergedBy": null,
+            "baseRefName": "main",
+            "headRefName": "xiao/cp2-evidence-update",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 38,
+                  "deletions": 0
+                },
+                {
+                  "path": "README.md",
+                  "additions": 3,
+                  "deletions": 3
+                },
+                {
+                  "path": "cp2/BOARD_OBSERVATIONS.md",
+                  "additions": 27,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/DESIGN_RATIONALE.md",
+                  "additions": 32,
+                  "deletions": 18
+                },
+                {
+                  "path": "cp2/EVALUATION_REPORT.md",
+                  "additions": 31,
+                  "deletions": 19
+                },
+                {
+                  "path": "cp2/FINAL_CHECK.md",
+                  "additions": 57,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/Group15_CP2.md",
+                  "additions": 61,
+                  "deletions": 34
+                },
+                {
+                  "path": "cp2/PR_DESCRIPTION.md",
+                  "additions": 36,
+                  "deletions": 18
+                },
+                {
+                  "path": "cp2/TEAM_EVIDENCE.md",
+                  "additions": 41,
+                  "deletions": 22
+                },
+                {
+                  "path": "cp2/TEAM_SESSIONS.md",
+                  "additions": 43,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/TECHNICAL_VERIFICATION.md",
+                  "additions": 31,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/USER_TEST_PROTOCOL.md",
+                  "additions": 29,
+                  "deletions": 21
+                },
+                {
+                  "path": "cp2/USER_TRIAL_RECORDS.md",
+                  "additions": 27,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/WALKING_SKELETON_WORKSHEET.md",
+                  "additions": 46,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/README.md",
+                  "additions": 31,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/automated-tests-current.txt",
+                  "additions": 25,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/board-snapshot.json",
+                  "additions": 117,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/content-check.json",
+                  "additions": 13,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/github-audit-current.json",
+                  "additions": 1223,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/github_prs.json",
+                  "additions": 111,
+                  "deletions": 53
+                },
+                {
+                  "path": "cp2/evidence/member-confirmations.md",
+                  "additions": 40,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/packaged-verification.json",
+                  "additions": 47,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr17-python-tests.txt",
+                  "additions": 27,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr17-worker-tests.txt",
+                  "additions": 16,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr18-python-tests.txt",
+                  "additions": 30,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/pr18-worker-tests.txt",
+                  "additions": 18,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/technical-workflows.json",
+                  "additions": 335,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/evidence/worker-tests-current.txt",
+                  "additions": 15,
+                  "deletions": 0
+                },
+                {
+                  "path": "cp2/package_submission.py",
+                  "additions": 15,
+                  "deletions": 3
+                },
+                {
+                  "path": "cp2/verify_workflows.py",
+                  "additions": 120,
+                  "deletions": 0
+                },
+                {
+                  "path": "docs/merge_day.md",
+                  "additions": 34,
+                  "deletions": 0
+                },
+                {
+                  "path": "docs/walking_skeleton.md",
+                  "additions": 41,
+                  "deletions": 0
+                },
+                {
+                  "path": "prompt_logs/2026-11-29-cp2.md",
+                  "additions": 43,
+                  "deletions": 0
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "arvin611ch"
+                  },
+                  "state": "APPROVED",
+                  "body": "這個 PR 把 CP2 報告更新成 main 現在的狀態：補上線上看板快照、PR 與 issue 審查紀錄、兩個 HTTP 流程檢查，並讓打包的 zip 一併放入 CP1 文件。\n\n1. `cp2/Group15_CP2.md` 第 4 節和 `cp2/TECHNICAL_VERIFICATION.md` 第 7–8 行寫 Python 15 個、Worker 7 個測試。#17、#18 合併後是 20 和 10，`cp2/evidence/` 的測試紀錄要重跑再打包。\n2. 第 5 節協作只列我的 issue #8–#10，#17、#18 合併後請補上。\n3. 這個 PR 和 #15、#17 都在 DECISIONS.md 最後加段落，後合併的會衝突，兩段都保留。\n\n這些都不擋合併。\n\n（審查重點由 Claude Code 協助整理，我讀過並同意。）\n",
+                  "submittedAt": "2026-11-29T14:31:34Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16#pullrequestreview-6103308876"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "已處理這三點，更新在本 PR 的最新提交：\n\n1. 我重新確認目前 main 仍是 c8691e9，#17/#18 都還是 OPEN，所以主交件報告維持「目前已合併／部署版本：Python 15、Worker 7」，避免把待審功能寫成已交付。另在獨立 checkout 實跑 #17：17/8 通過；#18：20/10 通過，完整輸出已附在 evidence/，FINAL_CHECK.md 清楚列出版本差異。之後 #17 → #18 合併時，需同步 main、重跑目前版測試並重打包；本次沒有先把未合併分支混入交件產品。\n2. TEAM_EVIDENCE.md 和主文件已補上你的 #17/#18（目前列為待合併的程式 PR），以及你對 #15/#16 的兩筆具體 APPROVED review，不再只列 issue #8–#10。issue 的分工／驗收證據也保留。\n3. 目前尚未有新的 main 決策段落可同步；後續處理 DECISIONS.md 衝突時會保留雙方的不同決策，避免整份選 ours/theirs 蓋掉紀錄。FINAL_CHECK.md 也保留這個待整合狀態。\n\n另外，兩組 HTTP 驗證腳本現在會提供 source，已在 #18 的堆疊版本實跑通過，避免新欄位導致驗證工具失效。交件 ZIP 已從全新目錄解壓，15/7 測試與兩組流程通過；最終包的 source hashes 與受測檔案一致，56 個檔案、53 個本機連結皆通過檢查。原始 ZIP 仍不進 Git。\n\n以上是 AI-assisted 技術／文件處理回覆，不代替真人核准或補造外部使用者／團隊活動紀錄。\n",
+                  "createdAt": "2026-11-29T14:54:20Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16#issuecomment-7257667452"
+                },
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "已補上新確認的真人與團隊活動紀錄，並處理 DECISIONS.md 衝突：\n\n- 專案負責人確認 Sean／Sean-2 是同一位組外真人，Musk 是另一位組外真人。USER_TRIAL_RECORDS.md 分別對照兩人的實際筆記與結果，不把同一人的兩個名稱算成兩人。\n- 負責人確認上週六、日（11/21、11/22）四人都有參與專案討論，今天（11/29）四人參與 merge day。TEAM_SESSIONS.md 以這個確認記錄出席／日期，並以 GitHub 的實際 PR、review、合併順序及測試補上整合內容。未記錄的時間、逐字議程與角色沒有代填。\n- 已同步 main 的 #15；DECISIONS.md 的輪值段落與本 PR 的證據段落都保留，沒有整份選單一側覆蓋。\n- 主文件、設計理由、評估、協作報告及 FINAL_CHECK.md 已同步更新，移除「未確認組外身份／未提供四人活動」等已過時描述。對照組、耗時、完整個人 PR／steward 要件仍按現有證據說明。\n- ZIP 已重打，59 個檔案、連結與受測來源雜湊檢查通過；測試過的程式來源未改動，新增的是確認紀錄與報告。\n",
+                  "createdAt": "2026-11-29T15:25:13Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/16#issuecomment-7258074793"
+                }
+              ]
+            }
+          },
+          {
+            "number": 17,
+            "title": "Show what each topic still needs before the guide can be published",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17",
+            "state": "MERGED",
+            "createdAt": "2026-11-29T14:19:29Z",
+            "updatedAt": "2026-11-29T15:39:48Z",
+            "mergedAt": "2026-11-29T15:39:48Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
+            "baseRefName": "main",
+            "headRefName": "arvin/publish-blockers",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 6,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/index.html",
+                  "additions": 8,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/server.py",
+                  "additions": 19,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/tests/board.test.mjs",
+                  "additions": 12,
+                  "deletions": 0
+                },
+                {
+                  "path": "deployment/backend/worker/index.js",
+                  "additions": 11,
+                  "deletions": 1
+                },
+                {
+                  "path": "deployment/pages/index.html",
+                  "additions": 8,
+                  "deletions": 0
+                },
+                {
+                  "path": "prompt_logs/2026-11-29-arvin-cp2-code.md",
+                  "additions": 21,
+                  "deletions": 0
+                },
+                {
+                  "path": "tests/test_board.py",
+                  "additions": 27,
+                  "deletions": 1
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted technical review (OpenAI Codex / GPT-6), COMMENT rather than a human approval.\n\nI checked head 9b589a2e62a635c38f4d4aad4197883bdc01de19 in an isolated checkout. Python with default-encoding warnings enabled passed 17 tests; the Worker suite passed 8. The source/UI mapping covers each next_step code, and both backends use the same order: notes, second distinct contributor, owner, owner contribution, confirmation. Deriving the hint server-side avoids a third independent copy of the rule in the UI.\n\nNo blocker found in the inspected server logic. The reported browser check remains attributed to the PR author; I did not independently run a browser in this environment. Please complete the human-disposition placeholder and line-by-line checklist in the PR before merge under rule 2.1. Hosting also needs the documented API/frontend refresh after integration; the current public deployment still lacks next_step and is not counted as shipping this feature in the CP2 report.\n",
+                  "submittedAt": "2026-11-29T14:54:22Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17#pullrequestreview-6103397966"
+                },
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "APPROVED",
+                  "body": "look great",
+                  "submittedAt": "2026-11-29T15:36:11Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17#pullrequestreview-6103556224"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "合併衝突已處理，更新為 febb050。衝突只在 DECISIONS.md：main 的 #15 輪值修訂與 #17 的發布阻擋說明都追加到同一位置。現在兩段都保留，沒有用整份 ours/theirs 覆蓋。\n\n`git diff 9b589a2..HEAD -- app deployment tests` 為零差異：本次同步沒有更動先前驗證過的產品程式／測試（17 Python、8 Worker）。#18 也會同步此修正；合併順序仍為 #17 → #18。這是衝突修正說明，不是新的真人 approval。\n",
+                  "createdAt": "2026-11-29T15:39:37Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17#issuecomment-7258264576"
+                }
+              ]
+            }
+          },
+          {
+            "number": 18,
+            "title": "Require a source (參考依據) when an owner confirms a resolution",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18",
+            "state": "MERGED",
+            "createdAt": "2026-11-29T14:19:32Z",
+            "updatedAt": "2026-11-29T15:40:06Z",
+            "mergedAt": "2026-11-29T15:40:06Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "mergedBy": {
+              "login": "xiao-0001"
+            },
+            "baseRefName": "main",
+            "headRefName": "arvin/resolution-source",
+            "files": {
+              "nodes": [
+                {
+                  "path": "DECISIONS.md",
+                  "additions": 12,
+                  "deletions": 0
+                },
+                {
+                  "path": "app/index.html",
+                  "additions": 11,
+                  "deletions": 3
+                },
+                {
+                  "path": "app/server.py",
+                  "additions": 30,
+                  "deletions": 5
+                },
+                {
+                  "path": "deployment/backend/tests/board.test.mjs",
+                  "additions": 29,
+                  "deletions": 4
+                },
+                {
+                  "path": "deployment/backend/worker/index.js",
+                  "additions": 17,
+                  "deletions": 5
+                },
+                {
+                  "path": "deployment/pages/index.html",
+                  "additions": 11,
+                  "deletions": 3
+                },
+                {
+                  "path": "prompt_logs/2026-11-29-arvin-cp2-code.md",
+                  "additions": 21,
+                  "deletions": 0
+                },
+                {
+                  "path": "tests/test_board.py",
+                  "additions": 65,
+                  "deletions": 4
+                }
+              ]
+            },
+            "reviews": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "COMMENTED",
+                  "body": "AI-assisted technical review (OpenAI Codex / GPT-6), COMMENT rather than a human approval.\n\nI checked stacked head 92d02d21563e2ba4cd7460df1310e0eec1386d03 separately. Python passed 20 tests and the Worker passed 10. Source validation happens before the Worker assigns the new resolution; SQLite's transaction also leaves the topic unchanged when validation fails. The tests cover invalid sources, clearing on new notes and publishing legacy records with “not recorded”. This preserves old data without claiming that old conclusions had a recorded reference.\n\nI found one integration dependency outside this branch: #16's extra HTTP workflows previously called resolve without source. That helper now supplies a clearly labeled fixture source, and I ran both workflows against this stacked head successfully. The updated helper remains compatible with current main.\n\nPlease keep the documented merge order (#17 first) and finish the human-disposition/checklist fields. For rollout, the new Pages form must be available before the stricter API, and users with an old open/cached tab may need to refresh; deploy order alone does not replace the JavaScript in already-open tabs. The CP2 reports currently distinguish these 20/10 candidate results from the deployed 15/7 version rather than claiming this change is already live.\n",
+                  "submittedAt": "2026-11-29T14:54:23Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18#pullrequestreview-6103398054"
+                },
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "state": "APPROVED",
+                  "body": "look great.\n",
+                  "submittedAt": "2026-11-29T15:35:17Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18#pullrequestreview-6103552945"
+                }
+              ]
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "xiao-0001"
+                  },
+                  "body": "已將修正過衝突的 #17 分支同步到 #18，更新為 11d3140。main 的 #15 輪值修訂、#17 的發布阻擋說明和 #18 的參考依據決策都保留。\n\n`git diff 92d02d2..HEAD -- app deployment tests` 為零差異，產品程式和原先通過的 20 Python／10 Worker 測試來源未改動。此次同步只處理決策文件。請先合併 #17，再合併 #18；前端／API 部署順序及舊分頁需重新整理的提醒維持原 review 說明。\n",
+                  "createdAt": "2026-11-29T15:39:39Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18#issuecomment-7258264917"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "issues": {
+        "nodes": [
+          {
+            "number": 8,
+            "title": "Main task runs end to end",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/issues/8",
+            "state": "CLOSED",
+            "body": "**Source:** Week 12 lab, Track B. Our status card says: *It doesn't run end to end yet. It breaks at step 1: the repository has no prototype code. `main` holds only documents, and README.md is one line.*\n\n**Main task** (from `EVALUATION_PLAN.md`): two members of a study group each add a short explanation and a confidence level for a topic. They see which topics are covered, missing or in need of discussion, give each open item an owner, and approve one shared guide.\n\n**Smallest next step (walking skeleton):** one page or command where member A adds an explanation and a confidence level for one topic. Member B then opens the same topic list and sees that topic marked *covered*, and a topic nobody touched marked *missing*. A local JSON file is enough for storage. No AI.\n\n**Done when:** a teammate who did not write it runs it from the README on a fresh clone and gets that result.\n\n**Owner:** arvin611ch (assignee) · **Target date:** 2026-11-28, before CP2 (11-29)\n\nCP2 also asks each of the four of us for 2 merged PRs with substantive code, plus the whole-team walking skeleton and merge day sessions. So split the work across all four: one piece each (data shape, add form, coverage view, README and test).\n",
+            "createdAt": "2026-11-24T10:42:02Z",
+            "updatedAt": "2026-11-29T10:08:59Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "Sean-Fang178"
+                  },
+                  "body": "Done in #11 (merged to main), with fixes in #12 and #14. Checked on a fresh clone by following the README: `python -m app.server`; member A added a note to one topic and member B's view of /api/board showed it as covered (needs review) and an untouched topic as not covered. `python -m unittest discover -s tests` gives 15/15 OK on main (Windows 11, Python 3.13.11).",
+                  "createdAt": "2026-11-29T10:08:58Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/issues/8#issuecomment-7254240767"
+                }
+              ]
+            }
+          },
+          {
+            "number": 9,
+            "title": "README: how a new teammate sets up and runs the project",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/issues/9",
+            "state": "CLOSED",
+            "body": "**Source:** Week 12 lab Part 2. This comes from our own check of the Track B steps, because no team reviewed us on 11-23. It is step B1, \"could a new person set it up from the README?\".\n\n**What we saw:** `README.md` is one line (`# ai_in_the_loop`). A new person cannot tell what the project is, how to install or run it, or where the plan and decisions are.\n\n**Suggestion:** once the walking skeleton from the \"Main task runs end to end\" issue exists, add these to the README:\n1. what the tool does, in one sentence\n2. the setup commands\n3. the command that runs the main task\n4. how to run the tests\n5. links to `EVALUATION_PLAN.md`, `DECISIONS.md` and `AI_USAGE_GUIDELINES.md`\n\n**Done when:** someone who did not write the README follows it on a fresh clone without help.\n\n**Owner:** arvin611ch (assignee) · **Target date:** 2026-11-28\n",
+            "createdAt": "2026-11-24T10:42:05Z",
+            "updatedAt": "2026-11-29T10:09:11Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "Sean-Fang178"
+                  },
+                  "body": "README on main covers what the tool does, setup (clone), run command, tests, and links to EVALUATION_PLAN.md, DECISIONS.md and AI_USAGE_GUIDELINES.md (#11, #12). Followed step by step on a fresh clone from 王祥麟's machine, run with Claude Code; the main README was written by 蕭群恩. It worked without changes beyond the Windows fix in #12.",
+                  "createdAt": "2026-11-29T10:09:01Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/issues/9#issuecomment-7254241232"
+                }
+              ]
+            }
+          },
+          {
+            "number": 10,
+            "title": "DECISIONS.md: record the code steward rotation (everyone steward once before CP2)",
+            "url": "https://github.com/arvin611ch/ai_in_the_loop/issues/10",
+            "state": "CLOSED",
+            "body": "**Source:** Week 12 lab Part 2. This comes from our own check of the Track B steps, because no team reviewed us on 11-23. It is step B3, \"who owns the plan?\".\n\n**What we saw:** `DECISIONS.md` has one steward entry, from 2026-09-21, naming Arvin as the initial steward. No handover has been recorded since. PR #2 was merged by Jackson8787, and PRs #3 and #5 were merged by xiao-0001, with no recorded steward change. By CP2, each of us must be named as code steward at least once in `DECISIONS.md` and must have 2 approvals as steward, each with a substantive comment.\n\n**Suggestion:** add one `DECISIONS.md` entry with the rotation order and the date range for each person through CP3. Then make sure each steward's approvals follow rule 3.1 in PR #7: say what the change does and comment on the diff.\n\n**Owner:** arvin611ch (assignee) · **Target date:** 2026-11-26\n",
+            "createdAt": "2026-11-24T10:42:09Z",
+            "updatedAt": "2026-11-29T10:08:18Z",
+            "author": {
+              "login": "arvin611ch"
+            },
+            "comments": {
+              "nodes": [
+                {
+                  "author": {
+                    "login": "Sean-Fang178"
+                  },
+                  "body": "Steward rotation recorded in DECISIONS.md via #13 (merged); second round and handover record proposed in the follow-up PR.",
+                  "createdAt": "2026-11-29T10:08:18Z",
+                  "url": "https://github.com/arvin611ch/ai_in_the_loop/issues/10#issuecomment-7254233014"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

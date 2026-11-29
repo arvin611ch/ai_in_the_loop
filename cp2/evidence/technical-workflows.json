@@ -1,0 +1,335 @@
+{
+  "recorded_at_utc": "2026-11-29T15:48:20.395172+00:00",
+  "method": "Two automated local HTTP-client scenarios; no browser or external human participants",
+  "python": "3.14.7",
+  "platform": "Darwin",
+  "scenarios": [
+    {
+      "name": "coverage and owner handoff",
+      "result": "passed",
+      "checks": [
+        "uncovered, low-confidence and disputed states observed by a second client",
+        "missing owner and outsider resolution rejected",
+        "uncovered topic blocks publication",
+        "reviewed two-topic guide publishes successfully",
+        "independent clients read the same state",
+        "state survives database reopen"
+      ],
+      "events": [
+        {
+          "action": "topics",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "topics",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "publish",
+          "client": "A",
+          "http_status": 400,
+          "check": "passed",
+          "message": "Every topic must be covered and explicitly agreed before publishing"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "notes",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "notes",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "resolve",
+          "client": "B",
+          "http_status": 400,
+          "check": "passed",
+          "message": "The assigned owner must record the resolution"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "owner",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "outsider",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "resolve",
+          "client": "outsider",
+          "http_status": 400,
+          "check": "passed",
+          "message": "Two distinct named contributors must add notes; one of them must review the resolution"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "resolve",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "publish",
+          "client": "A",
+          "http_status": 400,
+          "check": "passed",
+          "message": "Every topic must be covered and explicitly agreed before publishing"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "notes",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "notes",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "owner",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "resolve",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "publish",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        }
+      ],
+      "topics": 2,
+      "publications": 1
+    },
+    {
+      "name": "stale edits, reopening and guide snapshots",
+      "result": "passed",
+      "checks": [
+        "high confidence alone does not imply agreement",
+        "stale edit rejected",
+        "new disputed note reopens review and blocks publication",
+        "old published snapshot unchanged after revision",
+        "second guide version publishes after re-review",
+        "independent clients read the same state",
+        "state survives database reopen"
+      ],
+      "events": [
+        {
+          "action": "topics",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "notes",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "notes",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "owner",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "resolve",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "publish",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "owner",
+          "client": "B",
+          "http_status": 400,
+          "check": "passed",
+          "message": "This topic changed. Refresh, review the latest notes, and try again"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "notes",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "publish",
+          "client": "A",
+          "http_status": 400,
+          "check": "passed",
+          "message": "Every topic must be covered and explicitly agreed before publishing"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "resolve",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "publish",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "B",
+          "http_status": 200,
+          "check": "passed"
+        },
+        {
+          "action": "read",
+          "client": "A",
+          "http_status": 200,
+          "check": "passed"
+        }
+      ],
+      "topics": 1,
+      "publications": 2
+    }
+  ]
+}

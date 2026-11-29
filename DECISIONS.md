@@ -127,3 +127,41 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Why:** In CP1 both people we talked to settled disagreements against something outside the chat, 盧同學 against the slides and 林同學 by running the query. Until now the board only asked for that in a placeholder ("記下核對後的結論與參考依據"), so an owner could confirm "agreed" with nothing to check. `cp2/DESIGN_RATIONALE.md` already named a dedicated source field as the next candidate improvement.
 **Alternative rejected:** Making the source optional. Then the field is easy to skip, and the guide cannot tell a checked conclusion from an unchecked one. It is still free text, so the board cannot verify that the source is real. That remains a human check.
 **Led by:** 江晟維 (arvin611ch). Claude Code suggested the feature in a CP2 session, and 江晟維 chose to build it. PR: arvin/resolution-source, stacked on arvin/publish-blockers.
+
+
+## 2026-11-29 — CP2 evidence reconciliation
+
+**Trigger:** The user requested checking newly saved board data and GitHub collaboration evidence, including Arvin's issues.
+
+**Recorded evidence:** Preserve a read-only board snapshot, full PR/issue/review audit, current 15-test Python and 7-test Worker logs, plus two reproducible fresh-database HTTP workflows. Update CP2 reports to reflect merged #11/#12/#14 and the real planning/acceptance criteria in Arvin's #8–#10. Preserve historical snapshots rather than rewriting them as if captured later.
+
+**Boundary:** Stored names are not verified participant identities. Technical scenarios, synthetic examples and teammate fresh-clone checks do not substitute for two outside-team user studies or four-member team sessions. One substantive APPROVED review on #11 is now documented; generic approvals and AI-assisted COMMENT reviews are not counted toward the substantive steward-approval requirement.
+
+**Content finding:** A stored LEFT JOIN explanation needs qualification for non-null-rejecting WHERE predicates. A SQLite counterexample was recorded without modifying live notes. The tool does not validate subject-matter correctness.
+
+**Packaging:** Include CP1 files so referenced context links also work in the submission ZIP; keep the generated ZIP ignored/untracked and rebuild immediately before submission. This entry records technical preparation, not human steward approval.
+
+
+## 2026-11-29 — Confirmed participant and team-session records
+
+**Additional evidence:** The project owner confirmed that the board labels Sean/Sean-2 refer to one real external participant and Musk to a second real external participant. Four-member project discussions took place on 21/22 November, and all four participated in merge day on 29 November. The exact confirmation is retained in cp2/evidence/member-confirmations.md.
+
+**Documentation:** cp2/USER_TRIAL_RECORDS.md maps the individuals to their saved contributions without counting aliases as people. cp2/TEAM_SESSIONS.md combines the reported attendance/dates with the GitHub integration sequence, checks and known limitations. The record is retrospective; unlogged session timings, verbatim agendas and coding roles are not invented.
+
+**Integration:** Synchronized main's merged #15 into #16. Both the rotation amendment and CP2 evidence entries were retained in DECISIONS.md when resolving the append conflict, addressing Arvin's review comment. This is a factual documentation/integration record, not a claim that all per-person code/review minimums have been met.
+
+
+### Discussion roles and worksheet clarification
+
+The owner confirmed Xiao's implementation responsibility, Arvin/Sean's review responsibility and 簡惟捷's design responsibility, and clarified that the meetings were discussions. cp2/WALKING_SKELETON_WORKSHEET.md records these roles, the minimal shared task, GitHub workflow questions, a later actual decision-log conflict, and lessons drawn from the repository follow-through. It does not relabel the discussions as a synchronous four-person coding exercise or invent meeting dialogue.
+
+
+## 2026-11-29 — Merge-day record and outcome
+
+**Goal:** Integrate a runnable shared board and its fixes into main. Four-member participation in the discussion is owner-confirmed; the following sequence is reconstructed from GitHub rather than asserted as a pre-session plan.
+
+**Recorded order/outcome:** #7/#6 process updates, #12/#14 prototype fixes, #11 implementation and #13 rotation are merged; #15's rotation amendment is also merged. #16 contains the refreshed evidence/worksheets. #17 then #18 are pending feature integrations. The DECISIONS.md append conflicts were resolved in the pending branches while retaining the independent entries.
+
+**Done condition:** All intended PRs merged or explicitly closed, then a fresh main checkout runs the README task and tests. Main's existing product passes 15 Python/7 Worker tests plus the two HTTP scenarios; candidate #17 passed 17/8 and stacked #18 passed 20/10 separately. The all-open-PR cleanup and feature deployment remain unfinished at this record.
+
+**Reflection/follow-up:** Link acceptance criteria to issues and tested revisions to PRs, verify cross-platform setup, and preserve each decision when resolving append conflicts. The guide's canonical worksheet files are docs/walking_skeleton.md and docs/merge_day.md. Their retrospective nature, discussion-only clarification and unrecorded live steps remain explicit.

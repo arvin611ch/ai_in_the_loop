@@ -1,0 +1,13 @@
+{
+  "recorded_at_utc": "2026-11-29T14:09:32.037250+00:00",
+  "engine": "SQLite 3.54.1",
+  "purpose": "Check an overgeneralization in the saved LEFT JOIN guide; no live notes modified",
+  "left_join_where_right_id_is_null": [
+    [
+      2,
+      null
+    ]
+  ],
+  "inner_join_where_right_id_is_null": [],
+  "finding": "A right-side WHERE clause is equivalent to inner-join behavior only when its predicate rejects the NULL-extended rows; WHERE r.id IS NULL is a counterexample."
+}
