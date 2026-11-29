@@ -7,6 +7,24 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 
+# What still stands between a topic and "agreed", in the order the board checks it.
+NEXT_STEPS = ('add notes', 'second contributor', 'assign owner', 'owner must add a note', 'owner confirms')
+
+
+def next_step(topic):
+    """Return the first unmet requirement for resolving a topic, or '' once it is agreed."""
+    if topic['resolution']:
+        return ''
+    authors = {n['author'] for n in topic['notes']}
+    if len(authors) < 2:
+        return 'second contributor' if authors else 'add notes'
+    if not topic['owner']:
+        return 'assign owner'
+    if topic['owner'] not in authors:
+        return 'owner must add a note'
+    return 'owner confirms'
+
+
 class Board:
     def __init__(self, path):
         self.path = str(path)
@@ -15,7 +33,8 @@ class Board:
                 CREATE TABLE IF NOT EXISTS topics (
                     id INTEGER PRIMARY KEY, title TEXT NOT NULL,
                     owner TEXT NOT NULL DEFAULT '', resolution TEXT NOT NULL DEFAULT '',
-                    resolver TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 0);
+                    resolver TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 0,
+                    source TEXT NOT NULL DEFAULT '');
                 CREATE TABLE IF NOT EXISTS notes (
                     id INTEGER PRIMARY KEY, topic INTEGER NOT NULL REFERENCES topics(id),
                     author TEXT NOT NULL, explanation TEXT NOT NULL,
@@ -24,6 +43,9 @@ class Board:
                     id INTEGER PRIMARY KEY, created TEXT DEFAULT CURRENT_TIMESTAMP,
                     publisher TEXT NOT NULL, guide TEXT NOT NULL);
             ''')
+            # Boards created before the source field existed get the column added in place.
+            if 'source' not in {c['name'] for c in db.execute('PRAGMA table_info(topics)')}:
+                db.execute("ALTER TABLE topics ADD COLUMN source TEXT NOT NULL DEFAULT ''")
 
     @contextmanager
     def connect(self):
@@ -58,6 +80,7 @@ class Board:
                 'disputed' if any(n['disputed'] for n in notes) else
                 'low confidence' if any(n['confidence'] == 'low' for n in notes) else
                 'needs review')
+            topic['next_step'] = next_step(topic)
             topics.append(topic)
         return {'topics': topics, 'publications': [dict(p) for p in db.execute(
             'SELECT * FROM publications ORDER BY id DESC')]}
@@ -74,7 +97,8 @@ class Board:
                 topics = self.state(db)['topics']
                 if not topics or any(t['status'] != 'agreed' for t in topics):
                     raise ValueError('Every topic must be covered and explicitly agreed before publishing')
-                guide = '\n\n'.join(f"## {t['title']}\n\n{t['resolution']}\n\nReviewed by: {t['resolver']}"
+                guide = '\n\n'.join(f"## {t['title']}\n\n{t['resolution']}\n\n"
+                                    f"Source: {t['source'] or '(not recorded)'}\n\nReviewed by: {t['resolver']}"
                                     for t in topics)
                 db.execute('INSERT INTO publications(publisher,guide) VALUES (?,?)', (actor, guide))
             elif action in ('notes', 'owner', 'resolve'):
@@ -93,7 +117,7 @@ class Board:
                         raise ValueError('Disputed must be true or false')
                     db.execute('INSERT INTO notes(topic,author,explanation,confidence,disputed) VALUES (?,?,?,?,?)',
                         (topic['id'], actor, self.required(data, 'explanation'), confidence, data['disputed']))
-                    db.execute("UPDATE topics SET resolution='', resolver='' WHERE id=?", (topic['id'],))
+                    db.execute("UPDATE topics SET resolution='', resolver='', source='' WHERE id=?", (topic['id'],))
                 elif action == 'owner':
                     db.execute('UPDATE topics SET owner=? WHERE id=?',
                                (self.required(data, 'owner', 80), topic['id']))
@@ -103,8 +127,9 @@ class Board:
                         raise ValueError('Two distinct named contributors must add notes; one of them must review the resolution')
                     if actor != topic['owner']:
                         raise ValueError('The assigned owner must record the resolution')
-                    db.execute('UPDATE topics SET resolution=?,resolver=? WHERE id=?',
-                               (self.required(data, 'resolution'), actor, topic['id']))
+                    db.execute('UPDATE topics SET resolution=?,resolver=?,source=? WHERE id=?',
+                               (self.required(data, 'resolution'), actor,
+                                self.required(data, 'source', 500), topic['id']))
                 db.execute('UPDATE topics SET version=version+1 WHERE id=?', (topic['id'],))
             else:
                 raise ValueError('Unknown action')

@@ -6,8 +6,8 @@ The submission reports distinguish current verification, earlier snapshots and o
 
 | File | Contents |
 |---|---|
-| [automated-tests-current.txt](automated-tests-current.txt) | Latest 15-test Python result |
-| [worker-tests-current.txt](worker-tests-current.txt) | Latest 7-test Worker result |
+| [automated-tests-current.txt](automated-tests-current.txt) | Latest 20-test Python result |
+| [worker-tests-current.txt](worker-tests-current.txt) | Latest 10-test Worker result |
 | [technical-workflows.json](technical-workflows.json) | Two local HTTP-client scenarios and their checks |
 | [board-snapshot.json](board-snapshot.json) | Read-only deployed-board state, source URL and retrieval timestamp |
 | [content-check.json](content-check.json) | SQLite counterexample for the saved LEFT JOIN statement |

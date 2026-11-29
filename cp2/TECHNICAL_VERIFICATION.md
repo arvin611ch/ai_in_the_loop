@@ -4,8 +4,8 @@ The following checks were run against the implementation merged into `main`.
 
 | Check | Result | Record |
 |---|---|---|
-| Python suite | 15 passed | [Full output](evidence/automated-tests-current.txt) |
-| Worker suite | 7 passed | [Full output](evidence/worker-tests-current.txt) |
+| Python suite | 20 passed | [Full output](evidence/automated-tests-current.txt) |
+| Worker suite | 10 passed | [Full output](evidence/worker-tests-current.txt) |
 | Coverage and owner handoff | Passed | [Workflow results](evidence/technical-workflows.json) |
 | Reopening and guide snapshots | Passed | Same workflow record |
 | Live-board observation | 3 agreed topics, 3 publications | [Observation report](BOARD_OBSERVATIONS.md) |

@@ -49,3 +49,8 @@ The owner confirmed that Sean/Sean-2 are one real external participant and Musk 
 ### Discussion worksheet and responsibilities
 
 The owner clarified the group responsibilities and that the meetings were discussions. A new WALKING_SKELETON_WORKSHEET.md records implementation/review/design roles, the minimal shared task, GitHub workflow questions and lessons supported by the later repository history. It does not present discussion attendance as a synchronous four-person build exercise.
+
+
+## Final main synchronization
+
+Merged latest main after #17/#18 were integrated, retaining both decision-log sides. The actual packaged implementation now passes 20 Python/10 Worker tests and the two HTTP workflows. Current reports and evidence reflect those merged contributions; earlier isolated results remain historical. The production URL still serves the prior working core workflow pending coordinated frontend/API rollout.

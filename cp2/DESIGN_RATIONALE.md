@@ -19,7 +19,7 @@ The second group divided work less formally and reported fewer coverage problems
 | Publish only when all topics are agreed | Make incomplete preparation visible before producing a guide | Partial-guide export is not supported |
 | Preserve published snapshots | Give the group a stable record of each published result | Older guides can differ from the live board |
 
-The conclusion field is free text. Members are expected to record how they checked an answer, but the system does not validate references or subject-matter correctness. A dedicated reference field remains a possible improvement.
+The conclusion field is free text. Members are expected to record how they checked an answer, but the system does not validate references or subject-matter correctness. The source package now includes the required reference field from #18; free-text references still require human checking.
 
 ## Shared implementation
 
@@ -39,7 +39,7 @@ U1 expanded the initial explanation to include multiple right-side matches and a
 
 One design limitation is concrete: two different labels were used by the same person. The contributor-name rule supports the workflow but does not prove two-person participation; the participant count required separate confirmation. Another is that agreement did not guarantee factual precision: the final WHERE explanation still needs the qualification recorded in the evaluation report.
 
-The required source field proposed in #18 is consistent with these reference-checking concerns, but the report does not claim that it was caused by feedback unless the decision record says so. It remains a pending feature at this check.
+The required source field proposed in #18 is consistent with these reference-checking concerns, but the report does not claim that it was caused by feedback unless the decision record says so. It is now merged into the source package.
 
 ## Evaluation status
 

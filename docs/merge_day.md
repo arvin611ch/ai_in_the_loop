@@ -15,19 +15,19 @@ The integration goal is a clean main branch that runs the CP1 shared-board task 
 | Completed | #11 then #13 | Prototype merged into main; prospective rotation recorded |
 | Completed | #15 | Rotation follow-up merged; date/agreement questions remain documented |
 | Ready/pending | #16 | Reports, confirmed user/team records and verification tools; human merge pending |
-| Pending in order | #17 then #18 | Publication guidance, then required resolution source; decision-log conflicts fixed, feature integration/deployment pending |
+| Completed in order | #17 then #18 | Publication guidance and required resolution source integrated after decision-log conflict fixes; coordinated website rollout pending |
 
 ## Conflicts and checks
 
 DECISIONS.md additions conflicted when #15 was synchronized into #16 and #17. Both independent entries were preserved. The fixed #17 branch was then synchronized into #18; product/test sources were unchanged by those conflict resolutions.
 
-The currently shipped implementation passes 15 Python tests, 7 Worker tests and two independent HTTP workflows. The extracted submission package also passes those checks. Candidate #17 passed 17/8 and stacked #18 passed 20/10 in isolated checkouts; these counts are not attributed to main until the relevant code is integrated.
+The currently shipped implementation passes 20 Python tests, 10 Worker tests and two independent HTTP workflows. The extracted submission package also passes those checks. Candidate #110 passed 17/8 and stacked #18 passed 20/10 in isolated checkouts; these counts are not attributed to main until the relevant code is integrated.
 
 A teammate's fresh-clone Windows verification is recorded in issues #8/#9. Download-completion and a complete live driver-rotation log are not available.
 
 ## Outcome and remaining work
 
-The prototype and earlier fixes run on main, and the source/deployment evidence is traceable. At this check #16–#18 remain open, so the guide's goal of merging or closing every open PR is not yet complete. #17 must precede #18; after integration, test main again, update the report counts and coordinate frontend/API publication before rebuilding the ZIP.
+The prototype and earlier fixes run on main, and the source/deployment evidence is traceable. At this check #17/#18 are merged; #16 remains the final report/tooling PR, so open-PR cleanup is not yet complete. #17 was integrated before #18; main has been retested at 20/10 and the report counts updated. Coordinated frontend/API publication follows separately.
 
 ## Reflection
 

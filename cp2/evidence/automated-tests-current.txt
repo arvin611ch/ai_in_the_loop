@@ -1,25 +1,30 @@
 test_blank_names_rejected (test_board.BoardTests.test_blank_names_rejected) ... ok
+test_board_from_before_the_source_field_still_opens (test_board.BoardTests.test_board_from_before_the_source_field_still_opens) ... ok
 test_concurrent_updates_do_not_silently_overwrite (test_board.BoardTests.test_concurrent_updates_do_not_silently_overwrite) ... ok
 test_dispute_overrides_confidence (test_board.BoardTests.test_dispute_overrides_confidence) ... ok
 test_empty_topic_is_uncovered (test_board.BoardTests.test_empty_topic_is_uncovered) ... ok
+test_frontend_has_text_for_every_next_step (test_board.BoardTests.test_frontend_has_text_for_every_next_step) ... ok
 test_high_confidence_does_not_automatically_agree (test_board.BoardTests.test_high_confidence_does_not_automatically_agree) ... ok
 test_invalid_note_rolls_back (test_board.BoardTests.test_invalid_note_rolls_back) ... ok
 test_low_confidence_visible (test_board.BoardTests.test_low_confidence_visible) ... ok
+test_next_step_names_the_first_unmet_requirement (test_board.BoardTests.test_next_step_names_the_first_unmet_requirement) ... ok
 test_only_assigned_contributor_can_resolve (test_board.BoardTests.test_only_assigned_contributor_can_resolve) ... ok
 test_persistent_after_reopen (test_board.BoardTests.test_persistent_after_reopen) ... ok
 test_publish_blocked_for_uncovered_and_empty_board (test_board.BoardTests.test_publish_blocked_for_uncovered_and_empty_board) ... ok
 test_publishing_snapshot_and_reopening (test_board.BoardTests.test_publishing_snapshot_and_reopening) ... ok
+test_resolution_requires_a_source (test_board.BoardTests.test_resolution_requires_a_source) ... ok
 test_single_person_cannot_resolve (test_board.BoardTests.test_single_person_cannot_resolve) ... ok
+test_source_is_published_and_cleared_by_a_new_note (test_board.BoardTests.test_source_is_published_and_cleared_by_a_new_note) ... ok
 test_topic_id_rejects_booleans_and_non_integer_types (test_board.BoardTests.test_topic_id_rejects_booleans_and_non_integer_types) ... ok
-test_two_http_clients_share_state (test_board.BoardTests.test_two_http_clients_share_state) ... 127.0.0.1 - - [29/Nov/2026 22:07:18] "POST /api/notes HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 22:07:18] "POST /api/notes HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 22:07:18] "GET /api/board HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 22:07:18] "GET / HTTP/1.1" 200 -
-127.0.0.1 - - [29/Nov/2026 22:07:18] "POST /api/topics HTTP/1.1" 400 -
+test_two_http_clients_share_state (test_board.BoardTests.test_two_http_clients_share_state) ... 127.0.0.1 - - [29/Nov/2026 23:48:20] "POST /api/notes HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 23:48:20] "POST /api/notes HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 23:48:20] "GET /api/board HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 23:48:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [29/Nov/2026 23:48:20] "POST /api/topics HTTP/1.1" 400 -
 ok
 test_pages_frontend_matches_app_frontend (test_pages_sync.PagesSyncTests.test_pages_frontend_matches_app_frontend) ... ok
 
 ----------------------------------------------------------------------
-Ran 15 tests in 0.549s
+Ran 20 tests in 0.570s
 
 OK

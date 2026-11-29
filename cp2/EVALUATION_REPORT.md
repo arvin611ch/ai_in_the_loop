@@ -11,12 +11,12 @@ CP1 defines the minimum comparison as two complete group sessions with at least 
 | Evidence | Result supported | Limitation |
 |---|---|---|
 | Two CP1 discovery conversations | Missing coverage and lost discussion records motivated the design | Discovery interviews, not prototype trials |
-| 15 Python tests | State rules, validation, ownership, persistence, concurrency, guide snapshots, HTTP serving and frontend synchronization | Software behavior |
-| 7 Worker tests | Hosted interaction rules, CORS and competing writes | Mocked technical checks |
+| 20 Python tests | State rules, validation, ownership, persistence, concurrency, guide snapshots, HTTP serving and frontend synchronization | Software behavior |
+| 10 Worker tests | Hosted interaction rules, CORS and competing writes | Mocked technical checks |
 | Two fresh-database HTTP workflows | Coverage/owner handoff and reopening/versioned publication pass | Automated clients |
 | Live-board snapshot and owner confirmation | 3 agreed topics, 3 guide versions; two external participants identified in topic 3 | Individual session timing, facilitator help and downloads not logged |
 | Two individual external-user trial records | U1 contributes under Sean/Sean-2 and records the conclusion; U2/Musk contributes a competing explanation | Same shared task; no baseline or task-duration measures |
-| Teammate reports in issues #8/#9 | Fresh-clone setup and API workflow on Windows 11/Python 3.13.11; 15 tests passed | Reported by a project member |
+| Teammate reports in issues #8/#9 | Fresh-clone setup and API workflow on Windows 11/Python 3.13.11; 20 tests passed | Reported by a project member |
 
 Commands and raw results are linked from [TECHNICAL_VERIFICATION.md](TECHNICAL_VERIFICATION.md). [BOARD_OBSERVATIONS.md](BOARD_OBSERVATIONS.md) documents the live snapshot, and [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) covers the collaboration audit, including the latest substantive approvals on #15/#16.
 

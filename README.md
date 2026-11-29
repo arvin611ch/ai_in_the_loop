@@ -52,11 +52,11 @@ If another person changes a topic while you edit, submission rejects the stale v
 python3 -m unittest discover -s tests -v
 ```
 
-Fifteen tests cover states, validation, ownership, persistence, publication snapshots, concurrent writes and two HTTP clients. See `cp2/evidence/automated-tests-current.txt` and `cp2/TECHNICAL_VERIFICATION.md`. Browser visual and usability testing still require human execution; see `cp2/USER_TEST_PROTOCOL.md`.
+Twenty tests cover states, validation, ownership, persistence, publication snapshots, concurrent writes and two HTTP clients. See `cp2/evidence/automated-tests-current.txt` and `cp2/TECHNICAL_VERIFICATION.md`. Browser visual and usability testing still require human execution; see `cp2/USER_TEST_PROTOCOL.md`.
 
 ## Scope and limitations
 
-One shared board per database. No accounts, access control, edit/delete UI, automatic contradiction detection, unanimous approval, per-topic source field or live cursors. Names are self-reported. Disagreement must be flagged by a human. Serve only trusted classroom participants with non-sensitive sample data; this development HTTP server is not a public deployment. The server determines status and publication eligibility, even if a browser sends a crafted request.
+One shared board per database. No accounts, access control, edit/delete UI, automatic contradiction detection, unanimous approval, automatic source verification or live cursors. Names are self-reported. Disagreement must be flagged by a human. Serve only trusted classroom participants with non-sensitive sample data; this development HTTP server is not a public deployment. The server determines status and publication eligibility, even if a browser sends a crafted request.
 
 ## Project documents
 

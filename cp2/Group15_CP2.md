@@ -36,8 +36,8 @@ The local service uses Python's standard library and SQLite. The hosted version 
 
 | Verification | Result |
 |---|---|
-| Python suite | 15 tests passed |
-| Worker suite | 7 tests passed |
+| Python suite | 20 tests passed |
+| Worker suite | 10 tests passed |
 | Two independent HTTP-client workflows | Coverage/owner handoff and reopening/snapshots passed |
 | Deployed-board snapshot | 3 agreed topics and 3 guide versions stored |
 | Teammate fresh-clone check | Windows setup and end-to-end API workflow reported in issues #8/#9 |
@@ -46,13 +46,13 @@ The local service uses Python's standard library and SQLite. The hosted version 
 
 ## 5. Collaboration
 
-GitHub records Arvin's planning and acceptance criteria in issues #8–#10, Xiao's prototype/deployment in PR #11, and Sean's Windows fix and frontend generator in PRs #12/#14. Arvin's code PRs #17/#18 remain open; his substantive approvals on #15/#16 are now recorded. Sean's approval on #11 explains the workflow and references specific fixes. The Week 12 guidelines and PR template are merged, and the decision log includes a prospective steward rotation.
+GitHub records Arvin's planning and acceptance criteria in issues #8–#10, Xiao's prototype/deployment in PR #11, and Sean's Windows fix and frontend generator in PRs #12/#14. Arvin's code PRs #17/#18 are now merged; his substantive approvals on #15/#16 are now recorded. Sean's approval on #11 explains the workflow and references specific fixes. The Week 12 guidelines and PR template are merged, and the decision log includes a prospective steward rotation.
 
 [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) maps each contribution, review and issue to the relevant criterion. All four members attended discussions on 21/22 November and merge day on 29 November, as confirmed by the owner; [TEAM_SESSIONS.md](TEAM_SESSIONS.md) links those reports to the actual integration events. A [discussion-based skeleton worksheet](WALKING_SKELETON_WORKSHEET.md) records the confirmed responsibilities and later implementation trail. It does not claim a synchronous four-person coding exercise; complete individual code/steward minimums remain to be established.
 
 ## 6. AI scope
 
-The product has no runtime AI interaction. People write the explanations, check references and approve the conclusions; status and publication rules are deterministic. The runtime system-prompt card and prompt-test suite are therefore not applicable under the CP2 instructions. Development assistance is documented in [AI_USAGE_GUIDELINES.md](../AI_USAGE_GUIDELINES.md) and the [prompt log](../prompt_logs/2026-11-29-cp2.md).
+The product has no runtime AI interaction. People write the explanations, check references and approve the conclusions; status and publication rules are deterministic. The runtime system-prompt card and prompt-test suite are therefore not applicable under the CP2 instructions. The team’s tool-use policy and development records are included in [AI_USAGE_GUIDELINES.md](../AI_USAGE_GUIDELINES.md) and the [prompt log](../prompt_logs/2026-11-29-cp2.md).
 
 ## 7. Submission contents and remaining work
 
@@ -67,7 +67,7 @@ The product has no runtime AI interaction. People write the explanations, check 
 | Evidence files | [evidence/README.md](evidence/README.md) |
 | Repository link | [repository.txt](repository.txt) |
 
-The [final-check checklist](FINAL_CHECK.md) maps every rubric category to evidence and open gaps. Arvin’s new #17/#18 are tested separately but are not merged or included in the deployed feature set described above.
+The [final-check checklist](FINAL_CHECK.md) maps every rubric category to evidence and open gaps. Arvin’s #17/#18 are now merged into main and included in this source package. They add next-step guidance and a required reference source. The live URL may retain the prior compatible core workflow until the coordinated frontend/API rollout; the source package and tests use the new version.
 
 The remaining work is to supplement the confirmed user/team records with any available timing, session-boundary or detailed worksheet evidence, complete each member’s code/review minimums, and finish the human disposition and full transcript record required by the team’s AI policy. The [user-testing protocol](USER_TEST_PROTOCOL.md) is included for those sessions.
 

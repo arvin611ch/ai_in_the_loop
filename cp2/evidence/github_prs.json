@@ -120,8 +120,8 @@
     "number": 17,
     "title": "Show what each topic still needs before the guide can be published",
     "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/17",
-    "state": "OPEN",
-    "merged_at": null,
+    "state": "MERGED",
+    "merged_at": "2026-11-29T15:39:48Z",
     "author": "arvin611ch",
     "head": "arvin/publish-blockers"
   },
@@ -129,8 +129,8 @@
     "number": 18,
     "title": "Require a source (\u53c3\u8003\u4f9d\u64da) when an owner confirms a resolution",
     "html_url": "https://github.com/arvin611ch/ai_in_the_loop/pull/18",
-    "state": "OPEN",
-    "merged_at": null,
+    "state": "MERGED",
+    "merged_at": "2026-11-29T15:40:06Z",
     "author": "arvin611ch",
     "head": "arvin/resolution-source"
   }

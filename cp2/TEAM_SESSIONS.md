@@ -28,11 +28,11 @@ The integration goal was a runnable shared board, its fixes and CP2 materials in
 2. #12 and #14 brought the Windows correction and generated-frontend check into the prototype branch.
 3. #11 merged the working prototype into main, and #13 recorded the initial prospective steward rotation.
 4. #15 added the second-round, handover and alternate-reviewer proposal. Review identified further questions about its dates and agreement threshold.
-5. #16 contains the revised reports and verification records. #17/#18 remained pending at this check and are not listed as completed product integrations.
+5. #16 contains the revised reports and verification records. #17/#18 are now merged into main; their source is included in the final package.
 
 ### Checks and integration issues
 
-The merged implementation passes 15 Python tests, 7 Worker tests and the two independent HTTP workflows. Review identified the default-encoding crash, a tracked generated ZIP, topic-ID validation and duplicated frontend maintenance; the corresponding fixes are linked above.
+The merged implementation passes 20 Python tests, 10 Worker tests and the two independent HTTP workflows. Review identified the default-encoding crash, a tracked generated ZIP, topic-ID validation and duplicated frontend maintenance; the corresponding fixes are linked above.
 
 Synchronizing #15 into #16 produced an append conflict in DECISIONS.md. Both entries were retained, preserving the rotation amendment and the CP2 evidence record.
 

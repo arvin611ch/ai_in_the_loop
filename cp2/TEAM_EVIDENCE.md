@@ -6,7 +6,7 @@ This report links the team's work to the repository records available at the aud
 
 | Member | Repository evidence | Work documented |
 |---|---|---|
-| 江晟維 / arvin611ch | Merged PRs #2/#3/#5/#6/#7; authored and assigned issues #8–#10; initial steward entry; open code PRs #17/#18 | Evaluation planning, discovery evidence, AI rules, PR template, work breakdown and acceptance criteria |
+| 江晟維 / arvin611ch | Merged PRs #2/#3/#5/#6/#7; authored and assigned issues #8–#10; initial steward entry; merged code PRs #17/#18 | Evaluation planning, discovery evidence, AI rules, PR template, work breakdown and acceptance criteria |
 | 蕭群恩 / xiao-0001 | Merged PR #11 and its review follow-ups; earlier PRs #1/#4 | Shared prototype, deployment, interface, tests and checkpoint documentation |
 | 王祥麟 / Sean-Fang178 | Merged PRs #12/#14, merged documentation PRs #13/#15 | Windows fix/README, frontend generator and drift test, rotation proposal, fresh-clone verification and substantive review |
 | 簡惟捷 | Design responsibility confirmed by the owner; GitHub handle remains pending | Design contribution recorded; code/account attribution remains unresolved |
@@ -21,7 +21,7 @@ Arvin's three issues provide concrete coordination evidence:
 - [#9 — README setup](https://github.com/arvin611ch/ai_in_the_loop/issues/9) identifies the missing setup, run and test instructions and project-document links. Sean reports following the README from a fresh clone; #12 contains the Windows correction. The issue describes the team's own Week 12 check, rather than feedback from an outside reviewing team.
 - [#10 — Steward rotation](https://github.com/arvin611ch/ai_in_the_loop/issues/10) identifies missing handovers and the individual approval requirement. #13 records a prospective rotation, and #15, now merged, adds a prospective second round and documented handovers.
 
-Issue authorship and assignment document planning and ownership of the task. Code authorship is assessed separately through the implementation PRs. Arvin has since opened [#17](https://github.com/arvin611ch/ai_in_the_loop/pull/17) (publication-blocker guidance) and [#18](https://github.com/arvin611ch/ai_in_the_loop/pull/18) (required resolution source). Both contain application code and tests, but remain open at the final check and are not counted as merged contributions.
+Issue authorship and assignment document planning and ownership of the task. Code authorship is assessed separately through the implementation PRs. Arvin has since opened [#17](https://github.com/arvin611ch/ai_in_the_loop/pull/17) (publication-blocker guidance) and [#18](https://github.com/arvin611ch/ai_in_the_loop/pull/18) (required resolution source). Both application-code PRs are now merged and count as identified code contributions.
 
 ## Implementation and review
 
@@ -34,7 +34,7 @@ Sean's APPROVED review on #11 explains the interaction, reports a fresh-clone ch
 | Member | Merged substantive code PRs identified | Substantive APPROVED reviews identified | Steward record |
 |---|---|---|---|
 | 蕭群恩 | #11: one | None; detailed #12/#14 reviews are COMMENTED | First prospective scheduled turn starts 11/30; no completed CP2 handover recorded |
-| 江晟維 | None merged; #17/#18 are substantive code candidates awaiting review/integration | Two on #15/#16 with specific comments; earlier #1/#4 approvals remain short or empty | Initial assignment dated 9/21 covers the current recorded period; no later completed handover found |
+| 江晟維 | #17 and #18: two merged code PRs | Two on #15/#16 with specific comments; earlier #1/#4 approvals remain short or empty | Initial assignment dated 9/21 covers the current recorded period; no later completed handover found |
 | 王祥麟 | #12 and #14: two | One on #11 | Future turn recorded; the available record does not establish a steward assignment at the time of the #11 approval |
 | 簡惟捷 | Attribution pending | Attribution pending | Handle pending; prospective schedule only |
 
@@ -50,4 +50,4 @@ The merge-day record now describes actual integration and review events rather t
 
 ## Final-check update
 
-PR #16 contains the updated reports and reproducible verification script, while #17/#18 contain new product code. All three remain open at this check. #16 may provide a second substantive test/tooling contribution for its author if accepted, but the final classification belongs to the course reviewers. Open PRs are kept separate from completed merged-code evidence. See [FINAL_CHECK.md](FINAL_CHECK.md) for the rubric-level checklist.
+PRs #17/#18 are merged into main. PR #16 contains the updated reports and verification tooling and has been synchronized with those changes. Its integration tests and package now use the 20-test Python and 10-test Worker implementation. Code and review counts remain linked to the individual PR records rather than meeting attendance.
