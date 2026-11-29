@@ -1,44 +1,47 @@
-# Collaboration evidence audit
+# Collaboration report
 
-The updated GitHub snapshot is `evidence/github-audit-current.json`. It includes all PR metadata, changed-file lists, review bodies, issue bodies and issue comments available at retrieval. Earlier evidence snapshots are retained as history, not treated as current status.
+## Sources and contribution overview
 
-Repository: https://github.com/arvin611ch/ai_in_the_loop
-Contributor graph: https://github.com/arvin611ch/ai_in_the_loop/graphs/contributors
+This report links the team's work to the repository records available at the audit. The [GitHub snapshot](evidence/github-audit-current.json) contains PR metadata, changed-file lists, review bodies, issues and comments. The [contributor graph](https://github.com/arvin611ch/ai_in_the_loop/graphs/contributors) provides a separate overview; commit totals alone do not establish the nature of a contribution.
 
-## Documented work, including Arvin's issue ownership
-
-| Contributor | Evidence | Supported role |
+| Member | Repository evidence | Work documented |
 |---|---|---|
-| 江晟維 / arvin611ch | Merged PRs #2, #3, #5, #6, #7; authored/assigned issues #8, #9, #10; initial steward entry | Evaluation plan, discovery evidence, team AI rules/PR template, problem decomposition and acceptance criteria; initial steward |
-| 蕭群恩 / xiao-0001 | Merged PR #11; source/deployment work and review follow-ups within it; earlier PRs #1/#4 | Runnable prototype, hosting, interface revision, tests and CP2 documentation |
-| 王祥麟 / Sean-Fang178 | Merged PRs #12/#14; merged documentation PR #13; open follow-up #15 at audit | Windows crash fix/README, frontend generator and drift test, rotation proposal, fresh-clone verification and substantive review |
-| 簡惟捷 | GitHub handle remains pending in merged rotation entry | Contributions cannot reliably be attributed until the identity is confirmed |
+| 江晟維 / arvin611ch | Merged PRs #2/#3/#5/#6/#7; authored and assigned issues #8–#10; initial steward entry | Evaluation planning, discovery evidence, AI rules, PR template, work breakdown and acceptance criteria |
+| 蕭群恩 / xiao-0001 | Merged PR #11 and its review follow-ups; earlier PRs #1/#4 | Shared prototype, deployment, interface, tests and checkpoint documentation |
+| 王祥麟 / Sean-Fang178 | Merged PRs #12/#14, merged documentation PR #13, follow-up #15 open at audit | Windows fix/README, frontend generator and drift test, rotation proposal, fresh-clone verification and substantive review |
+| 簡惟捷 | GitHub handle remains pending in the rotation record | Attribution requires confirmation |
 
-The contributor endpoint also lists Jackson8787. PR #2 records an approval under that handle and issue #10 mentions a merge by that account; this audit does not assume it is 簡惟捷 without confirmation. Commit totals alone do not establish substantive code contributions.
+The contributor list also contains Jackson8787. That account approved PR #2, and issue #10 refers to a merge by it. The available records do not confirm its mapping to a named member, so this report leaves that attribution open.
 
-### Arvin's issues and their outcomes
+## Planning and acceptance criteria
 
-- [#8 — Main task runs end to end](https://github.com/arvin611ch/ai_in_the_loop/issues/8): Arvin specified the CP1 interaction, smallest walking skeleton, division of work and fresh-clone acceptance condition. Sean's closing comment links merged #11/#12/#14 and reports 15 passing tests on Windows 11/Python 3.13.11, with covered and untouched topics visible to another client.
-- [#9 — README setup](https://github.com/arvin611ch/ai_in_the_loop/issues/9): Arvin identified missing setup/run/test instructions and project-document links. Sean reports following the README from a fresh clone; #12 supplies the Windows correction. The issue explicitly says this was the team's own Week 12 check, not feedback from an outside reviewing team.
-- [#10 — Steward rotation](https://github.com/arvin611ch/ai_in_the_loop/issues/10): Arvin identified the missing handovers and per-student approval requirement. #13 adds a prospective rotation; #15 proposes a second round and more auditable handovers. Future scheduled turns are not evidence that a turn already occurred by CP2.
+Arvin's three issues provide concrete coordination evidence:
 
-These issues are real coordination and acceptance-criteria evidence. Their authorship/assignment should not be converted into authorship of code delivered by another member.
+- [#8 — Main task runs end to end](https://github.com/arvin611ch/ai_in_the_loop/issues/8) defines the CP1 interaction, a minimal walking skeleton, work division and a fresh-clone acceptance condition. Sean's closing comment links #11/#12/#14 and reports 15 passing tests on Windows 11/Python 3.13.11, with a contributed topic and an untouched topic visible to another client.
+- [#9 — README setup](https://github.com/arvin611ch/ai_in_the_loop/issues/9) identifies the missing setup, run and test instructions and project-document links. Sean reports following the README from a fresh clone; #12 contains the Windows correction. The issue describes the team's own Week 12 check, rather than feedback from an outside reviewing team.
+- [#10 — Steward rotation](https://github.com/arvin611ch/ai_in_the_loop/issues/10) identifies missing handovers and the individual approval requirement. #13 records a prospective rotation, and #15 proposes a second round and documented handovers.
 
-## Per-person rubric audit
+Issue authorship and assignment document planning and ownership of the task. Code authorship is assessed separately through the implementation PRs.
 
-| Member | Merged substantive code PRs identified | Substantive APPROVED reviews identified | Steward evidence |
+## Implementation and review
+
+[PR #11](https://github.com/arvin611ch/ai_in_the_loop/pull/11) integrates the shared board and hosting. Review identified the Windows encoding error, the tracked generated ZIP, topic-ID validation and duplicated frontend maintenance. The ZIP was untracked and validation added within #11; [#12](https://github.com/arvin611ch/ai_in_the_loop/pull/12) fixes UTF-8 serving and setup instructions; [#14](https://github.com/arvin611ch/ai_in_the_loop/pull/14) adds frontend generation and a drift test. These changes are merged into main.
+
+Sean's APPROVED review on #11 explains the interaction, reports a fresh-clone check and references the ZIP/type-validation fixes. The technical COMMENT reviews on #12/#14 include commands, tested revisions and negative checks. They provide review evidence but are not approvals. Earlier approvals containing only “ok”, generic praise or an empty body remain in the history and do not meet the substantive-comment criterion.
+
+## Individual minimums
+
+| Member | Merged substantive code PRs identified | Substantive APPROVED reviews identified | Steward record |
 |---|---|---|---|
-| 蕭群恩 | #11: one | None found; substantive reviews on #12/#14 were COMMENTED. Approvals on #3/#5/#7/#13 contain only generic praise | Prospective first scheduled turn starts 11/30; no completed CP2 handover found |
-| 江晟維 | None found; five merged PRs listed above are documentation/policy/evaluation work | None found; earlier approvals on #1/#4 are short or empty | Initial steward recorded 9/21; actual later handover not found |
-| 王祥麟 | #12 and #14: two distinct fixes/features | One on #11, explaining the interaction and pointing to concrete fixes; other technical review is COMMENTED | Future scheduled turn recorded; no evidence establishing that the #11 approval was made while formally serving as steward |
-| 簡惟捷 | Not attributable from available evidence | Not attributable | Handle pending; future schedule is not a completed turn |
+| 蕭群恩 | #11: one | None; detailed #12/#14 reviews are COMMENTED | First prospective scheduled turn starts 11/30; no completed CP2 handover recorded |
+| 江晟維 | None; the five merged PRs above concern documents, policy and evaluation | None; #1/#4 approvals are short or empty | Initial assignment dated 9/21; no later completed handover found |
+| 王祥麟 | #12 and #14: two | One on #11 | Future turn recorded; the available record does not establish a steward assignment at the time of the #11 approval |
+| 簡惟捷 | Attribution pending | Attribution pending | Handle pending; prospective schedule only |
 
-This table describes the available repository evidence, not a claim that the two-code-PR/two-steward-approval minimum is met for everyone. A substantive approval exists on #11; AI-assisted COMMENT reviews are not counted as approvals. The original generic approvals are preserved as history but do not meet the stated substantive-comment requirement.
+The repository therefore documents meaningful shared work, but does not yet establish the required two code PRs and two substantive steward approvals for every member. A scheduled future turn is distinct from a completed turn by the CP2 deadline.
 
 ## Team sessions
 
-Issue #8 and merged #11 establish an end-to-end implementation plus a peer fresh-clone check. They do not establish a synchronous all-four-member walking-skeleton session, worksheet, attendance or reflection. No such artifact was found.
+Issue #8, PR #11 and the fresh-clone report establish an end-to-end implementation and a peer check. No all-four-member walking-skeleton worksheet, attendance record or session reflection was supplied.
 
-The repository now shows integration work and merged fixes. No four-member merge-day attendance record, merge-plan entry with actual session details or reflection was found. A future rotation plan does not replace either session.
-
-Do not backdate missing sessions. If they happened elsewhere, append a dated recollection and corroborating links; if they did not happen, retain the gap explicitly.
+Merged fixes demonstrate integration work, but no four-member merge-day record with the plan, attendance and reflection was supplied. These session artifacts remain outstanding alongside the individual evidence gaps above.

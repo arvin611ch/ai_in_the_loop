@@ -1,16 +1,18 @@
 # Technical verification
 
-## Reproducible checks on the merged main implementation
+The following checks were run against the implementation merged into `main`.
 
 | Check | Result | Record |
 |---|---|---|
-| Python software suite | 15 tests passed | `evidence/automated-tests-current.txt` |
-| Hosted Worker suite | 7 tests passed | `evidence/worker-tests-current.txt` |
-| Independent HTTP-client workflow A | Passed | `evidence/technical-workflows.json` |
-| Independent HTTP-client workflow B | Passed | Same JSON |
-| Read-only live-board observation | 3 agreed topics, 3 publications | `BOARD_OBSERVATIONS.md` and snapshot |
+| Python suite | 15 passed | [Full output](evidence/automated-tests-current.txt) |
+| Worker suite | 7 passed | [Full output](evidence/worker-tests-current.txt) |
+| Coverage and owner handoff | Passed | [Workflow results](evidence/technical-workflows.json) |
+| Reopening and guide snapshots | Passed | Same workflow record |
+| Live-board observation | 3 agreed topics, 3 publications | [Observation report](BOARD_OBSERVATIONS.md) |
 
-Run from the repository root:
+## Reproduction
+
+Run from the repository root. On Windows, use `python` in place of `python3`.
 
 ```sh
 python3 -m unittest discover -s tests -v
@@ -18,8 +20,12 @@ node --test deployment/backend/tests/board.test.mjs
 python3 cp2/verify_workflows.py
 ```
 
-Workflow A creates covered and uncovered topics in a fresh temporary database, verifies that the second client sees coverage/confidence/disagreement, rejects resolutions without the correct owner/contributor, blocks publication while a topic is missing, then publishes once both topics are reviewed.
+The extra workflow script uses temporary databases and two independent HTTP clients. It does not add data to the public board.
 
-Workflow B checks that high confidence alone does not mean agreement, stale edits fail, new notes reopen review, publication is blocked until re-review, and an old guide remains unchanged when a new version is published. Both workflows compare two separate HTTP clients and reopen the database to verify persistence. They operate locally and do not add data to the public board.
+## Workflow coverage
 
-These are automated technical workflows, not external human study sessions. Their execution time is not a measure of human task completion time. Browser layout, cognitive difficulty, download behavior and usability remain separate questions. API/server tests cannot establish user satisfaction or improved learning.
+**Coverage and handoff:** Create covered and uncovered topics, inspect their status from the second client, reject an invalid resolution, assign a contributing owner, resolve both topics and publish. Publication remains blocked while either topic is unresolved.
+
+**Reopening and snapshots:** Confirm that high confidence alone does not imply agreement, reject a stale edit, reopen review with a disputed note, block publication, then publish a revised guide after re-review. The earlier guide must remain unchanged.
+
+Both workflows compare the clients' final state and reopen the database to check persistence. They are technical checks, not measurements of human task duration, ease of use or successful browser downloads.

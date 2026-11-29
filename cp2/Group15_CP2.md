@@ -1,50 +1,73 @@
-# Checkpoint 2 — Group 15
+# Checkpoint 2 — Study Alignment Board
 
-**Project:** Study Alignment Board
+**Group 15 · CSIC30216 · 29 November 2026**
 
-**Team:** 蕭群恩 (114950007)、江晟維 (113611097)、王祥麟 (113304035)、簡惟捷 (110654013)
+蕭群恩 (114950007) · 江晟維 (113611097) · 王祥麟 (113304035) · 簡惟捷 (110654013)
+
+**Prototype:** https://xiaoce.me/study-board/
 
 **Repository:** https://github.com/arvin611ch/ai_in_the_loop
 
-**Live prototype:** https://xiaoce.me/study-board/
+## 1. Project overview
 
-**Status:** Working prototype is deployed and merged into main. Technical tests and collaboration audit are documented; required external-user trials and all-four team-session/per-person evidence remain incomplete.
+Study Alignment Board helps a study group see which exam topics are missing, where explanations disagree, and who is responsible for resolving them. It continues the project proposed in CP1. Members contribute explanations and confidence levels, discuss differences, and record a checked conclusion before publishing a shared study guide.
 
-## Product and implementation
+The prototype is deployed, and its implementation and fixes are merged into `main`. It supports the complete shared workflow and preserves published guide versions. Evaluation currently includes software tests, end-to-end technical checks, a live-board snapshot and a teammate's fresh-clone verification. Two outside-group evaluation sessions and some required collaboration records remain outstanding.
 
-The prototype continues CP1: members submit topic explanations and confidence, explicitly flag disagreement, assign an owner, record a checked shared conclusion and publish a versioned guide. A new note reopens review; uncovered or unresolved topics block publication. Two distinct named contributors and a contributing assigned owner are required before resolution. Names are self-reported; this is not unanimous voting or identity verification.
+## 2. Core interaction
 
-`app/` is the standard-library Python/SQLite local service. `deployment/backend/` is the equivalent Worker/D1 hosted API; GitHub Pages serves the personal-domain frontend. `deployment/sync_pages.py` generates the hosted page from the local UI source. README provides clone/run/test instructions including Windows commands. Source and fixes are merged via #11, #12 and #14.
+1. A member adds the exam topics. Topics without notes appear as **not covered**.
+2. Members add explanations and self-reported confidence. A member can explicitly flag disagreement.
+3. The group assigns an owner to an unresolved topic. After at least two distinct named contributors have added notes, the contributing owner records the checked conclusion.
+4. Once every topic is **agreed**, the group publishes and downloads a versioned guide.
+5. A new note reopens that topic for review. Previously published guides remain unchanged.
 
-## Evidence and deliverable map
+Names are self-reported. An agreed status records the owner's review; it does not establish authenticated identity, unanimous approval or factual correctness.
 
-| Requirement | Included artifact | Current status |
-|---|---|---|
-| Working shared prototype | `app/`, `deployment/`, README, live URL | Implemented/deployed; 15 Python and 7 Worker tests pass; two extra HTTP workflows pass |
-| Design rationale and two outside-user trials | `DESIGN_RATIONALE.md`, `USER_TEST_PROTOCOL.md` | Rationale included; two qualifying sessions not documented |
-| Updated evaluation report | `EVALUATION_REPORT.md`, `TECHNICAL_VERIFICATION.md`, `BOARD_OBSERVATIONS.md` | Updated with actual technical checks and live stored outcomes; limits explicit |
-| AI runtime components | No in-product AI | Runtime system prompt/card/prompt suite not applicable under CP2 instructions |
-| AI usage guidelines | Root `AI_USAGE_GUIDELINES.md` | Week 12 rules merged via #7; CP2 addendum remains proposed |
-| Decisions | Root `DECISIONS.md` | Includes real historical entries, implementation records and prospective rotation via #13; #15 was open at audit |
-| Walking skeleton merged PR and all-four session artifact | #8 and #11; `TEAM_EVIDENCE.md` | End-to-end implementation/peer check evidenced; four-member session/worksheet not found |
-| Merge-day plan and reflection | `TEAM_EVIDENCE.md` | Actual four-member session artifact not found |
-| Contributions and reviews | Graph link, PR/review/issue snapshot | Concrete contributions and approval identified; all-four individual minimums not met by available evidence |
-| Plain-text repository URL | `repository.txt` | Included |
+## 3. Design rationale
 
-## Scope of testing
+The CP1 interviews described incomplete coverage, solutions buried in chat and uncertainty about the latest notes. The board makes coverage, disagreement and ownership visible in one place. It keeps competing explanations separate, requires explicit resolution and preserves guide snapshots.
 
-Fifteen software tests plus seven Worker tests and two automated HTTP scenarios are technical verification, not external-user study sessions. The live board currently contains three agreed topics and three guide versions; labels alone do not establish distinct external people or task timing. The board snapshot and limits are documented separately. CP1's two discovery interviews are preserved and are not counted as CP2 prototype trials.
+The revised interface uses expandable topic rows, status filters, a progress indicator and a compact guide history. These changes respond to project-owner feedback and have not yet been evaluated with outside-group users. The full rationale, alternatives and tradeoffs are in [DESIGN_RATIONALE.md](DESIGN_RATIONALE.md).
 
-There is no runtime AI/model call. People provide, check and accept the study content. Development assistance and remaining human disposition/transcript requirements are disclosed in `prompt_logs/2026-11-29-cp2.md`.
+## 4. Implementation and verification
 
-## Collaboration evidence
+The local service uses Python's standard library and SQLite. The hosted version uses a Worker API and D1, with a GitHub Pages frontend under the personal domain. A generator derives the hosted page from the local UI source, and a drift test checks that they remain synchronized. [README.md](../README.md) provides setup, Windows commands and the two-person walkthrough.
 
-Arvin's issues #8–#10 provide real planning, acceptance criteria and process-gap evidence; his merged PRs cover evaluation, discovery, guidelines and the PR template. Xiao's #11 provides the prototype/deployment; Sean's #12/#14 provide two code fixes/features, and his #11 approval contains substantive checks. `TEAM_EVIDENCE.md` maps these records without treating issue assignment as code authorship or a future schedule as a completed steward turn.
+| Verification | Result |
+|---|---|
+| Python suite | 15 tests passed |
+| Worker suite | 7 tests passed |
+| Two independent HTTP-client workflows | Coverage/owner handoff and reopening/snapshots passed |
+| Deployed-board snapshot | 3 agreed topics and 3 guide versions stored |
+| Teammate fresh-clone check | Windows setup and end-to-end API workflow reported in issues #8/#9 |
 
-## Package and remaining gaps
+[TECHNICAL_VERIFICATION.md](TECHNICAL_VERIFICATION.md) links the commands and results. [BOARD_OBSERVATIONS.md](BOARD_OBSERVATIONS.md) describes the live snapshot. These checks establish technical behavior; they do not establish usability, task-time improvement or separate external participants. [EVALUATION_REPORT.md](EVALUATION_REPORT.md) presents the evidence and its limits.
 
-Run `python3 cp2/package_submission.py` from the repository root to create ignored local `cp2/Group15_CP2.zip`. The package includes source, CP1 context and current evidence; the generated ZIP is not versioned. It has not been uploaded to E3 by this assistant.
+## 5. Collaboration
 
-Before claiming full completion, supply two genuine external-group trials, real team-session records, per-member code/steward evidence and the human AI-disposition/transcript record. If submitting the interim package, keep these gaps explicit. Do not manufacture measurements or backdate attendance/approvals.
+GitHub records Arvin's planning and acceptance criteria in issues #8–#10, Xiao's prototype/deployment in PR #11, and Sean's Windows fix and frontend generator in PRs #12/#14. Sean's approval on #11 explains the workflow and references specific fixes. The Week 12 guidelines and PR template are merged, and the decision log includes a prospective steward rotation.
 
-Requirements: https://csic30216-fall26.denniswang.net/project/cp2/
+[TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) maps each contribution, review and issue to the relevant criterion. The available evidence does not yet establish two substantive code PRs and two substantive steward approvals for every member, or completed four-member walking-skeleton and merge-day sessions.
+
+## 6. AI scope
+
+The product has no runtime AI interaction. People write the explanations, check references and approve the conclusions; status and publication rules are deterministic. The runtime system-prompt card and prompt-test suite are therefore not applicable under the CP2 instructions. Development assistance is documented in [AI_USAGE_GUIDELINES.md](../AI_USAGE_GUIDELINES.md) and the [prompt log](../prompt_logs/2026-11-29-cp2.md).
+
+## 7. Submission contents and remaining work
+
+| Deliverable | Location |
+|---|---|
+| Prototype and run instructions | `app/`, `deployment/`, root README and live URL |
+| Design rationale | [DESIGN_RATIONALE.md](DESIGN_RATIONALE.md) |
+| Interim evaluation | [EVALUATION_REPORT.md](EVALUATION_REPORT.md), verification and board-observation reports |
+| AI usage guidelines | Root `AI_USAGE_GUIDELINES.md` |
+| Decisions and collaboration evidence | Root `DECISIONS.md`, [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) |
+| Evidence files | [evidence/README.md](evidence/README.md) |
+| Repository link | [repository.txt](repository.txt) |
+
+The remaining work is to document two outside-group trials, complete the four-member team-session and individual contribution/review evidence, and finish the human disposition and full transcript record required by the team's AI policy. The [user-testing protocol](USER_TEST_PROTOCOL.md) is included for those sessions.
+
+Rebuild the submission with `python3 cp2/package_submission.py`. It creates `cp2/Group15_CP2.zip`, containing the source, CP1 context, reports and evidence. The generated ZIP is ignored by Git and should be rebuilt before submission to E3.
+
+[CP2 requirements](https://csic30216-fall26.denniswang.net/project/cp2/)

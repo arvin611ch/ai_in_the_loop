@@ -1,0 +1,25 @@
+# Evidence index
+
+The submission reports distinguish current verification, earlier snapshots and outstanding human-evaluation records.
+
+## Current records
+
+| File | Contents |
+|---|---|
+| [automated-tests-current.txt](automated-tests-current.txt) | Latest 15-test Python result |
+| [worker-tests-current.txt](worker-tests-current.txt) | Latest 7-test Worker result |
+| [technical-workflows.json](technical-workflows.json) | Two local HTTP-client scenarios and their checks |
+| [board-snapshot.json](board-snapshot.json) | Read-only deployed-board state, source URL and retrieval timestamp |
+| [content-check.json](content-check.json) | SQLite counterexample for the saved LEFT JOIN statement |
+| [github-audit-current.json](github-audit-current.json) | Retrieved PRs, file lists, review bodies, issues and comments |
+| [github_prs.json](github_prs.json) | Compact PR-status index from the same audit |
+
+## Historical context
+
+| File | Contents |
+|---|---|
+| [CP1_REMOTE_2026-11-29.md](CP1_REMOTE_2026-11-29.md) | CP1 discovery interviews and original plan |
+| [WEEK12_GUIDELINES_PR7.md](WEEK12_GUIDELINES_PR7.md) | Snapshot taken while #7 was open; the revision is now merged |
+| [automated-tests.txt](automated-tests.txt) | Original 13-test result before later fixes and sync test |
+
+The current records supersede earlier status/test counts without altering their historical contents. External-user session sheets and four-member team-session records are not present in this evidence set.

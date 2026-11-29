@@ -1,32 +1,36 @@
 # Design rationale
 
-## Evidence used
+## Problem and evidence
 
-The merged CP1 revision in PR #5 reports two outside-team LINE discovery conversations on 2026-10-25: 盧同學, a second-year 百川 student preparing Probability in a group of four; and 林同學, a second-year CS student preparing Database Systems with two friends. The source text is preserved in `evidence/CP1_REMOTE_2026-11-29.md`. This is reported discovery evidence, not newly conducted CP2 testing.
+Study Alignment Board addresses a coordination problem in small study groups: posting notes does not tell the group whether a topic is complete, whether explanations conflict, or who will resolve an uncertain answer.
 
-盧同學 described notes that appeared finished but contained formulas without problem types, buried solutions and unclear latest versions. 林同學 described an exam topic everyone assumed another member had covered and discussion results that had to be derived again. Both described resolving disagreements against external evidence (slides or executed queries). The second group divided work less formally and reported the coverage problem less often, limiting how broadly we can generalize.
+The CP1 revision in [PR #5](https://github.com/arvin611ch/ai_in_the_loop/pull/5) reports two LINE conversations held on 25 October. 盧同學, a second-year 百川 student preparing for Probability with three peers, described notes that appeared finished but contained formulas without problem types, buried solutions and unclear versions. 林同學, a second-year CS student preparing Database Systems with two friends, described an omitted topic and discussions that had to be repeated because the result was not recorded. Both groups checked disagreements against external evidence such as slides or executed queries.
 
-## Implemented interaction choices, pending team review
+The second group divided work less formally and reported fewer coverage problems. This limits the project's likely usefulness for groups that study independently and meet only to discuss questions. The [original CP1 account](evidence/CP1_REMOTE_2026-11-29.md) is retained as discovery evidence.
 
-| Choice | Reason and evidence | Alternative / tradeoff |
+## Interaction decisions
+
+| Decision | Rationale | Tradeoff |
 |---|---|---|
-| Separate uncovered, low confidence, disputed, needs review and agreed | CP1 discovery suggests posted notes do not establish completeness or correctness | A done checkbox is faster but hides uncertainty |
-| Humans explicitly flag disagreement | CP1 deliberately excludes AI merging that could conceal contradictions | No automatic detection; users may fail to flag conflicts |
-| Require two named note contributors and an assigned contributing owner to resolve | Makes the two-person handoff observable and prevents single-note auto-approval | Adds work; two names do not prove two identities or consensus |
-| New notes clear the current resolution | A conclusion must not remain silently valid after new evidence | Minor additions also reopen review; test with users |
-| Block publication until all topics are agreed | Prevents a guide from silently omitting unsettled topics | Strict gate may frustrate users who want a partial guide |
-| Preserve publication snapshots | Discovery raised uncertainty about latest versions and lost outcomes | The live board and old guide can differ; versions are numbered |
-| Single shared SQLite service with polling and version checks | Small runnable implementation, durable shared state and no external setup | Up to three-second delay, one board per database, no authenticated identities |
+| Separate not covered, low confidence, disputed, needs review and agreed | A posted explanation is not evidence of complete or shared understanding | More states to learn than a done checkbox |
+| Let people flag disagreement explicitly | Preserve competing explanations rather than silently merging them | Conflicts remain invisible if nobody flags them |
+| Require two named contributors and a contributing owner to resolve a topic | Make the review and handoff observable | Adds work and does not establish identity or unanimous agreement |
+| Reopen review when a new note is added | Prevent an old conclusion from appearing current after new evidence | Even minor additions require review |
+| Publish only when all topics are agreed | Make incomplete preparation visible before producing a guide | Partial-guide export is not supported |
+| Preserve published snapshots | Give the group a stable record of each published result | Older guides can differ from the live board |
 
-The resolution is free text: reviewers should record the reference or executable example used. A dedicated source field remains a candidate improvement; this implementation does not claim to enforce factual checking. These choices were produced in an AI-assisted implementation session, not attributed to a historical team meeting.
+The conclusion field is free text. Members are expected to record how they checked an answer, but the system does not validate references or subject-matter correctness. A dedicated reference field remains a possible improvement.
 
-## Required prototype-testing findings
+## Shared implementation
 
-No outside-team prototype-testing records were found in the local checkout or audited GitHub PR list. Accordingly there are no observed CP2 findings or validated usability improvements to report yet. The two discovery interviews above cannot substitute for the required two prototype sessions.
+The local prototype uses one Python service and SQLite database; the deployed API uses a Worker and D1. Both keep the same interaction rules. Three-second polling provides a simple shared view, and version checks reject stale edits. The interface preserves a draft while its form has focus. This avoids silent overwrites at the cost of a short synchronization delay and an explicit retry when a topic changes during editing.
 
-Use `USER_TEST_PROTOCOL.md` for Session S1 and S2. For each actual finding, add participant pseudonyms, observed task, behavior/quote, severity, chosen change, rejected alternative, and a linked decision/PR. Preserve surprising and negative findings as well as successes. Specifically test whether users understand “needs review”, whether the owner gate is discoverable, and whether they use the disagreement flag rather than returning to chat.
+Browser-only storage was unsuitable because it would not share records between devices. Automatic AI merging was also excluded: it could conceal the disagreement the group needs to inspect. The product instead leaves content decisions with the members.
 
+## Interface revision
 
-## Later interface revision requested by the project owner
+Project-owner feedback described the original interface as too generic. The revision replaces the large introductory banner, rounded cards and pill labels with a compact reading workspace: expandable topic rows, text status labels, local filters, a desktop progress sidebar and guide-version history. The core review and publication rules remain unchanged.
 
-On 2026-11-29 the owner asked for a less generic visual design. The revised frontend uses a compact white workspace, fine dividers, expandable topic rows, a desktop progress sidebar and text-based status labels. View filters help focus on unresolved or disputed topics; published guides are listed as versions with expandable content. The existing confidence, disagreement, ownership and review rules remain the same. This revision follows the owner's feedback, not findings from the two required external-user sessions; those sessions are still pending.
+## Evaluation status
+
+The design is informed by discovery interviews, project-owner feedback and technical verification. Two qualifying outside-group prototype sessions are not yet documented, so no usability improvement is claimed. The next sessions should examine whether members understand “needs review”, find the owner controls and use the disagreement flag rather than returning to chat. The procedure and recording sheet are in [USER_TEST_PROTOCOL.md](USER_TEST_PROTOCOL.md).

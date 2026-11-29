@@ -1,6 +1,6 @@
 ## What and why
 
-Refresh the CP2 package with the actual merged-main state, stored board outcomes and GitHub collaboration evidence. The earlier reports still described pre-prototype PR statuses and missing evidence that now exists. This update maps Arvin's issues #8–#10, merged implementation/fix PRs and substantive review content; it also preserves a read-only snapshot of the three-topic/three-guide board.
+Refresh and copy-edit the CP2 submission with the actual merged-main state, stored board outcomes and GitHub collaboration evidence. The earlier reports still described pre-prototype PR statuses and missing evidence that now exists. This update maps Arvin's issues #8–#10, merged implementation/fix PRs and substantive review content; it also preserves a read-only snapshot of the three-topic/three-guide board.
 
 ## AI assistance
 - Tool and model: OpenAI Codex / GPT-6 (session-provided identity).
@@ -24,3 +24,8 @@ Decision: retain source snapshots and distinguish measured technical outcomes fr
 Why: make the submission current and traceable without inventing missing evidence.
 Alternative rejected: counting automated clients or board pseudonyms as external study participants.
 Led by: user-requested evidence preparation; human team adoption/review pending.
+
+
+## Submission editing
+
+The write-ups now use a consistent formal voice and a single overview/deliverable index. Repeated limitations are consolidated, factual claims are linked to their evidence, and a current/historical evidence index is included. The ZIP excludes this PR-description draft while retaining the required source, reports and AI-disclosure records. Internal links and the rebuilt archive are checked separately; no runtime code changes were made during copy editing.

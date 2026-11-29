@@ -1,40 +1,41 @@
-# Interim evaluation report — updated evidence
+# Interim evaluation report
 
-## Question and threshold
+## Evaluation question
 
-Does an outside-team study group produce a shared guide with fewer unresolved/unassigned topics than with its usual chat/document workflow? CP1 sets a threshold of two complete group comparisons, at least four external participants total, no more unresolved topics in both tool sessions and improvement in time or clarification count. That external-user threshold is not yet established by the available evidence.
+Does the board help an outside-team study group produce a shared guide with fewer unresolved or unassigned topics than its usual chat-and-document workflow?
 
-## Evidence now available
+CP1 defines the minimum comparison as two complete group sessions with at least four external participants in total. In both comparisons, the tool should leave no more unresolved topics and improve either completion time or clarification count. The current evidence does not yet establish that threshold.
 
-| Evidence | Supported result | Limit |
+## Evidence collected
+
+| Evidence | Result supported | Limitation |
 |---|---|---|
-| Two CP1 discovery conversations (merged #5) | Coverage and lost discussion records motivated the design | Discovery, not prototype trial |
-| Main software suite: 15 Python tests | Validation, states, owner rules, persistence, concurrency, snapshots, UTF-8 serving and frontend sync behavior | Software behavior, not human outcomes |
-| Worker suite: 7 tests | Equivalent hosted rules, CORS and competing writes | Mocked technical checks, not a participant study |
-| Two fresh-database HTTP-client workflows | Coverage/owner handoff and reopening/snapshot workflows pass | Automated scenarios, not two external-user sessions |
-| Live board: 3 agreed topics and 3 guide versions | Stored notes, owner resolutions and published snapshots exist | Names are unverified; no participant context, start/end times or download log |
-| Sean's issue #8/#9 reports | Fresh-clone setup and end-to-end client check on Windows 11/Python 3.13.11; 15 tests passed | Reported by a teammate, not an external study group |
-| GitHub PR/issue/review audit | Real implementation, fixes, planning and one substantive approval identified | All-four collaboration minimum and team sessions remain unestablished |
+| Two CP1 discovery conversations | Missing coverage and lost discussion records motivated the design | Discovery interviews, not prototype trials |
+| 15 Python tests | State rules, validation, ownership, persistence, concurrency, guide snapshots, HTTP serving and frontend synchronization | Software behavior |
+| 7 Worker tests | Hosted interaction rules, CORS and competing writes | Mocked technical checks |
+| Two fresh-database HTTP workflows | Coverage/owner handoff and reopening/versioned publication pass | Automated clients |
+| Live-board snapshot | 3 agreed topics and 3 published guide versions | No verified participant context or task timing |
+| Teammate reports in issues #8/#9 | Fresh-clone setup and API workflow on Windows 11/Python 3.13.11; 15 tests passed | Reported by a project member |
 
-See `TECHNICAL_VERIFICATION.md`, `BOARD_OBSERVATIONS.md`, `TEAM_EVIDENCE.md` and the raw JSON/text files under `evidence/`. Existing early snapshots remain historical records; the current audit supersedes their outdated PR statuses/test counts.
+Commands and raw results are linked from [TECHNICAL_VERIFICATION.md](TECHNICAL_VERIFICATION.md). [BOARD_OBSERVATIONS.md](BOARD_OBSERVATIONS.md) documents the live snapshot, and [TEAM_EVIDENCE.md](TEAM_EVIDENCE.md) covers the collaboration audit.
 
-## Required outside-team sessions
+## Findings
 
-| Session | Participants/context | Baseline measures | Board measures | Status |
+The technical workflows verify the intended state transitions. An uncovered topic blocks publication; high confidence alone does not establish agreement; a contributing owner must record the resolution; and a new note reopens review. Stale writes are rejected, while an earlier published guide remains unchanged after a later revision. Independent clients read the same state, and data persists when the database is reopened.
+
+The live board contains outcomes consistent with this workflow, including separate explanations, disagreement flags, owner conclusions and successive guide versions. Its self-reported names and lack of an event history prevent reconstructing who performed each step, how long it took or how much help was needed. Download completion is not recorded by the API.
+
+A content check also found an overgeneralized LEFT JOIN statement in the saved guide. A right-table WHERE predicate removes unmatched rows only if it rejects their NULL-extended values; `WHERE r.id IS NULL` is a counterexample. The [SQLite check](evidence/content-check.json) demonstrates the difference. This illustrates the boundary of the tool: it records human agreement but does not guarantee a correct explanation. The audit left the live notes unchanged.
+
+## Outside-group comparison
+
+| Session | Participant context | Baseline measures | Board measures | Status |
 |---|---|---|---|---|
-| External S1 | Not documented | Not measured | Not measured | Pending |
-| External S2 | Not documented | Not measured | Not measured | Pending |
+| S1 | Not documented | Not measured | Not measured | Pending |
+| S2 | Not documented | Not measured | Not measured | Pending |
 
-The two automated workflows and multiple board names must not be placed in these rows as if they were human sessions. No evidence yet supports a speed improvement, lower clarification count, participant satisfaction or better learning.
+The available evidence supports a working shared prototype, but not a claim of faster study preparation, fewer clarification messages, improved satisfaction or better learning. Automated clients, teammate checks and multiple stored names are not counted as external participants.
 
-## Findings and unresolved questions
+## Next steps
 
-Technical checks confirm that disagreement is not silently treated as agreement, an uncovered topic blocks publication, new contributions reopen review, stale updates fail and earlier guide snapshots remain stable. The live deployment contains successful stored outcomes consistent with that workflow.
-
-The board snapshot also reveals an overgeneralized SQL conclusion: not every right-table WHERE predicate makes a LEFT JOIN behave as INNER JOIN. `WHERE r.id IS NULL` is a counterexample, reproduced in `evidence/content-check.json`. The application structures review but does not guarantee that a human-approved explanation is correct. No live note was changed during this content audit.
-
-The public board has no identity verification or delete UI, and several demonstration topics remain in the same shared workspace. User/session provenance, facilitator help and actual download outcomes cannot be reconstructed from stored state. Browser visual/interaction checks and external-group usability outcomes still need direct evidence.
-
-## Next evidence collection
-
-Use `USER_TEST_PROTOCOL.md` for actual external participants. Record date, pseudonyms/group context, condition order, task set, start/end, clarification count, unresolved/unassigned topics, assistance, observations and guide export. Preserve missing data. Link subsequent design choices and actual team handovers to their PR/decision entries.
+Run the two comparisons using [USER_TEST_PROTOCOL.md](USER_TEST_PROTOCOL.md), recording condition order, task familiarity, start/end times, clarification counts, unresolved/unassigned topics and facilitator help. Keep the resulting guides and observations, then link each design change to its finding and decision record. Browser usability, mobile interaction and the cost of the publication gate remain open questions.
