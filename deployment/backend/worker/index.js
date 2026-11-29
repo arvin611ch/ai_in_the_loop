@@ -35,12 +35,13 @@ export function mutate(state, action, data) {
   if (action === 'topics') {
     if (state.topics.length >= 200) throw new Error('This classroom board has reached its 200-topic limit');
     state.topics.push({id: Math.max(0, ...state.topics.map(t => t.id)) + 1,
-      title: required(data, 'title', 200), owner: '', resolution: '', resolver: '', version: 0, notes: []});
+      title: required(data, 'title', 200), owner: '', resolution: '', resolver: '', source: '', version: 0, notes: []});
   } else if (action === 'publish') {
     if (!state.topics.length || state.topics.some(t => status(t) !== 'agreed'))
       throw new Error('Every topic must be covered and explicitly agreed before publishing');
     if (state.publications.length >= 100) throw new Error('Publication limit reached');
-    const guide = state.topics.map(t => `## ${t.title}\n\n${t.resolution}\n\nReviewed by: ${t.resolver}`).join('\n\n');
+    const guide = state.topics.map(t => `## ${t.title}\n\n${t.resolution}\n\n` +
+      `Source: ${t.source || '(not recorded)'}\n\nReviewed by: ${t.resolver}`).join('\n\n');
     state.publications.unshift({id: Math.max(0, ...state.publications.map(p => p.id)) + 1,
       created: new Date().toISOString().replace('T', ' ').slice(0, 19), publisher: actor, guide});
   } else if (['notes', 'owner', 'resolve'].includes(action)) {
@@ -54,7 +55,7 @@ export function mutate(state, action, data) {
       if (topic.notes.length >= 100) throw new Error('Note limit reached for this topic');
       topic.notes.push({id: topic.notes.length + 1, topic: topic.id, author: actor,
         explanation: required(data, 'explanation'), confidence: data.confidence, disputed: data.disputed});
-      topic.resolution = ''; topic.resolver = '';
+      topic.resolution = ''; topic.resolver = ''; topic.source = '';
     } else if (action === 'owner') {
       topic.owner = required(data, 'owner', 80);
     } else {
@@ -62,7 +63,8 @@ export function mutate(state, action, data) {
       if (authors.size < 2 || !authors.has(actor))
         throw new Error('Two distinct named contributors must add notes; one of them must review the resolution');
       if (actor !== topic.owner) throw new Error('The assigned owner must record the resolution');
-      topic.resolution = required(data, 'resolution'); topic.resolver = actor;
+      const resolution = required(data, 'resolution'), source = required(data, 'source', 500);
+      topic.resolution = resolution; topic.resolver = actor; topic.source = source;
     }
     topic.version++;
   } else throw new Error('Unknown action');

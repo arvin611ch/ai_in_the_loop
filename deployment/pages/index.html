@@ -97,7 +97,7 @@ function makeTopic(t,openTopics,openForms,firstRender){
   const content=el('div',undefined,'topic-content');
   if(t.notes.length){const notes=el('div',undefined,'notes');for(const n of t.notes){const note=el('article',undefined,'note');const meta=el('div',undefined,'note-meta');meta.append(el('span',n.author,'note-author'),el('span','信心：'+confidenceLabels[n.confidence]+(n.disputed?' · 有分歧':''),'muted'));note.append(meta,el('p',n.explanation,'note-body'));notes.append(note)}content.append(notes)}
   else content.append(el('p','還沒有筆記。先寫下你對這個主題的解釋。','muted'));
-  if(t.resolution){const resolution=el('section',undefined,'resolution');resolution.append(el('h4','共同結論'),el('p',t.resolution,'resolution-body'),el('p',t.resolver+' 確認','muted'));content.append(resolution)}
+  if(t.resolution){const resolution=el('section',undefined,'resolution');resolution.append(el('h4','共同結論'),el('p',t.resolution,'resolution-body'));if(t.source)resolution.append(el('p','依據：'+t.source,'muted'));resolution.append(el('p',t.resolver+' 確認','muted'));content.append(resolution)}
   if(t.next_step)content.append(el('p','下一步：'+stepText(t),'next-step'));
   const compose=el('details',undefined,'compose');compose.dataset.form=t.id;compose.open=openForms.has(String(t.id));compose.append(el('summary','新增筆記與整理結論'));
   const cols=el('div',undefined,'columns');const form=el('form');
@@ -106,8 +106,8 @@ function makeTopic(t,openTopics,openForms,firstRender){
   const review=el('div',undefined,'review-column');review.append(el('h4','整理共同結論'));
   const owner=el('form',undefined,'owner-form');owner.innerHTML='<label>負責人<input name="owner" required maxlength="80" placeholder="填入成員名字"></label><button>指派</button>';owner.elements.owner.value=t.owner;
   owner.onsubmit=async e=>{e.preventDefault();await send('owner',{topic:t.id,version:t.version,owner:owner.elements.owner.value})};review.append(owner);
-  const resolve=el('form');resolve.innerHTML='<label>共同結論<textarea name="resolution" required maxlength="8000" placeholder="記下核對後的結論與參考依據。"></textarea></label><p class="form-help">至少兩位成員提交筆記後，由負責人核對並確認。</p><button>確認結論</button>';resolve.elements.resolution.value=t.resolution;
-  resolve.onsubmit=async e=>{e.preventDefault();await send('resolve',{topic:t.id,version:t.version,resolution:resolve.elements.resolution.value})};review.append(resolve);cols.append(review);compose.append(cols);content.append(compose);topic.append(content);return topic;
+  const resolve=el('form');resolve.innerHTML='<label>共同結論<textarea name="resolution" required maxlength="8000" placeholder="記下核對後的結論。"></textarea></label><label>參考依據<input name="source" required maxlength="500" placeholder="例如：第 5 週投影片 p.12、實際跑過的 SQL"></label><p class="form-help">至少兩位成員提交筆記後，由負責人核對並確認。結論要寫明是對照什麼確認的。</p><button>確認結論</button>';resolve.elements.resolution.value=t.resolution;resolve.elements.source.value=t.source||'';
+  resolve.onsubmit=async e=>{e.preventDefault();await send('resolve',{topic:t.id,version:t.version,resolution:resolve.elements.resolution.value,source:resolve.elements.source.value})};review.append(resolve);cols.append(review);compose.append(cols);content.append(compose);topic.append(content);return topic;
 }
 function render(force=false){
   const next=JSON.stringify(board);if(next===signature)return;

@@ -32,7 +32,8 @@ class BoardTests(unittest.TestCase):
         self.note()
         self.note('Bob')
         self.act('owner', owner='Bob')
-        return self.act('resolve', 'Bob', resolution='Checked against lecture notes: all or nothing.')
+        return self.act('resolve', 'Bob', resolution='Checked against lecture notes: all or nothing.',
+                        source='Week 5 slides, p. 12')
 
     def test_empty_topic_is_uncovered(self):
         self.assertEqual(self.board.state()['topics'][0]['status'], 'not covered')
@@ -51,14 +52,14 @@ class BoardTests(unittest.TestCase):
         self.note()
         self.act('owner', owner='Alice')
         with self.assertRaises(ValueError):
-            self.act('resolve', resolution='Self approved')
+            self.act('resolve', resolution='Self approved', source='Slides')
 
     def test_only_assigned_contributor_can_resolve(self):
         self.note()
         self.note('Bob')
         self.act('owner', owner='Bob')
         with self.assertRaises(ValueError):
-            self.act('resolve', resolution='Wrong reviewer')
+            self.act('resolve', resolution='Wrong reviewer', source='Slides')
 
     def test_publishing_snapshot_and_reopening(self):
         self.ready()
@@ -112,10 +113,10 @@ class BoardTests(unittest.TestCase):
         self.act('owner', owner='Carol')  # Carol wrote no note, so she cannot resolve yet
         self.assertEqual(step(), 'owner must add a note')
         with self.assertRaises(ValueError):
-            self.act('resolve', 'Carol', resolution='Not a contributor')
+            self.act('resolve', 'Carol', resolution='Not a contributor', source='Slides')
         self.act('owner', owner='Bob')
         self.assertEqual(step(), 'owner confirms')
-        self.act('resolve', 'Bob', resolution='Checked against lecture notes.')
+        self.act('resolve', 'Bob', resolution='Checked against lecture notes.', source='Slides')
         self.assertEqual(step(), '')
         self.note(disputed=True)  # a new note reopens the topic for the same owner
         self.assertEqual(step(), 'owner confirms')
@@ -125,6 +126,40 @@ class BoardTests(unittest.TestCase):
         for code in NEXT_STEPS:
             with self.subTest(code=code):
                 self.assertIn(f"'{code}':", page)
+
+    def test_resolution_requires_a_source(self):
+        self.note()
+        self.note('Bob')
+        self.act('owner', owner='Bob')
+        for source in (None, '', '   ', 'x' * 501):
+            with self.subTest(source=source):
+                with self.assertRaisesRegex(ValueError, 'source'):
+                    self.act('resolve', 'Bob', resolution='Agreed', source=source)
+        self.assertEqual(self.board.state()['topics'][0]['status'], 'needs review')
+
+    def test_source_is_published_and_cleared_by_a_new_note(self):
+        self.ready()
+        guide = self.act('publish')['publications'][0]['guide']
+        self.assertIn('Source: Week 5 slides, p. 12', guide)
+        topic = self.note('Bob', disputed=True)['topics'][0]
+        self.assertEqual((topic['resolution'], topic['source']), ('', ''))
+
+    def test_board_from_before_the_source_field_still_opens(self):
+        import sqlite3
+        path = Path(self.temp.name) / 'old.sqlite3'
+        db = sqlite3.connect(path)
+        db.executescript('''
+            CREATE TABLE topics (id INTEGER PRIMARY KEY, title TEXT NOT NULL,
+                owner TEXT NOT NULL DEFAULT '', resolution TEXT NOT NULL DEFAULT '',
+                resolver TEXT NOT NULL DEFAULT '', version INTEGER NOT NULL DEFAULT 0);
+            INSERT INTO topics(title, owner, resolution, resolver) VALUES ('Old', 'Bob', 'Agreed earlier', 'Bob');
+        ''')
+        db.commit()
+        db.close()
+        old = Board(path)
+        self.assertEqual(old.state()['topics'][0]['source'], '')
+        guide = old.mutate('publish', {'actor': 'Alice'})['publications'][0]['guide']
+        self.assertIn('Source: (not recorded)', guide)
 
     def test_concurrent_updates_do_not_silently_overwrite(self):
         data = dict(actor='Alice', topic=1, version=0, owner='Alice')
