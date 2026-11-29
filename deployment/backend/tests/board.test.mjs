@@ -11,7 +11,7 @@ function note(s, actor='Alice', extra={}) {
 }
 function ready() {
   const s = fresh(); act(s,'topics',{title:'Transactions'}); note(s); note(s,'Bob');
-  act(s,'owner',{owner:'Bob'}); act(s,'resolve',{actor:'Bob',resolution:'Verified against lecture notes'});
+  act(s,'owner',{owner:'Bob'}); act(s,'resolve',{actor:'Bob',resolution:'Verified against lecture notes',source:'Week 5 slides, p. 12'});
   return s;
 }
 test('confidence and dispute states never auto-agree',()=>{
@@ -23,10 +23,10 @@ test('confidence and dispute states never auto-agree',()=>{
 });
 test('owner and two distinct note authors required',()=>{
   const s=fresh();act(s,'topics',{title:'SQL'});note(s);act(s,'owner',{owner:'Alice'});
-  assert.throws(()=>act(s,'resolve',{resolution:'No second author'}));
+  assert.throws(()=>act(s,'resolve',{resolution:'No second author',source:'Slides'}));
   note(s,'Bob');act(s,'owner',{owner:'Bob'});
-  assert.throws(()=>act(s,'resolve',{resolution:'Wrong reviewer'}));
-  act(s,'resolve',{actor:'Bob',resolution:'Agreed after checking'});
+  assert.throws(()=>act(s,'resolve',{resolution:'Wrong reviewer',source:'Slides'}));
+  act(s,'resolve',{actor:'Bob',resolution:'Agreed after checking',source:'Slides'});
   assert.equal(view(s).topics[0].status,'agreed');
 });
 test('publication snapshot survives reopened discussion',()=>{
@@ -50,9 +50,22 @@ test('next_step matches the Python order of requirements',()=>{
   note(s,'Bob');assert.equal(step(),'assign owner');
   act(s,'owner',{owner:'Carol'});assert.equal(step(),'owner must add a note');
   act(s,'owner',{owner:'Bob'});assert.equal(step(),'owner confirms');
-  act(s,'resolve',{actor:'Bob',resolution:'Checked against lecture notes'});assert.equal(step(),'');
+  act(s,'resolve',{actor:'Bob',resolution:'Checked against lecture notes',source:'Slides'});assert.equal(step(),'');
   note(s,'Alice',{disputed:true});assert.equal(step(),'owner confirms');
   assert.equal(s.topics[0].next_step,undefined,'next_step is derived in view(), not stored');
+});
+test('a resolution needs a source, which is published and cleared by new notes',()=>{
+  const s=fresh();act(s,'topics',{title:'SQL'});note(s);note(s,'Bob');act(s,'owner',{owner:'Bob'});
+  for(const source of [undefined,'','   ','x'.repeat(501)])
+    assert.throws(()=>act(s,'resolve',{actor:'Bob',resolution:'Agreed',source}),/source/);
+  assert.equal(view(s).topics[0].status,'needs review');
+  act(s,'resolve',{actor:'Bob',resolution:'Agreed',source:'Week 5 slides, p. 12'});act(s,'publish');
+  assert.match(s.publications[0].guide,/Source: Week 5 slides, p\. 12/);
+  note(s,'Alice',{disputed:true});assert.deepEqual([s.topics[0].resolution,s.topics[0].source],['','']);
+});
+test('a stored board from before the source field still publishes',()=>{
+  const s={topics:[{id:1,title:'Old',owner:'Bob',resolution:'Agreed earlier',resolver:'Bob',version:3,notes:[]}],publications:[]};
+  mutate(s,'publish',{actor:'Alice'});assert.match(s.publications[0].guide,/Source: \(not recorded\)/);
 });
 class MemoryD1 {
   row=null;
