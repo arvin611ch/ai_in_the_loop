@@ -31,3 +31,8 @@
 **Reason / alternative:** Pages cannot execute the Python service. A separate shared serverless API preserves two-person use instead of changing the board to browser-only local storage. Worker writes use compare-and-swap revisions; the frontend API contract and human review workflow remain the same.
 
 **Proposed by:** AI-assisted implementation at the user's request; team adoption and human review remain pending. Seven hosted backend tests passed. Deployment source and manifest are tracked under deployment/. No historical team session or steward approval is asserted.
+
+
+### Hosting completion record — 2026-11-29
+
+The requested personal-domain deployment is live at https://xiaoce.me/study-board/. Frontend commit 4f7ef6f was published by the existing personal-site Pages deployment. The backend version built from 6d8ab71 deployed successfully; exact Site/version/deployment IDs and checks are recorded in deployment/README.md. Live CORS and the two-demo-contributor workflow through publication passed. This is implementation evidence, not human user-test or team approval evidence.

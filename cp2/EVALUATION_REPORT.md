@@ -14,6 +14,10 @@ Does the board help an outside-team study group turn individual explanations int
 
 The complete machine test output is `evidence/automated-tests.txt`. No real-user measures, browser screenshots or Week 12 demo records were available at preparation time. Tests use synthetic explanations and named clients; these clients are not research participants.
 
+## Hosted implementation verification
+
+The prototype is live at https://xiaoce.me/study-board/. Seven additional Worker tests passed. The deployed API returned the correct CORS headers for the personal domain and passed the create-topic → two demo contributors → dispute → owner → resolution → published-guide walkthrough against D1. The board contains one clearly labeled synthetic demonstration. This is deployment verification, not a real-user study or evidence of improved study outcomes. Browser visual testing remains pending. See `../deployment/README.md`.
+
 ## Results so far
 
 | Session | Participants | Baseline time / clarifications / unresolved | Board time / clarifications / unresolved | Outcome |

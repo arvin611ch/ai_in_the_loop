@@ -1,5 +1,7 @@
 # Study Alignment Board — Group 15
 
+Live: **https://xiaoce.me/study-board/** — shared D1-backed board, no local setup required.
+
 A shared study board for making topic coverage, confidence, disagreement and ownership visible. No in-product AI, API keys, third-party Python packages or build step.
 
 ## Run
@@ -53,4 +55,4 @@ Start at `cp2/Group15_CP2.md`. Build the evidence/source ZIP with:
 python3 cp2/package_submission.py
 ```
 
-The ZIP is an interim package with explicit missing human evidence, not a claim of full rubric compliance. No PR has been opened, approved or merged for this implementation by the assistant.
+The ZIP is an interim package with explicit missing human evidence, not a claim of full rubric compliance. Implementation and hosting source have been pushed to `xiao/cp2-prototype`. No PR has been approved or merged for this implementation by the assistant. See `deployment/README.md` for the live deployment and verification record.

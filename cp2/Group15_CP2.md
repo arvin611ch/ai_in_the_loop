@@ -8,6 +8,8 @@
 
 ## Prototype
 
+**Live prototype:** https://xiaoce.me/study-board/ — no installation needed. Frontend is published through the personal-site GitHub Pages repository; shared Worker/D1 backend preserves cross-device state. Hosting source and final verification are in `deployment/`.
+
 The prototype implements the CP1 core interaction: two people contribute explanations, expose confidence and disagreement, assign an owner, record a reviewed resolution, and publish a shared guide. See `README.md` for startup and the two-person walkthrough. A single Python HTTP server and SQLite database share state between browsers and persist published snapshots. Refresh uses three-second polling with stale-write protection.
 
 Automated checks exercise thirteen cases, including two HTTP clients. These verify implemented behavior, not whether real study groups find it useful. Browser interaction and the Week 12 demo are not evidenced by those checks.
@@ -24,7 +26,7 @@ There is **no AI interaction in the product**. Status and publication rules are 
 
 | Required artifact | Included evidence | Status |
 |---|---|---|
-| Working prototype and run instructions | `app/`, `tests/`, `README.md` | Implemented; human browser walkthrough pending |
+| Working prototype and run instructions | `app/`, `tests/`, `README.md` | Implemented and deployed; live API walkthrough passed; human browser walkthrough pending |
 | Design rationale and two real-user sessions | `DESIGN_RATIONALE.md`, `USER_TEST_PROTOCOL.md` | Rationale present; 0 documented prototype sessions |
 | Updated evaluation report | `EVALUATION_REPORT.md` | Honest interim report |
 | Runtime AI documents and prompt suite | No in-product AI | Not applicable |

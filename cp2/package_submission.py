@@ -10,9 +10,9 @@ def main():
     files = [ROOT / name for name in (
         'README.md', 'AI_USAGE_GUIDELINES.md', 'DECISIONS.md',
         'EVALUATION_PLAN.md', '.gitignore', '.github/PULL_REQUEST_TEMPLATE.md')]
-    for directory in ('app', 'tests', 'cp2', 'prompt_logs'):
+    for directory in ('app', 'tests', 'cp2', 'prompt_logs', 'deployment'):
         files.extend(p for p in (ROOT / directory).rglob('*')
-                     if p.is_file() and '__pycache__' not in p.parts
+                     if p.is_file() and not {'__pycache__', 'node_modules', 'dist', '.git'}.intersection(p.parts)
                      and p.suffix not in ('.zip', '.pyc', '.sqlite3'))
     with ZipFile(OUTPUT, 'w', ZIP_DEFLATED) as archive:
         for path in sorted(set(files)):
