@@ -91,6 +91,31 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 **Alternative rejected:** Rotating by checkpoint. With three checkpoints and four people, one member would never serve.
 **Led by:** 王祥麟 (proposal). The order takes effect only once the other three members approve this PR.
 
+## 2026-11-29 — Steward rotation: second round, handover record and alternate reviewer
+**What:** Amends the rotation entry above in response to the review on PR #13.
+
+| Period | Code steward | Alternate (reviews the steward's own PRs) |
+|---|---|---|
+| 2026-11-30 – 2026-12-06 | 蕭群恩 (`xiao-0001`) | 王祥麟 |
+| 2026-12-07 – 2026-12-13 | 王祥麟 (`Sean-Fang178`) | 簡惟捷 |
+| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle pending) | C.W. Arvin Chiang |
+| 2026-12-21 – 2026-12-27 | C.W. Arvin Chiang (`arvin611ch`) | 蕭群恩 |
+| 2026-12-28 – 2027-01-03 | 蕭群恩 | 王祥麟 |
+| 2027-01-04 – 2027-01-10 | 王祥麟 | 簡惟捷 |
+| 2027-01-11 – 2027-01-17 | 簡惟捷 | C.W. Arvin Chiang |
+
+**Handover record:** At each handover the incoming steward adds a dated entry here, using the template below. The outgoing steward's LINE post is no longer the only record.
+
+```
+## YYYY-MM-DD — Steward handover: <outgoing> → <incoming>
+**Open PRs:** #n, #m (or "none")
+**Acknowledged by incoming steward:** yes, YYYY-MM-DD
+```
+
+**Why:** CP1 §1 says everyone serves as steward at least twice, and the first table gave three of us only one turn. With a second round, everyone serves twice by 2027-01-17. Arvin's initial term (2026-09-21 – 2026-11-29) counts as his first turn. If CP3 falls before 2027-01-17, the team shortens the remaining periods in a new entry instead of dropping anyone's turn. The alternate column closes the review gap when the steward opens a PR.
+**Alternative rejected:** Amending the charter down to one turn each. That would quietly weaken a CP1 commitment.
+**Led by:** 王祥麟 (proposal). Takes effect once another member approves this PR.
+
 ## 2026-11-29 — Show what each topic still needs before the guide can be published
 **What:** The server returns a `next_step` for every topic, the first unmet requirement in the order the board checks it: add notes, a second contributor, assign an owner, the owner adds a note, the owner confirms. Each open topic shows its next step, and the guide section lists every topic that blocks publishing, with a link that opens it. Python and the Worker compute the same codes, and both have a test for the order.
 **Why:** Before this change a blocked board showed only one general sentence under a greyed-out button. `cp2/DESIGN_RATIONALE.md` lists the strict publication gate as a risk ("may frustrate users"), and `cp2/USER_TEST_PROTOCOL.md` asks us to test whether the owner gate is discoverable. One case was especially hidden. If the owner had written no note, "確認結論" failed with an error, and the board never said why.
