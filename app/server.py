@@ -78,6 +78,8 @@ class Board:
                                     for t in topics)
                 db.execute('INSERT INTO publications(publisher,guide) VALUES (?,?)', (actor, guide))
             elif action in ('notes', 'owner', 'resolve'):
+                if type(data.get('topic')) is not int:
+                    raise ValueError('Topic id must be an integer')
                 topic = db.execute('SELECT * FROM topics WHERE id=?', (data.get('topic'),)).fetchone()
                 if topic is None:
                     raise ValueError('Topic does not exist')

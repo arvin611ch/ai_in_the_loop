@@ -10,7 +10,7 @@ Build the CP1 Study Alignment Board into a shared working prototype: two people 
 
 ## How I checked it
 - [ ] I read every line of this change myself and can explain it without the AI — pending human author/reviewer verification.
-- [x] Automated checks: 13 Python tests and 7 hosted-backend tests pass; JavaScript syntax and local/deployed frontend source consistency checked.
+- [x] Automated checks: 14 Python tests and 7 hosted-backend tests pass; JavaScript syntax and local/deployed frontend source consistency checked.
 - [ ] Prompt changed? Not applicable: the product contains no runtime AI interaction.
 - Live checks: personal-domain page loads; API GET and CORS preflight pass; explicitly labeled demo data completed two contributions, dispute, owner assignment, resolution and guide publication against D1. Deployment identifiers and evidence are in `deployment/README.md`.
 - Browser visual/usability validation and the two required outside-team prototype sessions remain pending. CP1 discovery interviews are not counted as prototype tests.
@@ -26,3 +26,8 @@ Decision: Keep humans responsible for study content; use deterministic shared st
 Why: Preserve CP1's coverage/disagreement/ownership workflow while making it usable by two people without local setup.
 Alternative rejected: AI-generated merged explanations and browser-only storage.
 Led by: Implementation requested by 蕭群恩; generated with Codex. Team design adoption and steward review are pending.
+
+
+## Review follow-up
+
+The generated ZIP is no longer versioned; packaging remains available for local E3 submission. Python rejects boolean/non-integer topic IDs, backed by a regression test. The Windows UTF-8 fix is supplied separately in PR #12 targeting this branch; its isolated checkout passed 13 tests here, and human approval/integration remains pending. Frontend-copy generation is a nonblocking follow-up.

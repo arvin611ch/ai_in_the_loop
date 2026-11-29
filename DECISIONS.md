@@ -66,3 +66,10 @@ The requested personal-domain deployment is live at https://xiaoce.me/study-boar
 ### CP2 PR preparation and technical review
 
 Synchronized the CP2 branch with main after PR #7 merged, preserving the Week 12 decisions and guidelines. Technical review found that the submission packager still referenced the old uppercase PR-template filename; changed it to the current lowercase path so packaging works on case-sensitive filesystems. Refreshed the ZIP and reran checks. A pull request is being opened under the user's explicit instruction; human steward approval is not asserted.
+
+
+### PR #11 review follow-up
+
+The external review found a Windows locale crash and supplied PR #12 against this branch. That PR was inspected and its 13-test suite passed in a separate macOS/Python 3.14.7 checkout with default-encoding warnings enabled; the reviewer's Windows 3.13.11 result is separately attributed to them. PR #12 remains for human approval/integration rather than an AI-authored approval.
+
+The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally for E3 instead of keeping a stale committed artifact. Python now rejects boolean and other non-integer topic IDs before binding SQLite, with a regression test covering all three topic-edit actions. Frontend generation remains a nonblocking follow-up. These are implementation changes, not a human steward approval.

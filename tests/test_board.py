@@ -86,6 +86,20 @@ class BoardTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.act('owner', actor=' ', owner='Bob')
 
+    def test_topic_id_rejects_booleans_and_non_integer_types(self):
+        before = self.board.state()
+        for action in ('notes', 'owner', 'resolve'):
+            for invalid in (True, False, 1.0, '1', None, [], {}):
+                with self.subTest(action=action, topic=invalid):
+                    with self.assertRaisesRegex(ValueError, 'Topic id must be an integer'):
+                        self.board.mutate(action, {
+                            'actor': 'Alice', 'topic': invalid, 'version': 0,
+                            'owner': 'Bob', 'explanation': 'Test',
+                            'confidence': 'high', 'disputed': False,
+                            'resolution': 'Test',
+                        })
+        self.assertEqual(self.board.state(), before)
+
     def test_concurrent_updates_do_not_silently_overwrite(self):
         data = dict(actor='Alice', topic=1, version=0, owner='Alice')
         def change():

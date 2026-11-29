@@ -41,7 +41,7 @@ If another person changes a topic while you edit, submission rejects the stale v
 python3 -m unittest discover -s tests -v
 ```
 
-Thirteen tests cover states, validation, ownership, persistence, publication snapshots, concurrent writes and two HTTP clients. See `cp2/evidence/automated-tests.txt`. Browser visual and usability testing still require human execution; see `cp2/USER_TEST_PROTOCOL.md`.
+Fourteen tests cover states, validation, ownership, persistence, publication snapshots, concurrent writes and two HTTP clients. See `cp2/evidence/automated-tests.txt`. Browser visual and usability testing still require human execution; see `cp2/USER_TEST_PROTOCOL.md`.
 
 ## Scope and limitations
 
@@ -55,4 +55,4 @@ Start at `cp2/Group15_CP2.md`. Build the evidence/source ZIP with:
 python3 cp2/package_submission.py
 ```
 
-The ZIP is an interim package with explicit missing human evidence, not a claim of full rubric compliance. Implementation and hosting source have been pushed to `xiao/cp2-prototype`. No PR has been approved or merged for this implementation by the assistant. See `deployment/README.md` for the live deployment and verification record.
+The generated ZIP stays local and is ignored by Git; rebuild it immediately before uploading to E3. It is an interim package with explicit missing human evidence, not a claim of full rubric compliance. Implementation and hosting source have been pushed to `xiao/cp2-prototype`. No PR has been approved or merged for this implementation by the assistant. See `deployment/README.md` for the live deployment and verification record.
