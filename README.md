@@ -4,9 +4,20 @@ Live: **https://xiaoce.me/study-board/** — shared D1-backed board, no local se
 
 A shared study board for making topic coverage, confidence, disagreement and ownership visible. No in-product AI, API keys, third-party Python packages or build step.
 
+## Setup
+
+Requires Python 3.10+ (verified on Python 3.14.7 and on Windows with Python 3.13.11). Nothing else to install.
+
+```sh
+git clone https://github.com/arvin611ch/ai_in_the_loop.git
+cd ai_in_the_loop
+```
+
+On Windows, use `python` (or `py`) wherever this README says `python3`.
+
 ## Run
 
-Requires Python 3.10+ (verified on Python 3.14.7). From this repository:
+From the repository root:
 
 ```sh
 python3 -m app.server
@@ -46,6 +57,13 @@ Fourteen tests cover states, validation, ownership, persistence, publication sna
 ## Scope and limitations
 
 One shared board per database. No accounts, access control, edit/delete UI, automatic contradiction detection, unanimous approval, per-topic source field or live cursors. Names are self-reported. Disagreement must be flagged by a human. Serve only trusted classroom participants with non-sensitive sample data; this development HTTP server is not a public deployment. The server determines status and publication eligibility, even if a browser sends a crafted request.
+
+## Project documents
+
+- [`EVALUATION_PLAN.md`](EVALUATION_PLAN.md) — what the tool is for and how we will test it with outside study groups
+- [`DECISIONS.md`](DECISIONS.md) — significant team decisions, including the current code steward
+- [`AI_USAGE_GUIDELINES.md`](AI_USAGE_GUIDELINES.md) — which AI tools we use, how we log them, and how AI-assisted PRs are reviewed
+- [`cp1/Group15_CP1.md`](cp1/Group15_CP1.md) — CP1 problem statement, interviews and design sketch
 
 ## CP2
 
