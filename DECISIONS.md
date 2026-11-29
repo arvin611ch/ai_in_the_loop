@@ -20,3 +20,14 @@
 **Checks:** `python3 -m unittest discover -s tests -v`; full result in `cp2/evidence/automated-tests.txt`. Initial full run found SQLite connection resource warnings; connections now close through a context manager. Human browser validation pending.
 
 **Collaboration gaps:** This entry is not a walking-skeleton worksheet, merge-day record or steward handoff. Earlier decisions must be added from real records with original dates and PR links; they cannot be reconstructed as if logged contemporaneously.
+
+
+## 2026-11-29 — Personal-domain hosting adaptation (implementation proposal)
+
+**Trigger:** The user requested publishing the same CP1/CP2 board under their own xiaoce.me domain, and keeping progress in the shared repository. The personal website repo is xiao-0001/xiao-0001.github.io; GitHub Pages publishes main/root with CNAME xiaoce.me.
+
+**Implemented proposal:** Preserve the existing Python local prototype; add the equivalent Worker API with D1 storage plus a frontend export in deployment/. GitHub Pages serves /study-board/; the API supplies durable shared state. The personal website home page and root domain stay intact.
+
+**Reason / alternative:** Pages cannot execute the Python service. A separate shared serverless API preserves two-person use instead of changing the board to browser-only local storage. Worker writes use compare-and-swap revisions; the frontend API contract and human review workflow remain the same.
+
+**Proposed by:** AI-assisted implementation at the user's request; team adoption and human review remain pending. Seven hosted backend tests passed. Deployment source and manifest are tracked under deployment/. No historical team session or steward approval is asserted.
