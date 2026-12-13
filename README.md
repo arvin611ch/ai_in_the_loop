@@ -1,19 +1,27 @@
 # Study Alignment Board — Group 15
 
-Live: **https://xiaoce.me/study-board/** — shared D1-backed board, no local setup required.
+The [CP2 deployment](https://xiaoce.me/study-board/) may run an older build. Run this branch locally to try the CP3 changes.
 
 A shared study board for making topic coverage, confidence, disagreement and ownership visible. No in-product AI, API keys, third-party Python packages or build step.
 
 ## Setup
 
-Requires Python 3.10+ (verified on Python 3.14.7 and on Windows with Python 3.13.11). Nothing else to install.
+Requires Python 3.10 or newer. The CP3 local server was tested with Python 3.11 on macOS.
 
 ```sh
-git clone https://github.com/arvin611ch/ai_in_the_loop.git
+git clone --branch jackson/cp3-study-workspace https://github.com/arvin611ch/ai_in_the_loop.git
 cd ai_in_the_loop
 ```
 
 On Windows, use `python` (or `py`) wherever this README says `python3`.
+
+## Quick rehearsal
+
+```sh
+python3 -m app.server --demo
+```
+
+Open the printed URL in two independently opened tabs or browser profiles. The two demonstration names are 小安 and 小宇. Enter a different one in each tab and confirm reuse. The first topic is published. The second topic has a disagreement. As 小宇, check the example query and confirm the conclusion with a source. Publish the updated guide and compare it with version 1. Starting with `--demo` again creates a separate room. Keep the original link if you want to revisit it. The sample records are fictional. Use a fresh, empty room for external participants.
 
 ## Run
 
@@ -23,40 +31,54 @@ From the repository root:
 python3 -m app.server
 ```
 
-Open http://127.0.0.1:8000 in two browser sessions. Each person enters a distinct name. Both sessions use the same server and SQLite database; changes poll every three seconds. Names are stored per tab, so two tabs may represent different demo users. Changes persist after a server restart.
+Open http://127.0.0.1:8000/ in two browser profiles. Room 1 contains the original demo data if you reopen an existing SQLite file. SQLite adds the room and activity tables on startup. Use `--db /path/to/demo.sqlite3` for a separate file.
 
-For two devices on a trusted local network:
-
-```sh
-python3 -m app.server --host 0.0.0.0 --port 8000
-```
-
-Both devices open `http://<server-LAN-IP>:8000`. Allow the port through the local firewall if needed. Use one server, not a separate database on each device. Stop with Ctrl-C. Optional `--db /path/to/demo.sqlite3` selects a separate board.
+For two devices on a trusted local network, run one server with `python3 -m app.server --host 0.0.0.0 --port 8000`. Open it through the host computer's LAN address on both devices before copying the invitation. A loopback link works only on the host. Stop with Ctrl-C.
 
 ## Two-person demo
 
-1. Alice adds “Database transactions”. It appears as 尚未涵蓋. Open the topic row, then “新增筆記與整理結論” to contribute.
-2. Alice adds an explanation, confidence low. Bob sees 信心偏低.
-3. Bob adds a competing explanation and checks the disagreement box. The topic becomes 有分歧.
-4. Assign Bob as owner. Bob checks a reference, writes the agreed explanation including how it was verified, and confirms it.
-5. The topic becomes 已確認. Publish the guide and download Markdown.
-6. Add another note: the topic reopens and publishing is blocked until reviewed again. The old published snapshot remains available.
+1. Alice opens the group selector at the top of the navigation, creates a study group, and shares the invitation link or twelve-digit code with Bob.
+2. Bob joins under a different nickname. The board remembers the name in the current tab across reloads. Opening a copied link in a fresh tab lets the second person enter another name. A duplicated tab may copy session storage. Click the current name to change it.
+3. Alice creates a topic and writes a note with low confidence. Bob opens the topic and adds a competing explanation with the disagreement checkbox selected.
+4. Assign Bob from the member list. Bob opens his tasks, checks the evidence and records a conclusion with its source.
+5. Publish the guide and download Markdown. Edit a note or change the owner. The topic reopens while the published version stays intact.
 
-At least two distinct named contributors must add notes to each topic; the assigned owner must be one of those contributors and records the resolution. This is an explicit review workflow, not unanimous voting or an identity guarantee. High confidence alone never means agreement.
-
-If another person changes a topic while you edit, submission rejects the stale version. Copy the draft, click outside the form and synchronize, review the newest notes, then submit again. Automatic refresh pauses rendering while a topic form has focus to preserve drafts.
+Visible tabs check the room revision once a second. An unchanged board returns a small status response. A change in another tab on the same origin can trigger an immediate refresh. Returning to a hidden tab also refreshes it. If another writer changes an open topic, load the latest version and compare it with the restored draft before submitting again. Drafts stay in the same tab across reloads. Only the creator can remove an empty topic. Removing it hides it from the board.
 
 ## Verification
 
+Run these commands from the repository root. Use Node 24 for the Worker tests, including the SQLite migration and rollback cases. Earlier versions without the SQLite test adapter skip those cases.
+
 ```sh
 python3 -m unittest discover -s tests -v
+cd deployment/backend
+node --test tests/*.test.mjs
+node scripts/build.mjs
 ```
 
-Twenty tests cover states, validation, ownership, persistence, publication snapshots, concurrent writes and two HTTP clients. See `cp2/evidence/automated-tests-current.txt` and `cp2/TECHNICAL_VERIFICATION.md`. Browser visual and usability testing still require human execution; see `cp2/USER_TEST_PROTOCOL.md`.
+For an optional two-tab regression test, start a disposable local server, then use Playwright CLI with Chrome from the repository root. This creates a test room with sample notes.
+
+```sh
+playwright-cli open http://127.0.0.1:8000/ --browser chrome
+playwright-cli run-code "$(cat tests/browser-flow.js)"
+playwright-cli close
+```
+
+The intentional stale submission should return HTTP 400. The test checks draft recovery after a refresh and reload, publication, reassignment and mobile task search.
+
+After editing `app/index.html`, run `python3 deployment/sync_pages.py` from the repository root. Apply the SQL migration in `deployment/backend/drizzle/0001_board_parts.sql` before deploying the new Worker and then the generated Pages file. See the [Worker handoff](deployment/backend/README.md) before rolling back.
+
+## Long notes and guides
+
+Open a topic and use the write shortcut to focus the editor. Longer text opens as a three-line preview. Expand it in place or open reading mode. The reader formats headings, list markers, quotes, bold, inline code and fenced code. Raw HTML stays text. The 8,000 character limit counts Unicode code points. A combined emoji can use several code points.
+
+Publishing the same guide again returns the current version. A changed title, conclusion, source or reviewer can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
 
 ## Scope and limitations
 
-One shared board per database. No accounts, access control, edit/delete UI, automatic contradiction detection, unanimous approval, automatic source verification or live cursors. Names are self-reported. Disagreement must be flagged by a human. Serve only trusted classroom participants with non-sensitive sample data; this development HTTP server is not a public deployment. The server determines status and publication eligibility, even if a browser sends a crafted request.
+Use nicknames and non-sensitive examples in trusted groups. Anyone with the link can read and contribute. Member IDs distinguish records, but participants choose their own names and can reuse a name. The development server is for local use. Humans flag disagreements and verify sources. Two different contributor names and a contributing owner are required for confirmation.
+
+The activity view exports the latest 1,000 successful actions per room as JSON, newest first. Each record includes a UTC timestamp, nickname, action, topic ID and title where applicable, and a disagreement flag for note submissions and edits. Use a separate room per trial. Record baseline time, facilitator interventions and clarification questions separately. Board actions alone cannot establish whether the tool improved outcomes.
 
 ## Project documents
 

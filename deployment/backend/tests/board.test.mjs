@@ -1,107 +1,285 @@
-import {test} from 'node:test';
+import { webcrypto } from 'node:crypto';
+// Node 18 does not expose the Worker Web Crypto global by default.
+globalThis.crypto ??= webcrypto;
+import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, {mutate, view} from '../worker/index.js';
+import worker, { mutate, view } from '../worker/index.js';
 
-const fresh = () => ({topics: [], publications: []});
+const fresh = () => ({ topics: [], publications: [] });
 function act(s, action, data = {}) {
-  return mutate(s, action, {actor:'Alice', topic:1, version:s.topics[0]?.version, ...data});
+  return mutate(s, action, { actor: 'Alice', topic: 1, version: s.topics[0]?.version, ...data });
 }
-function note(s, actor='Alice', extra={}) {
-  return act(s,'notes',{actor, explanation:'Test notes', confidence:'high', disputed:false,...extra});
+function note(s, actor = 'Alice', extra = {}) {
+  return act(s, 'notes', { actor, explanation: 'Test notes', confidence: 'high', disputed: false, ...extra });
 }
 function ready() {
-  const s = fresh(); act(s,'topics',{title:'Transactions'}); note(s); note(s,'Bob');
-  act(s,'owner',{owner:'Bob'}); act(s,'resolve',{actor:'Bob',resolution:'Verified against lecture notes',source:'Week 5 slides, p. 12'});
+  const s = fresh();
+  act(s, 'topics', { title: 'Transactions' });
+  note(s);
+  note(s, 'Bob');
+  act(s, 'owner', { owner: 'Bob' });
+  act(s, 'resolve', {
+    actor: 'Bob',
+    resolution: 'Verified against lecture notes',
+    source: 'Week 5 slides, p. 12',
+  });
   return s;
 }
-test('confidence and dispute states never auto-agree',()=>{
-  const s=fresh();act(s,'topics',{title:'SQL'});
-  assert.equal(view(s).topics[0].status,'not covered');
-  note(s);assert.equal(view(s).topics[0].status,'needs review');
-  note(s,'Bob',{confidence:'low'});assert.equal(view(s).topics[0].status,'low confidence');
-  note(s,'Bob',{disputed:true});assert.equal(view(s).topics[0].status,'disputed');
+test('confidence and dispute states never auto-agree', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'SQL' });
+  assert.equal(view(s).topics[0].status, 'not covered');
+  note(s);
+  assert.equal(view(s).topics[0].status, 'needs review');
+  note(s, 'Bob', { confidence: 'low' });
+  assert.equal(view(s).topics[0].status, 'low confidence');
+  note(s, 'Bob', { disputed: true });
+  assert.equal(view(s).topics[0].status, 'disputed');
 });
-test('owner and two distinct note authors required',()=>{
-  const s=fresh();act(s,'topics',{title:'SQL'});note(s);act(s,'owner',{owner:'Alice'});
-  assert.throws(()=>act(s,'resolve',{resolution:'No second author',source:'Slides'}));
-  note(s,'Bob');act(s,'owner',{owner:'Bob'});
-  assert.throws(()=>act(s,'resolve',{resolution:'Wrong reviewer',source:'Slides'}));
-  act(s,'resolve',{actor:'Bob',resolution:'Agreed after checking',source:'Slides'});
-  assert.equal(view(s).topics[0].status,'agreed');
+test('owner and two distinct note authors required', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'SQL' });
+  note(s);
+  act(s, 'owner', { owner: 'Alice' });
+  assert.throws(() => act(s, 'resolve', { resolution: 'No second author', source: 'Slides' }));
+  note(s, 'Bob');
+  act(s, 'owner', { owner: 'Bob' });
+  assert.throws(() => act(s, 'resolve', { resolution: 'Wrong reviewer', source: 'Slides' }));
+  act(s, 'resolve', { actor: 'Bob', resolution: 'Agreed after checking', source: 'Slides' });
+  assert.equal(view(s).topics[0].status, 'agreed');
 });
-test('publication snapshot survives reopened discussion',()=>{
-  const s=ready();act(s,'publish');const guide=s.publications[0].guide;
-  note(s,'Alice',{disputed:true});assert.equal(view(s).topics[0].status,'disputed');
-  assert.throws(()=>act(s,'publish'));assert.equal(s.publications[0].guide,guide);
+test('publication snapshot survives reopened discussion', () => {
+  const s = ready();
+  act(s, 'publish');
+  const guide = s.publications[0].guide;
+  note(s, 'Alice', { disputed: true });
+  assert.equal(view(s).topics[0].status, 'disputed');
+  assert.throws(() => act(s, 'publish'));
+  assert.equal(s.publications[0].guide, guide);
 });
-test('stale writes, blank fields and invalid data rejected',()=>{
-  const s=ready();assert.throws(()=>act(s,'owner',{owner:'Alice',version:0}));
-  assert.throws(()=>act(s,'topics',{title:' '}));
-  assert.throws(()=>act(s,'publish',{actor:' '}));
-  assert.throws(()=>note(s,'Bob',{confidence:'invalid'}));
-  assert.throws(()=>note(s,'Bob',{disputed:1}));
-  assert.throws(()=>mutate(s,'topics',[]));
+test('stale writes, blank fields and invalid data rejected', () => {
+  const s = ready();
+  assert.throws(() => act(s, 'owner', { owner: 'Alice', version: 0 }));
+  assert.throws(() => act(s, 'topics', { title: ' ' }));
+  assert.throws(() => act(s, 'publish', { actor: ' ' }));
+  assert.throws(() => note(s, 'Bob', { confidence: 'invalid' }));
+  assert.throws(() => note(s, 'Bob', { disputed: 1 }));
+  assert.throws(() => mutate(s, 'topics', []));
 });
-test('next_step matches the Python order of requirements',()=>{
-  const s=fresh();act(s,'topics',{title:'SQL'});const step=()=>view(s).topics[0].next_step;
-  assert.equal(step(),'add notes');
-  note(s);assert.equal(step(),'second contributor');
-  note(s);assert.equal(step(),'second contributor');
-  note(s,'Bob');assert.equal(step(),'assign owner');
-  act(s,'owner',{owner:'Carol'});assert.equal(step(),'owner must add a note');
-  act(s,'owner',{owner:'Bob'});assert.equal(step(),'owner confirms');
-  act(s,'resolve',{actor:'Bob',resolution:'Checked against lecture notes',source:'Slides'});assert.equal(step(),'');
-  note(s,'Alice',{disputed:true});assert.equal(step(),'owner confirms');
-  assert.equal(s.topics[0].next_step,undefined,'next_step is derived in view(), not stored');
+test('next_step matches the Python order of requirements', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'SQL' });
+  const step = () => view(s).topics[0].next_step;
+  assert.equal(step(), 'add notes');
+  note(s);
+  assert.equal(step(), 'second contributor');
+  note(s);
+  assert.equal(step(), 'second contributor');
+  note(s, 'Bob');
+  assert.equal(step(), 'assign owner');
+  act(s, 'owner', { owner: 'Carol' });
+  assert.equal(step(), 'owner must add a note');
+  act(s, 'owner', { owner: 'Bob' });
+  assert.equal(step(), 'owner confirms');
+  act(s, 'resolve', { actor: 'Bob', resolution: 'Checked against lecture notes', source: 'Slides' });
+  assert.equal(step(), '');
+  note(s, 'Alice', { disputed: true });
+  assert.equal(step(), 'owner confirms');
+  assert.equal(s.topics[0].next_step, undefined, 'next_step is derived in view(), not stored');
 });
-test('a resolution needs a source, which is published and cleared by new notes',()=>{
-  const s=fresh();act(s,'topics',{title:'SQL'});note(s);note(s,'Bob');act(s,'owner',{owner:'Bob'});
-  for(const source of [undefined,'','   ','x'.repeat(501)])
-    assert.throws(()=>act(s,'resolve',{actor:'Bob',resolution:'Agreed',source}),/source/);
-  assert.equal(view(s).topics[0].status,'needs review');
-  act(s,'resolve',{actor:'Bob',resolution:'Agreed',source:'Week 5 slides, p. 12'});act(s,'publish');
-  assert.match(s.publications[0].guide,/Source: Week 5 slides, p\. 12/);
-  note(s,'Alice',{disputed:true});assert.deepEqual([s.topics[0].resolution,s.topics[0].source],['','']);
+test('a resolution needs a source, which is published and cleared by new notes', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'SQL' });
+  note(s);
+  note(s, 'Bob');
+  act(s, 'owner', { owner: 'Bob' });
+  for (const source of [undefined, '', '   ', 'x'.repeat(501)])
+    assert.throws(() => act(s, 'resolve', { actor: 'Bob', resolution: 'Agreed', source }), /source/);
+  assert.equal(view(s).topics[0].status, 'needs review');
+  act(s, 'resolve', { actor: 'Bob', resolution: 'Agreed', source: 'Week 5 slides, p. 12' });
+  act(s, 'publish');
+  assert.match(s.publications[0].guide, /Source: Week 5 slides, p\. 12/);
+  note(s, 'Alice', { disputed: true });
+  assert.deepEqual([s.topics[0].resolution, s.topics[0].source], ['', '']);
 });
-test('a stored board from before the source field still publishes',()=>{
-  const s={topics:[{id:1,title:'Old',owner:'Bob',resolution:'Agreed earlier',resolver:'Bob',version:3,notes:[]}],publications:[]};
-  mutate(s,'publish',{actor:'Alice'});assert.match(s.publications[0].guide,/Source: \(not recorded\)/);
+test('a stored board from before the source field still publishes', () => {
+  const s = {
+    topics: [
+      {
+        id: 1,
+        title: 'Old',
+        owner: 'Bob',
+        resolution: 'Agreed earlier',
+        resolver: 'Bob',
+        version: 3,
+        notes: [],
+      },
+    ],
+    publications: [],
+  };
+  mutate(s, 'publish', { actor: 'Alice' });
+  assert.match(s.publications[0].guide, /Source: \(not recorded\)/);
 });
 class MemoryD1 {
-  row=null;
-  withSession(){return this;}
-  prepare(sql){
-    const db=this;let values=[];
-    return {bind(...args){values=args;return this;},
-      async first(){return structuredClone(db.row);},
-      async run(){
-        if(sql.startsWith('INSERT')){db.row??={revision:0,data:values[0]};return {meta:{changes:0}};}
-        if(db.row.revision!==values[1])return {meta:{changes:0}};
-        db.row={revision:db.row.revision+1,data:values[0]};return {meta:{changes:1}};
-      }};
+  row = null;
+  withSession() {
+    return this;
+  }
+  prepare(sql) {
+    const db = this;
+    let values = [];
+    return {
+      bind(...args) {
+        values = args;
+        return this;
+      },
+      async first() {
+        return structuredClone(db.row);
+      },
+      async run() {
+        if (sql.startsWith('INSERT')) {
+          db.row ??= { revision: 0, data: values[0] };
+          return { meta: { changes: 0 } };
+        }
+        if (db.row.revision !== values[1]) return { meta: { changes: 0 } };
+        db.row = { revision: db.row.revision + 1, data: values[0] };
+        return { meta: { changes: 1 } };
+      },
+    };
   }
 }
-function req(path,body,origin='https://xiaoce.me'){
-  return new Request('https://backend.example'+path,{method:body?'POST':'GET',
-    headers:{Origin:origin,'Content-Type':'application/json'},...(body?{body:JSON.stringify(body)}:{})});
+function req(path, body, origin = 'https://xiaoce.me') {
+  return new Request('https://backend.example' + path, {
+    method: body ? 'POST' : 'GET',
+    headers: { Origin: origin, 'Content-Type': 'application/json' },
+    ...(body ? { body: JSON.stringify(body) } : {}),
+  });
 }
-test('separate HTTP clients share persistent state',async()=>{
-  const env={DB:new MemoryD1()};
-  const r=await worker.fetch(req('/api/topics',{actor:'Alice',title:'SQL'}),env);assert.equal(r.status,200);
-  const b=await worker.fetch(req('/api/board'),env);assert.equal((await b.json()).topics[0].title,'SQL');
-  assert.equal(b.headers.get('Access-Control-Allow-Origin'),'https://xiaoce.me');
+test('separate HTTP clients share persistent state', async () => {
+  const env = { DB: new MemoryD1() };
+  const r = await worker.fetch(req('/api/topics', { actor: 'Alice', title: 'SQL' }), env);
+  assert.equal(r.status, 200);
+  const b = await worker.fetch(req('/api/board'), env);
+  assert.equal((await b.json()).topics[0].title, 'SQL');
+  assert.equal(b.headers.get('Access-Control-Allow-Origin'), 'https://xiaoce.me');
 });
-test('concurrent HTTP topic creates are retained through CAS retry',async()=>{
-  const env={DB:new MemoryD1()};
-  const rs=await Promise.all(['A','B'].map(title=>worker.fetch(req('/api/topics',{actor:'Alice',title}),env)));
-  assert.ok(rs.every(r=>r.status===200));
-  const r=await worker.fetch(req('/api/board'),env);assert.equal((await r.json()).topics.length,2);
+test('concurrent HTTP topic creates are retained through CAS retry', async () => {
+  const env = { DB: new MemoryD1() };
+  const rs = await Promise.all(
+    ['A', 'B'].map((title) => worker.fetch(req('/api/topics', { actor: 'Alice', title }), env)),
+  );
+  assert.ok(rs.every((r) => r.status === 200));
+  const r = await worker.fetch(req('/api/board'), env);
+  assert.equal((await r.json()).topics.length, 2);
 });
-test('CORS preflight, malformed body and unknown paths',async()=>{
-  const env={DB:new MemoryD1()};
-  assert.equal((await worker.fetch(req('/api/board',null,'https://unrelated.example'),env)).status,403);
-  assert.equal((await worker.fetch(new Request('https://backend.example/api/board',{method:'OPTIONS',headers:{Origin:'https://xiaoce.me'}}),env)).status,204);
-  assert.equal((await worker.fetch(req('/api/topics',[]),env)).status,400);
-  assert.equal((await worker.fetch(req('/api/missing'),env)).status,404);
-  assert.equal((await worker.fetch(new Request('https://backend.example/api/topics',{method:'POST',body:'{'}),env)).status,400);
+test('CORS preflight, malformed body and unknown paths', async () => {
+  const env = { DB: new MemoryD1() };
+  assert.equal((await worker.fetch(req('/api/board', null, 'https://unrelated.example'), env)).status, 403);
+  assert.equal(
+    (
+      await worker.fetch(
+        new Request('https://backend.example/api/board', {
+          method: 'OPTIONS',
+          headers: { Origin: 'https://xiaoce.me' },
+        }),
+        env,
+      )
+    ).status,
+    204,
+  );
+  assert.equal((await worker.fetch(req('/api/topics', []), env)).status, 400);
+  assert.equal((await worker.fetch(req('/api/missing'), env)).status, 404);
+  assert.equal(
+    (
+      await worker.fetch(
+        new Request('https://backend.example/api/topics', { method: 'POST', body: '{' }),
+        env,
+      )
+    ).status,
+    400,
+  );
+});
+
+test('owner change and note edits reopen review without changing a snapshot', () => {
+  const s = ready();
+  act(s, 'publish');
+  act(s, 'owner', { owner: 'Alice' });
+  assert.equal(s.topics[0].resolution, '');
+  assert.throws(() => act(s, 'publish'));
+  act(s, 'resolve', { resolution: 'Agreed', source: 'test' });
+  const values = { note: 1, explanation: 'updated', confidence: 'low', disputed: true };
+  assert.throws(() => act(s, 'edit', { ...values, actor: 'Bob' }));
+  act(s, 'edit', values);
+  assert.equal(view(s).topics[0].status, 'disputed');
+  assert.equal(s.events[0].disputed, 1);
+  act(s, 'rename', { title: 'New' });
+  assert.doesNotMatch(s.publications[0].guide, /New/);
+  assert.throws(() => act(s, 'remove'));
+});
+
+test('empty topics can only be removed by their creator and ids are not recycled', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'Typo' });
+  assert.throws(() => act(s, 'remove', { actor: 'Bob' }));
+  act(s, 'remove');
+  act(s, 'topics', { title: 'SQL' });
+  assert.equal(s.topics[0].id, 2);
+});
+
+test('room reads and writes use separate D1 rows', async () => {
+  const rows = new Map();
+  const env = {
+    DB: {
+      prepare(sql) {
+        let args;
+        return {
+          bind(...a) {
+            args = a;
+            return this;
+          },
+          async first() {
+            return rows.get(args[0]);
+          },
+          async run() {
+            if (sql.startsWith('INSERT')) {
+              const id = args.length === 1 ? 1 : args[0];
+              if (rows.has(id)) return { meta: { changes: 0 } };
+              rows.set(id, { revision: 0, data: args.at(-1) });
+            } else {
+              const [data, rev, id] = args;
+              if (rows.get(id)?.revision !== rev) return { meta: { changes: 0 } };
+              rows.set(id, { revision: rev + 1, data });
+            }
+            return { meta: { changes: 1 } };
+          },
+        };
+      },
+    },
+  };
+  const create = async () =>
+    (await worker.fetch(req('/api/create', { actor: 'Alice', name: 'DB' }), env)).json();
+  const a = await create(),
+    b = await create();
+  assert.ok(a.room && b.room && a.room !== b.room);
+  const call = (r, action, body) => worker.fetch(req('/api/' + action + '?room=' + r, body), env);
+  assert.equal((await call(a.room, 'topics', { actor: 'Alice', title: 'SQL' })).status, 400);
+  assert.equal((await call(a.room, 'topics', { actor: 'Alice', member: 1, title: 'SQL' })).status, 200);
+  assert.equal((await (await call(a.room, 'board')).json()).topics.length, 1);
+  assert.equal((await (await call(b.room, 'board')).json()).topics.length, 0);
+  assert.equal((await call('', 'board')).status, 400);
+});
+test('unchanged publication does not create an event or snapshot', () => {
+  const state = ready();
+  act(state, 'publish');
+  const before = structuredClone(state);
+  assert.equal(act(state, 'publish').duplicate, true);
+  assert.deepEqual(state, before);
+  act(state, 'resolve', { actor: 'Bob', resolution: 'Updated', source: 'new' });
+  act(state, 'publish');
+  assert.equal(state.publications.length, 2);
+});
+test('non-BMP characters count once', () => {
+  const s = ready();
+  note(s, 'Alice', { explanation: '😀'.repeat(8000) });
+  assert.throws(() => note(s, 'Alice', { explanation: '😀'.repeat(8001) }));
 });

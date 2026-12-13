@@ -165,3 +165,21 @@ The owner confirmed Xiao's implementation responsibility, Arvin/Sean's review re
 **Done condition:** All intended PRs merged or explicitly closed, then a fresh main checkout runs the README task and tests. Main's existing product passes 15 Python/7 Worker tests plus the two HTTP scenarios; candidate #17 passed 17/8 and stacked #18 passed 20/10 separately. The all-open-PR cleanup and feature deployment remain unfinished at this record.
 
 **Reflection/follow-up:** Link acceptance criteria to issues and tested revisions to PRs, verify cross-platform setup, and preserve each decision when resolving append conflicts. The guide's canonical worksheet files are docs/walking_skeleton.md and docs/merge_day.md. Their retrospective nature, discussion-only clarification and unrecorded live steps remain explicit.
+
+## 2026-12-14 — CP3 workspace proposal, pending team review
+
+The CP2 interface dropped drafts when another participant submitted first. Reassigning an agreed topic also left publication enabled. This branch restores drafts per tab, group, writer and form, rejects stale writes, and requires new confirmation after a changed owner, title or note. Published guides keep the original review.
+
+For separate study trials, this branch groups records by room and retains the original board as room 1. The interface uses a shared list with a personal task view and an activity export. A nickname is a self-reported label. Anyone with a room link can reuse a name. The team still needs to review that limitation before using the tool with participants.
+
+The branch retains the existing Python and Worker entry points. Run the same two-tab scenario on both because local SQL and hosted JSON storage can drift. The changes are AI-assisted proposals. Team adoption, human review, deployment and measured user outcomes remain unconfirmed.
+
+## 2026-12-14 — Long-note changes proposed after the local benchmark
+
+The original Worker rejected the second note on topic 88 in the 100-topic trial. The Chinese trial filled the room on the sixth identical guide submission. The proposed implementation splits large boards into ordered rows under a guarded batch, coalesces repeat publications and exposes a storage estimate. A failed batch must preserve the previous board. The full-state write cost and live D1 behavior still need staging checks.
+
+In a 390 by 844 viewport, the Chinese test placed the input form 15,739 pixels below the start of the panel. Short previews and an editor shortcut put writing within reach at the top. The visible tab checks the room revision every second. Tests compare the same synthetic workloads, including both repeated and changed publications. Real participant outcomes and human approval remain open.
+
+## 2026-12-14 — Rehearsal room and tab identity, pending team review
+
+The CP3 development branch needs a repeatable classroom walkthrough without carrying sample actions into participant trials. The opt-in demo flag creates a fresh room through the board API rather than populating the default room on every launch. A new independent tab starts without a member name. Reusing a known nickname prompts for confirmation. This reduces accidental name reuse during the demo, but does not authenticate participants.

@@ -1,6 +1,8 @@
 # xiaoce.me deployment
 
-Live: https://xiaoce.me/study-board/
+Historical CP2 deployment: https://xiaoce.me/study-board/
+
+The CP3 branch adds room-aware API routes. Apply the [room storage migration](backend/README.md#migration-order) before deploying the Worker, check the room, members and events fields on /api/board, then publish the generated Pages file. Test with a new group before sharing its invitation. The verification notes below describe CP2.
 
 `pages/index.html` is the frontend for the existing personal website repository `xiao-0001/xiao-0001.github.io`, published from main/root via GitHub Pages. Add it as `study-board/index.html`; leave the existing root index and CNAME unchanged. This shared repository tracks the deployed frontend source as well as the local Python prototype.
 
