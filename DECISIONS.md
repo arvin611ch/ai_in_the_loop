@@ -183,3 +183,9 @@ In a 390 by 844 viewport, the Chinese test placed the input form 15,739 pixels b
 ## 2026-12-14 — Rehearsal room and tab identity, pending team review
 
 The CP3 development branch needs a repeatable classroom walkthrough without carrying sample actions into participant trials. The opt-in demo flag creates a fresh room through the board API rather than populating the default room on every launch. A new independent tab starts without a member name. Reusing a known nickname prompts for confirmation. This reduces accidental name reuse during the demo, but does not authenticate participants.
+
+## 2026-12-15 — Cloudflare hosting for the CP3 branch, pending team review
+
+The CP3 branch needs a public deployment that any team member can update. The existing Worker already targets the Workers runtime with D1, so it now runs unchanged on Cloudflare. A single Worker serves `app/index.html` as static assets and the API on the same origin. That removes the CORS allowlist and the separate Pages copy from this path. The configuration lives in `deployment/cloudflare/`. Members invited to the Cloudflare account can deploy with `npx wrangler deploy`.
+
+Alternative rejected for now: Workers Builds deploys automatically on push, but it needs the Cloudflare GitHub app installed on this repository. The 100,000 daily request limit on the free plan and the one-second polling interval still need checking before a larger trial.
