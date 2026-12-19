@@ -8,9 +8,15 @@ OpenAI Codex (GPT-6). The team member requested a factual update and a separate 
 
 ## Human review
 
-Pending review by 簡惟捷. The proposed second-round dates were kept out of the decision log pending team confirmation. Record any edits and the reason for accepting or rejecting the draft when reviewed.
+The initial edit in f626001 placed the entry after the rotation policy so readers could find the evidence beside the schedule. It changed “Open for handover are” to “Open at the time of review were” because the list describes December 19. No handover was confirmed. Proposed dates still need team agreement.
 
-## Generated changes to DECISIONS.md
+[Sean](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6424875113) and [蕭群恩](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6424876524) requested the original handover template. Codex restored it because this PR covers attribution and review evidence only. Codex also matched the existing heading format and replaced the open question about #23 with the verified CP3 commit. The December 19 review table is unchanged. Author review by 簡惟捷 and peer re-review are pending.
+
+## December 20 follow-up prompt (OpenAI Codex, GPT-6)
+
+> 我们先把系统，就还有那个什么，还有 GitHub那方面的作业先完成。这个后面再来就行了。刚才有人说他有留一些 comment，麻烦大家看一下。你去看一下有哪些部分是我这边要做的
+
+## Initial generated draft before editing
 
 ```diff
 diff --git a/DECISIONS.md b/DECISIONS.md
@@ -71,4 +77,41 @@ index 0134da7..e8bb536 100644
 +GitHub records two approvals, one change request and four development-branch merges. The two merges without a recorded approval leave a gap under [review rule 3.1](AI_USAGE_GUIDELINES.md). Codex assisted with local test setups, English review wording and this log. The reviewer decided whether to approve or request changes.
 +
 +Open for handover are [#20](https://github.com/arvin611ch/ai_in_the_loop/pull/20), [#24](https://github.com/arvin611ch/ai_in_the_loop/pull/24) and [#25](https://github.com/arvin611ch/ai_in_the_loop/pull/25). The next steward should also check that #23 reaches the CP3 branch. The November schedule places three second turns after the December 24 deadline. Revised dates still need team agreement. The handover and second term remain unconfirmed.
+```
+
+## Revised changes to DECISIONS.md against 7bbcbb3
+
+```diff
+diff --git a/DECISIONS.md b/DECISIONS.md
+index 0134da7..6e39f30 100644
+--- a/DECISIONS.md
++++ b/DECISIONS.md
+@@ -85 +85 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
+-| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle to confirm) |
++| 2026-12-14 – 2026-12-20 | 簡惟捷 (`Jackson8787`, identified 2026-12-19) |
+@@ -101 +101 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
+-| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle pending) | C.W. Arvin Chiang |
++| 2026-12-14 – 2026-12-20 | 簡惟捷 (`Jackson8787`, identified 2026-12-19) | C.W. Arvin Chiang |
+@@ -105 +105 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
+-| 2027-01-11 – 2027-01-17 | 簡惟捷 | C.W. Arvin Chiang |
++| 2027-01-11 – 2027-01-17 | 簡惟捷 (`Jackson8787`) | C.W. Arvin Chiang |
+@@ -118,0 +119,18 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
++## 2026-12-19 — 簡惟捷’s first steward rotation and review decisions
++
++簡惟捷 uses [`Jackson8787`](https://github.com/Jackson8787). The November schedule now shows this account to resolve the attribution gap identified in CP2. [PR #21](https://github.com/arvin611ch/ai_in_the_loop/pull/21) and [PR #22](https://github.com/arvin611ch/ai_in_the_loop/pull/22) show work under this account as an author.
++
++The first scheduled term runs from December 14 through 20. The following actions occurred during that single term. Times are in Taipei (UTC+8), verified against GitHub on December 19 at 23:42.
++
++| Date and time | Evidence | Outcome and reason |
++|---|---|---|
++| Dec 18 15:10 | [#19](https://github.com/arvin611ch/ai_in_the_loop/pull/19) | Merged the Cloudflare deployment setup into `jackson/cp3-study-workspace`. No formal approval recorded. |
++| Dec 19 23:13 | [#23 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/23#pullrequestreview-6424424353) | Tested the topic, note and guide limits. The rejected note retained its draft. Consistent Chinese messages were a follow-up suggestion. Merged into `jackson/cp3-board-navigation` at 23:14. |
++| Dec 19 23:25 | [#24 change request](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6424493468) | A one-digit source edit was hard to spot and a Markdown subheading lost its parent topic. Requested text highlighting and preservation of topic context. Awaiting revision and retest. |
++| Dec 19 23:30 | [#26](https://github.com/arvin611ch/ai_in_the_loop/pull/26) | Merged automated Python and Worker checks into `jackson/cp3-study-workspace`. No formal approval recorded. |
++| Dec 19 23:33 | [#27 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/27#pullrequestreview-6424548824) | Compared both versions. The Worker avoids redundant room creation attempts and preserves the original member list. Suggested a concurrent first-open test. Merged into `jackson/cp3-study-workspace` at 23:33. |
++
++GitHub records two approvals, one change request and four development-branch merges. The two merges without a recorded approval leave a gap under [review rule 3.1](AI_USAGE_GUIDELINES.md). Codex assisted with local test setups, English review wording and this log. The reviewer decided whether to approve or request changes.
++
++Open at the time of review were [#20](https://github.com/arvin611ch/ai_in_the_loop/pull/20), [#24](https://github.com/arvin611ch/ai_in_the_loop/pull/24) and [#25](https://github.com/arvin611ch/ai_in_the_loop/pull/25). On December 20, we verified that the CP3 branch includes the limits and regression tests from #23 in [7bbcbb3](https://github.com/arvin611ch/ai_in_the_loop/commit/7bbcbb3e37134b0a7c192702afd60318683e38be). The November schedule places three second turns after the December 24 deadline. Revised dates still need team agreement. The handover and second term remain unconfirmed.
++
 ```

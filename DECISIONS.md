@@ -106,13 +106,17 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 
 **Handover record:** At each handover the incoming steward adds a dated entry here, using the template below. The outgoing steward's LINE post is no longer the only record.
 
-At each handover, record the date, outgoing and incoming stewards, open PRs and the incoming steward’s acknowledgment time.
+```
+## YYYY-MM-DD — Steward handover: <outgoing> → <incoming>
+**Open PRs:** #n, #m (or "none")
+**Acknowledged by incoming steward:** yes, YYYY-MM-DD
+```
 
 **Why:** CP1 §1 says everyone serves as steward at least twice, and the first table gave three of us only one turn. With a second round, everyone serves twice by 2027-01-17. Arvin's initial term (2026-09-21 – 2026-11-29) counts as his first turn. If CP3 falls before 2027-01-17, the team shortens the remaining periods in a new entry instead of dropping anyone's turn. The alternate column closes the review gap when the steward opens a PR.
 **Alternative rejected:** Amending the charter down to one turn each. That would quietly weaken a CP1 commitment.
 **Led by:** 王祥麟 (proposal). Takes effect once another member approves this PR.
 
-## 2026-12-19 | 簡惟捷’s first steward rotation and review decisions
+## 2026-12-19 — 簡惟捷’s first steward rotation and review decisions
 
 簡惟捷 uses [`Jackson8787`](https://github.com/Jackson8787). The November schedule now shows this account to resolve the attribution gap identified in CP2. [PR #21](https://github.com/arvin611ch/ai_in_the_loop/pull/21) and [PR #22](https://github.com/arvin611ch/ai_in_the_loop/pull/22) show work under this account as an author.
 
@@ -128,7 +132,7 @@ The first scheduled term runs from December 14 through 20. The following actions
 
 GitHub records two approvals, one change request and four development-branch merges. The two merges without a recorded approval leave a gap under [review rule 3.1](AI_USAGE_GUIDELINES.md). Codex assisted with local test setups, English review wording and this log. The reviewer decided whether to approve or request changes.
 
-Open at the time of review were [#20](https://github.com/arvin611ch/ai_in_the_loop/pull/20), [#24](https://github.com/arvin611ch/ai_in_the_loop/pull/24) and [#25](https://github.com/arvin611ch/ai_in_the_loop/pull/25). The next steward should also check that #23 reaches the CP3 branch. The November schedule places three second turns after the December 24 deadline. Revised dates still need team agreement. The handover and second term remain unconfirmed.
+Open at the time of review were [#20](https://github.com/arvin611ch/ai_in_the_loop/pull/20), [#24](https://github.com/arvin611ch/ai_in_the_loop/pull/24) and [#25](https://github.com/arvin611ch/ai_in_the_loop/pull/25). On December 20, we verified that the CP3 branch includes the limits and regression tests from #23 in [7bbcbb3](https://github.com/arvin611ch/ai_in_the_loop/commit/7bbcbb3e37134b0a7c192702afd60318683e38be). The November schedule places three second turns after the December 24 deadline. Revised dates still need team agreement. The handover and second term remain unconfirmed.
 
 ## 2026-11-29 — Show what each topic still needs before the guide can be published
 **What:** The server returns a `next_step` for every topic, the first unmet requirement in the order the board checks it: add notes, a second contributor, assign an owner, the owner adds a note, the owner confirms. Each open topic shows its next step, and the guide section lists every topic that blocks publishing, with a link that opens it. Python and the Worker compute the same codes, and both have a test for the order.
