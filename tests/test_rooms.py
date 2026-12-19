@@ -31,6 +31,41 @@ class RoomTests(unittest.TestCase):
         self.act('resolve', resolution='join', source='test')
         self.act('publish')
 
+    def test_topic_limit_is_per_room_and_removal_frees_space(self):
+        with self.board.connect() as db:
+            db.executemany('INSERT INTO topics(title,room,creator) VALUES (?, ?, ?)',
+                           [(str(i), self.room, 'A') for i in range(198)])
+        self.act('topics', title='Last slot')
+        with self.assertRaisesRegex(ValueError, '200-topic'):
+            self.act('topics', title='Overflow')
+        self.board.mutate('topics', dict(actor='A', title='Other room'))
+        self.act('remove')
+        self.act('topics', title='Replacement')
+        self.assertEqual(len(self.state['topics']), 200)
+
+    def test_full_topic_still_allows_edits(self):
+        note = dict(explanation='join', confidence='high', disputed=False)
+        for _ in range(100):
+            self.act('notes', **note)
+        with self.assertRaisesRegex(ValueError, 'Note limit'):
+            self.act('notes', **note)
+        first = self.state['topics'][0]['notes'][0]
+        self.act('edit', note=first['id'], **{**note, 'explanation': 'updated'})
+        self.assertEqual(self.state['topics'][0]['notes'][0]['explanation'], 'updated')
+
+    def test_full_guide_history_allows_duplicate_only(self):
+        self.ready()
+        with self.board.connect() as db:
+            db.executemany('INSERT INTO publications(publisher,guide,room) VALUES (?, ?, ?)',
+                           [('A', 'prior', self.room)] * 98)
+        self.act('publish')
+        self.act('publish')
+        self.assertTrue(self.state['duplicate'])
+        self.act('resolve', resolution='changed', source='test')
+        with self.assertRaisesRegex(ValueError, '100 版'):
+            self.act('publish')
+        self.assertEqual(len(self.board.state(room=self.room)['publications']), 100)
+
     def test_reassignment_invalidates_approval(self):
         self.ready()
         self.act('owner', owner='B')
