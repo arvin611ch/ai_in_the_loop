@@ -40,7 +40,7 @@ jobs:
       - name: Worker tests (SQLite migration cases must run, not skip)
         working-directory: deployment/backend
         run: |
-          node --test tests/*.test.mjs | tee "$RUNNER_TEMP/worker-tests.txt"
+          node --test --test-reporter=tap tests/*.test.mjs | tee "$RUNNER_TEMP/worker-tests.txt"
           grep -q '^# skipped 0$' "$RUNNER_TEMP/worker-tests.txt"
       - name: Build the Worker artifact
         working-directory: deployment/backend
