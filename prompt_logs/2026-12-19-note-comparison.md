@@ -35,3 +35,11 @@ OpenAI Codex (GPT-6). User prompt:
 > 我已经发讯息到群组了，然后开始你讲一下我的PR修改流程还有哪些没达标的，我们赶快来做。
 
 The retained output is the diff from 91fe5c2 in app/index.html, deployment/pages/index.html, tests/browser-recovery.js and tests/browser-navigation.js. It follows [#21](https://github.com/arvin611ch/ai_in_the_loop/pull/21#discussion_r4988076282) and [#22](https://github.com/arvin611ch/ai_in_the_loop/pull/22#discussion_r4988085343). A timed-out save may have committed, so the editor keeps the draft and requires a fresh read instead of resending it. The search uses literal matches on the original text to retain correct positions. Edge reproduced both issues before the fixes and passed the new cases afterwards. Human review and disposition are pending. These earlier comments do not establish a completed revision cycle on #25.
+
+## December 20 owner change regression
+
+OpenAI Codex (GPT-6). User prompt shared with #28:
+
+> 我们先把系统，就还有那个什么，还有 GitHub那方面的作业先完成。这个后面再来就行了。刚才有人说他有留一些 comment，麻烦大家看一下。你去看一下有哪些部分是我这边要做的
+
+[Review on #25](https://github.com/arvin611ch/ai_in_the_loop/pull/25#pullrequestreview-6424857113) requested an ownership change during comparison. The diff from c568ee9 in tests/browser-collaboration.cjs adds the transfer in both directions. Two Edge sessions verified that A lost the submit action, B saw blank fields and A recovered both private fields on reassignment. No application change was needed. Author review and peer re-review are pending.

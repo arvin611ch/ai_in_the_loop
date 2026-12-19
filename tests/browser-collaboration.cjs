@@ -91,6 +91,30 @@ async function exercise(port) {
     assert.match(await selects.last().locator('option').last().textContent(), /更新.*再確認加權/);
     await selects.last().selectOption('22');
     assert.match(await a.locator('.passage').last().innerText(), /70 分/);
+
+    // A has a private resolution draft. B takes ownership, then assigns it back.
+    const expected = ['到考人數不同，應按人數加權。', '兩次到考表'];
+    const key = await a.locator('[data-api=resolve]').getAttribute('data-draft');
+    async function reassign(owner) {
+      await b.selectOption('[data-api=owner] select', owner);
+      const response = b.waitForResponse(r => r.request().method() === 'POST' && r.url().includes('/api/owner?'));
+      await b.click('[data-api=owner] button');
+      assert.equal((await response).status(), 200);
+      await a.click('[data-do=latest]');
+      await a.waitForSelector('[data-do=latest]', { state: 'hidden' });
+      assert(await a.locator('#comparison').isVisible());
+      assert.equal(await a.inputValue('[data-api=owner] select'), owner);
+    }
+    await reassign('阿哲');
+    assert.equal(await a.locator('[data-api=resolve], [data-do=review]').count(), 0);
+    const draft = await a.evaluate(k => JSON.parse(sessionStorage.getItem(k))?.values, key);
+    assert.deepEqual([draft?.resolution, draft?.source], expected);
+    assert.equal(await b.inputValue('[name=resolution]'), '');
+    assert.equal(await b.inputValue('[name=source]'), '');
+    await reassign('小禾');
+    assert.deepEqual([await a.inputValue('[name=resolution]'), await a.inputValue('[name=source]')], expected);
+    assert(await a.isEnabled('[data-api=resolve] button.primary'));
+    console.log('Changing owners removed submission, kept both fields private and restored them on return');
     await a.click('[data-api=resolve] button.primary');
     await a.waitForSelector('#detail .status:text("已確認")');
     await a.click('#detail .close');
