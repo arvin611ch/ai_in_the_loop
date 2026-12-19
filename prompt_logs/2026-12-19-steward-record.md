@@ -10,7 +10,11 @@ OpenAI Codex (GPT-6). The team member requested a factual update and a separate 
 
 The initial edit in f626001 placed the entry after the rotation policy so readers could find the evidence beside the schedule. It changed “Open for handover are” to “Open at the time of review were” because the list describes December 19. No handover was confirmed. Proposed dates still need team agreement.
 
-[Sean](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6424875113) and [蕭群恩](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6424876524) requested the original handover template. Codex restored it because this PR covers attribution and review evidence only. Codex also matched the existing heading format and replaced the open question about #23 with the verified CP3 commit. The December 19 review table is unchanged. Author review by 簡惟捷 and peer re-review are pending.
+[Sean](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6424875113) and [蕭群恩](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6424876524) requested the original handover template. Codex restored it because this PR covers attribution and review evidence only. Codex also matched the existing heading format and replaced the open question about #23 with the verified CP3 commit. The December 19 review table is unchanged. On December 20, 簡惟捷 confirmed that the first-term steward activities accurately describe his work.
+
+Codex summarized 簡惟捷’s follow-up comments. He reviewed the AI log and found it consistent with what happened. He chose to keep the full template because it helps the incoming steward see what is still open and pick up where the previous steward left off. This entry does not count a second term or a completed handover. Peer re-review is pending.
+
+The December 19 table records the change request on #24. After retesting the highlighted changes and topic headings, 簡惟捷 [approved the revision](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6426179578) on December 20 at 04:26 Taipei time. This was part of the same term.
 
 ## December 20 follow-up prompt (OpenAI Codex, GPT-6)
 
