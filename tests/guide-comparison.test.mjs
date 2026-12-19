@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
+const script = html.split('<script>').at(-1).split('</script>')[0];
+new Function(script);
+const compare = new Function(
+  script.slice(script.indexOf('const esc ='), script.indexOf('const btn =')) +
+  script.slice(script.indexOf('function guideChanges('), script.indexOf('const savedViews')) +
+  'return guideChanges;'
+)();
+
+const topic = (title, conclusion = 'Explanation', source = 'Slides p.12') =>
+  `## ${title}\n\n${conclusion}\n\nSource: ${source}\n\nReviewed by: A`;
+
+test('highlights a one-digit source change and keeps the conclusion heading under its topic', () => {
+  const old = topic('SQL', 'Join\n\n## Edge cases\n\nKeep unmatched rows.');
+  const unchanged = topic('Unchanged');
+  const diff = compare(old + '\n\n' + unchanged, old.replace('p.12', 'p.13') + '\n\n' + unchanged);
+  assert.match(diff, /<pre>## SQL[\s\S]*?## Edge cases[\s\S]*?p\.1<mark>2<\/mark>/);
+  assert.match(diff, /p\.1<mark>3<\/mark>/);
+  assert.doesNotMatch(diff, /Unchanged/);
+});
+
+test('reordering alone does not flag edits', () => {
+  const a = topic('A');
+  const b = topic('B');
+  assert.match(compare(a + '\n\n' + b, b + '\n\n' + a), /內容相同/);
+});
+
+test('duplicate sections count separately and raw tags stay text', () => {
+  const x = topic('X');
+  const diff = compare(x + '\n\n' + x, x + '\n\n' + topic('<img>'));
+  assert.equal(diff.match(/## X/g).length, 1);
+  assert.match(diff, /&lt;img&gt;/);
+  assert.doesNotMatch(diff, /<img>/);
+});
+
+test('opening an older comparison uses its own predecessor and renders once', () => {
+  const start = script.indexOf("$('#list').addEventListener(\n        'toggle'");
+  const end = script.indexOf("$('#add').onclick", start);
+  let handler;
+  const list = { addEventListener: (_, fn) => { handler = fn; } };
+  const board = { publications: [3, 2, 1].map(id => ({ id, guide: '## Version ' + id })) };
+  new Function('$', 'board', 'guideChanges', script.slice(start, end))(() => list, board, compare);
+  const body = { hasChildNodes() { return Boolean(this.innerHTML); } };
+  const target = { open: false, dataset: { compare: '2' }, querySelector: () => body };
+  handler({ target });
+  assert.equal(body.innerHTML, undefined);
+  target.open = true;
+  handler({ target });
+  assert.match(body.innerHTML, /Version 1/);
+  assert.match(body.innerHTML, /Version 2/);
+  assert.doesNotMatch(body.innerHTML, /Version 3/);
+  const rendered = body.innerHTML;
+  handler({ target });
+  assert.equal(body.innerHTML, rendered);
+});
