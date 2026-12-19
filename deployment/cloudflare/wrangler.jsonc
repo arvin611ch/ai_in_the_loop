@@ -1,0 +1,17 @@
+// Cloudflare deployment: one Worker serves the frontend as static assets and the API from D1.
+{
+  "name": "study-alignment-board",
+  "account_id": "a071f2576ffb9bec8f5e8f192beb3ff8",
+  "main": "../backend/worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "node build.mjs" },
+  "assets": { "directory": "./public" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "study-alignment-board",
+      "database_id": "0e658d0c-c8d6-406c-9042-4a1e1ee3b07a",
+      "migrations_dir": "../backend/drizzle"
+    }
+  ]
+}
