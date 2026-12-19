@@ -7,3 +7,13 @@ OpenAI Codex, GPT-6. Instruction excerpt reproduced verbatim.
 The user subsequently requested three distinct course examples in place of the repetitive 100-topic local sample. Local fixtures are synthetic and excluded from the PR. The retained model output is the diff against fda11dd in app/index.html, deployment/pages/index.html and tests/browser-flow.js. The comparison reuses the existing resolution form to preserve unsaved work. The revised view keeps the existing conclusion visible during comparison.
 
 Local verification included python3 -m unittest discover -s tests (27 passed), node --test deployment/backend/tests/*.test.mjs (17 passed) and Edge browser-flow, browser-navigation and browser-recovery on Python and local Wrangler. A separate disposable Python room exercised simulated statistics, editing and economics notes. This is software verification only. Human acceptance is pending.
+
+## Follow-up on longer discussions
+
+> 我想要你给我的案例它里面的笔记数量多一点，大概二十个。然后你再操控两个来试做看看，这样子协作系统会不会有什么问题。然后没问题的话，我们再把这个版本push上去
+
+OpenAI Codex, GPT-6. The follow-up keeps a synthetic snapshot under tests/fixtures/simulated-courses.json for reproducibility. All names, notes and classroom scenarios in that fixture are fictional. It contains no participant logs, timestamps or database keys. Do not use these examples as evaluation evidence.
+
+The retained output is the diff from ec84c2d. The first paired run failed with “Comparison closed after sync”. The revision restores selected note IDs, flags updated contributions and adds excerpts to the selectors. Human assessment remains pending.
+
+Run `node tests/browser-collaboration.cjs PORT` with Playwright available to Node and Microsoft Edge installed. Use a disposable local Python or Wrangler port. Each run creates a new synthetic room. The script synchronizes two independent browser contexts at the first write, retries the rejected draft after refresh, and checks both comparison recovery and the published guide. Two post-fix runs passed per backend. The 27 Python and 17 Worker tests and the three existing browser scenarios also passed.
