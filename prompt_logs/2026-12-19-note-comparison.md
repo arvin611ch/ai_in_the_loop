@@ -42,4 +42,12 @@ OpenAI Codex (GPT-6). User prompt shared with #28:
 
 > 我们先把系统，就还有那个什么，还有 GitHub那方面的作业先完成。这个后面再来就行了。刚才有人说他有留一些 comment，麻烦大家看一下。你去看一下有哪些部分是我这边要做的
 
-[Review on #25](https://github.com/arvin611ch/ai_in_the_loop/pull/25#pullrequestreview-6424857113) requested an ownership change during comparison. The diff from c568ee9 in tests/browser-collaboration.cjs adds the transfer in both directions. Two Edge sessions verified that A lost the submit action, B saw blank fields and A recovered both private fields on reassignment. No application change was needed. Author review and peer re-review are pending.
+[Review on #25](https://github.com/arvin611ch/ai_in_the_loop/pull/25#pullrequestreview-6424857113) requested an ownership change during comparison. The diff from c568ee9 in tests/browser-collaboration.cjs adds the transfer in both directions. Two Edge sessions verified that A lost the submit action, B saw blank fields and A recovered both private fields on reassignment. No application change was needed. The author’s subsequent checks are recorded below.
+
+## December 20 manual review of 8c17073
+
+Codex summarized 簡惟捷’s spoken feedback from the local simulation. He found it easier to compare the two writers’ confidence and notes side by side than to scroll between them while drafting a joint conclusion. After loading the update, the comparison stayed open with both selections, the conclusion and the source intact.
+
+When 阿哲 took ownership, 小禾 could no longer submit the conclusion. The draft was no longer visible. Returning ownership to 小禾 restored both fields. 簡惟捷 also reviewed the earlier improvements described in the walkthrough. The three observations above cover the manual scenarios he reported. This was an author check using synthetic notes, separate from the external user evaluation.
+
+簡惟捷 confirmed that he understands the purpose and behavior of the changes and wants to keep the current design. The side-by-side view lets him check the differences in confidence and content while drafting the conclusion. Peer re-review is pending.
