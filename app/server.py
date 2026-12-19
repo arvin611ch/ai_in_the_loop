@@ -175,12 +175,18 @@ class Board:
                 if not joined.rowcount:
                     return self.state(db, room)
             elif action == 'topics':
+                count = db.execute(
+                    'SELECT COUNT(*) FROM topics WHERE room=? AND hidden=0', (room,)
+                ).fetchone()[0]
+                if count >= 200:
+                    raise ValueError('This classroom board has reached its 200-topic limit')
                 title = self.required(data, 'title', 200)
                 topic_id = db.execute(
                     'INSERT INTO topics(title,room,creator) VALUES (?,?,?)', (title, room, actor)
                 ).lastrowid
             elif action == 'publish':
-                topics = self.state(db, room)['topics']
+                state = self.state(db, room)
+                topics = state['topics']
                 if not topics or any(t['status'] != 'agreed' for t in topics):
                     raise ValueError('Every topic must be covered and explicitly agreed before publishing')
                 guide = '\n\n'.join(
@@ -188,11 +194,11 @@ class Board:
                     f"Source: {t['source'] or '(not recorded)'}\n\nReviewed by: {t['resolver']}"
                     for t in topics
                 )
-                last = db.execute(
-                    'SELECT guide FROM publications WHERE room=? ORDER BY id DESC LIMIT 1', (room,)
-                ).fetchone()
-                if last and last['guide'] == guide:
-                    return {**self.state(db, room), 'duplicate': True}
+                history = state['publications']
+                if history and history[0]['guide'] == guide:
+                    return {**state, 'duplicate': True}
+                if len(history) >= 100:
+                    raise ValueError('已達 100 版指南上限。')
                 db.execute(
                     'INSERT INTO publications(publisher,guide,room) VALUES (?,?,?)', (actor, guide, room)
                 )
@@ -231,6 +237,11 @@ class Board:
                         ):
                             raise ValueError('只能修改自己的筆記。')
                     else:
+                        count = db.execute(
+                            'SELECT COUNT(*) FROM notes WHERE topic=?', (topic_id,)
+                        ).fetchone()[0]
+                        if count >= 100:
+                            raise ValueError('Note limit reached for this topic')
                         db.execute(
                             'INSERT INTO notes(explanation,confidence,disputed,topic,author) VALUES (?,?,?,?,?)',
                             values,
