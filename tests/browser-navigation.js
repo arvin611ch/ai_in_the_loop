@@ -22,6 +22,17 @@ async (p) => {
   try {
     await p.goto(origin.origin);
     await p.waitForSelector('button.grid');
+    for (const width of [1920, 2304, 2560]) {
+      await p.setViewportSize({ width, height: width * 9 / 16 });
+      assert(await p.evaluate(() => {
+        const left = document.querySelector('aside').getBoundingClientRect().right;
+        const right = document.documentElement.clientWidth;
+        return ['header', '#overview', '#toolbar', 'button.grid'].every(selector => {
+          const box = document.querySelector(selector).getBoundingClientRect();
+          return Math.abs((box.left - left) - (right - box.right)) < 1;
+        });
+      }), 'Uneven board margins at ' + width + 'px');
+    }
     for (const width of [1280, 761, 390, 320]) {
       await p.setViewportSize({ width, height: 844 });
       assert(await p.locator('button.grid').count() === 20, 'Unbounded topic list');
@@ -63,7 +74,7 @@ async (p) => {
       }), 'First row hidden after paging');
       await p.selectOption('#pageStart select', '1');
     }
-    return 'Navigation passed at 1280, 761, 390 and 320 px';
+    return 'Navigation passed at 2560, 2304, 1920, 1280, 761, 390 and 320 px';
   } finally {
     await p.unroute('**/api/board?*', serve);
     if (size) await p.setViewportSize(size);

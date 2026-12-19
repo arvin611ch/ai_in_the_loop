@@ -17,3 +17,13 @@ OpenAI Codex, GPT-6. The follow-up keeps a synthetic snapshot under tests/fixtur
 The retained output is the diff from ec84c2d. The first paired run failed with “Comparison closed after sync”. The revision restores selected note IDs, flags updated contributions and adds excerpts to the selectors. Human assessment remains pending.
 
 Run `node tests/browser-collaboration.cjs PORT` with Playwright available to Node and Microsoft Edge installed. Use a disposable local Python or Wrangler port. Each run creates a new synthetic room. The script synchronizes two independent browser contexts at the first write, retries the rejected draft after refresh, and checks both comparison recovery and the published guide. Two post-fix runs passed per backend. The 27 Python and 17 Worker tests and the three existing browser scenarios also passed.
+
+## Wide screens and error text
+
+OpenAI Codex (GPT-6). User feedback excerpts:
+
+> 然后确实错误讯息有时候用英文，有时候用中文，我们把它全部都改成用中文好了。
+
+> 我現在傳給你的這張圖片，是這個網頁在 16:9 的螢幕上面會遇到的排版問題。因為我們之前可能是在 Codex 內建的瀏覽器測，所以沒有發現它右半邊的部分沒有延伸過去
+
+The reviewer accepted the limits in #23 and requested consistent Traditional Chinese messages as a follow-up. The retained code is the diff from 7ac2784 in app/index.html, its generated Pages copy, and tests/browser-navigation.js. The UI translates errors after checking for stale edits, preserving the recovery path. Removing the width cap fixes the uneven margins seen in Edge. The navigation test reproduced the issue at 1920 pixels before the fix. The comparison CSS moved to avoid an overlap with #24. Human review of these changes is pending.
