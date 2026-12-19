@@ -70,7 +70,7 @@ After editing `app/index.html`, run `python3 deployment/sync_pages.py` from the 
 
 ## Long notes and guides
 
-In 讀書指南, expand 與第 1 版比較 on version 2 to see what changed since version 1. Each later version compares with its immediate predecessor. The two columns show the old and new Markdown sections, including sources and reviewers. Matching sections are hidden even if reordered. A blank line followed by a level-two heading inside a conclusion also starts a section. This view never changes the downloaded guides.
+In 讀書指南, expand 與第 1 版比較 on version 2 to see what changed since version 1. Each later version compares with its immediate predecessor. The two columns show the old and new Markdown sections, including sources and reviewers. Matching sections are hidden even if reordered. The comparison keeps headings within their topic and highlights changed text when a title uniquely identifies the topic in both versions. This view never changes the downloaded guides.
 
 Run `node --test tests/guide-comparison.test.mjs` to check the comparison logic.
 

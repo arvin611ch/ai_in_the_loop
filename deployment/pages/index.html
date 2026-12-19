@@ -616,6 +616,7 @@
       }
       .changes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 1rem; }
       .changes pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; padding: 0.8rem; border-inline-start: 3px solid #be7359; background: #fff6f1; color: #392620; }
+      .changes mark { background: #ffe08a; color: #302000; }
       .changes div + div pre { border-color: #28816a; background: #eef9f4; color: #143b31; }
     </style>
   </head>
@@ -1134,7 +1135,9 @@
       }
       // Compare the published text, never the current editable topics.
       function guideChanges(before, after) {
-        const sections = text => text.split(/\n\n(?=## )/).map(part => part.trim());
+        // A published topic ends with its source and reviewer. Headings in
+        // the conclusion belong to that topic, even at the same Markdown level.
+        const sections = text => text.trim().split(/(?<=\nSource: [^\n]*\n\nReviewed by: [^\n]*)\n\n(?=## )/);
         function unmatched(left, right) {
           const counts = new Map();
           for (const part of right) counts.set(part, (counts.get(part) || 0) + 1);
@@ -1150,11 +1153,31 @@
         const removed = unmatched(oldParts, newParts);
         const added = unmatched(newParts, oldParts);
         if (!removed.length && !added.length) return '<p>段落內容相同，忽略排序與段落前後空白。</p>';
-        const column = (label, parts) =>
+        const title = part => part.split('\n', 1)[0];
+        function highlight(part, others, own) {
+          const heading = title(part);
+          const matches = others.filter(other => title(other) === heading);
+          if (matches.length !== 1 || own.filter(other => title(other) === heading).length !== 1)
+            return esc(part);
+          const value = Array.from(part);
+          const other = Array.from(matches[0]);
+          let start = 0;
+          while (start < Math.min(value.length, other.length) && value[start] === other[start]) start++;
+          let end = value.length;
+          let otherEnd = other.length;
+          while (end > start && otherEnd > start && value[end - 1] === other[otherEnd - 1]) {
+            end--;
+            otherEnd--;
+          }
+          return esc(value.slice(0, start).join('')) +
+            (end > start ? '<mark>' + esc(value.slice(start, end).join('')) + '</mark>' : '') +
+            esc(value.slice(end).join(''));
+        }
+        const column = (label, parts, allParts, allOthers) =>
           '<div><strong>' + label + '（' + parts.length + ' 段）</strong>' +
-          parts.map(part => '<pre>' + esc(part) + '</pre>').join('') + '</div>';
-        return '<div class="changes">' + column('舊版移除或修改', removed) +
-          column('新版新增或修改', added) + '</div>';
+          parts.map(part => '<pre>' + highlight(part, allOthers, allParts) + '</pre>').join('') + '</div>';
+        return '<div class="changes">' + column('舊版移除或修改', removed, oldParts, newParts) +
+          column('新版新增或修改', added, newParts, oldParts) + '</div>';
       }
       const savedViews = new Map();
       const pageSize = 20;

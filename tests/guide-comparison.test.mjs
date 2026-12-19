@@ -11,20 +11,27 @@ const compare = new Function(
   'return guideChanges;'
 )();
 
-test('changed sources show both versions and skip untouched sections', () => {
-  const old = '## SQL\n\njoin\n\nSource: A\n\nReviewed by: B\n\n## Unchanged';
-  const diff = compare(old, old.replace('Source: A', 'Source: C'));
-  assert.match(diff, /Source: A/);
-  assert.match(diff, /Source: C/);
+const topic = (title, conclusion = 'Explanation', source = 'Slides p.12') =>
+  `## ${title}\n\n${conclusion}\n\nSource: ${source}\n\nReviewed by: A`;
+
+test('highlights a one-digit source change and keeps the conclusion heading under its topic', () => {
+  const old = topic('SQL', 'Join\n\n## Edge cases\n\nKeep unmatched rows.');
+  const unchanged = topic('Unchanged');
+  const diff = compare(old + '\n\n' + unchanged, old.replace('p.12', 'p.13') + '\n\n' + unchanged);
+  assert.match(diff, /<pre>## SQL[\s\S]*?## Edge cases[\s\S]*?p\.1<mark>2<\/mark>/);
+  assert.match(diff, /p\.1<mark>3<\/mark>/);
   assert.doesNotMatch(diff, /Unchanged/);
 });
 
 test('reordering alone does not flag edits', () => {
-  assert.match(compare('## A\n\n## B', '## B\n\n## A'), /內容相同/);
+  const a = topic('A');
+  const b = topic('B');
+  assert.match(compare(a + '\n\n' + b, b + '\n\n' + a), /內容相同/);
 });
 
 test('duplicate sections count separately and raw tags stay text', () => {
-  const diff = compare('## X\n\n## X', '## X\n\n## <img>');
+  const x = topic('X');
+  const diff = compare(x + '\n\n' + x, x + '\n\n' + topic('<img>'));
   assert.equal(diff.match(/## X/g).length, 1);
   assert.match(diff, /&lt;img&gt;/);
   assert.doesNotMatch(diff, /<img>/);
