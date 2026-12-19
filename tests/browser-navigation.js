@@ -1,0 +1,72 @@
+// Read-only Playwright scenario. A local fixture exercises the real UI without changing any room.
+async (p) => {
+  const origin = new URL(p.url());
+  if (!['127.0.0.1', 'localhost'].includes(origin.hostname)) throw Error('Local server only');
+  const fixture = {
+    room: 1, revision: 1, name: 'Navigation fixture', members: [], publications: [],
+    events: Array.from({ length: 74 }, (_, i) => ({
+      created: '2026-12-19 10:00:00', actor: i ? 'B' : 'Alice', title: 'SQL', action: 'notes',
+    })),
+    topics: Array.from({ length: 100 }, (_, i) => ({
+      id: i + 1, title: i === 99 ? 'SQL <b>100</b>' : 'Case ' + (i + 1),
+      status: i % 2 ? 'disputed' : 'needs review', next_step: 'second contributor',
+      owner: '', resolution: '', source: '', version: 1,
+      notes: [{ id: 1, author: 'A', confidence: 'medium', explanation: 'Example '.repeat(200) + 'SQL <img>' }],
+    })),
+  };
+  const serve = route => route.fulfill({ json: route.request().url().includes('since=')
+    ? { unchanged: true, revision: 1 } : fixture });
+  const assert = (ok, message) => { if (!ok) throw Error(message); };
+  const size = p.viewportSize();
+  await p.route('**/api/board?*', serve);
+  try {
+    await p.goto(origin.origin);
+    await p.waitForSelector('button.grid');
+    for (const width of [1280, 761, 390, 320]) {
+      await p.setViewportSize({ width, height: 844 });
+      assert(await p.locator('button.grid').count() === 20, 'Unbounded topic list');
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Overflow');
+      await p.selectOption('#pageStart select', '5');
+      assert((await p.innerText('button.grid')).includes('Case 81'), 'Wrong page');
+      await p.fill('#search', 'sql');
+      assert((await p.innerText('button.grid')).includes('<b>100</b>'), 'Title should lead');
+      assert(await p.locator('.match mark').count() === 19, 'Missing matches');
+      await p.selectOption('#scope', 'title');
+      assert(await p.locator('button.grid').count() === 1, 'Scope ignored');
+      await p.click('[data-do="view:events"]');
+      await p.fill('#search', '');
+      assert(await p.locator('#list article').count() === 20, 'Events not paginated');
+      await p.fill('#search', 'Alice');
+      assert(await p.locator('#list article').count() === 1, 'Actor filter ignored');
+      await p.click('[data-do="view:board"]');
+      assert(await p.inputValue('#search') === 'sql' && await p.inputValue('#scope') === 'title', 'Lost query');
+      await p.selectOption('#scope', 'all');
+      await p.fill('#search', '<img>');
+      assert(await p.locator('#list img').count() === 0, 'Search interpreted as HTML');
+      await p.locator('button.grid').first().click();
+      await p.click('[data-do="read:1"]');
+      assert(await p.locator('#modal mark').evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return rect.top >= 0 && rect.bottom <= innerHeight;
+      }), 'Reader did not scroll to match');
+      assert(await p.locator('#modal .reader').evaluate(el =>
+        el.getBoundingClientRect().top >= document.querySelector('#modal .close').getBoundingClientRect().bottom
+      ), 'Close control overlaps the reading area');
+      await p.click('#modal .close');
+      await p.click('#detail .close');
+      await p.fill('#search', 'no such topic');
+      await p.click('[data-do=clear]');
+      await p.click('#pageEnd button:last-child');
+      assert(await p.locator('button.grid').first().evaluate(el => {
+        const top = el.getBoundingClientRect().top;
+        return top >= document.querySelector('#toolbar').getBoundingClientRect().bottom - 1 && top < innerHeight;
+      }), 'First row hidden after paging');
+      await p.selectOption('#pageStart select', '1');
+    }
+    return 'Navigation passed at 1280, 761, 390 and 320 px';
+  } finally {
+    await p.unroute('**/api/board?*', serve);
+    if (size) await p.setViewportSize(size);
+    await p.goto(origin.origin);
+  }
+}
