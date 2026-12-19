@@ -144,7 +144,6 @@
       main {
         margin-left: 228px;
         padding: 32px clamp(24px, 5vw, 84px) 80px;
-        max-width: 1500px;
       }
       .row {
         display: flex;
@@ -224,6 +223,7 @@
         margin-right: 7px;
         background: var(--tone);
       }
+      [hidden] { display: none !important; }
       #filters {
         display: flex;
         overflow: auto;
@@ -242,8 +242,27 @@
         border-color: var(--sea);
         color: var(--sea);
       }
+      #toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        padding: 8px 0 0;
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      #toolbar > .row { gap: 4px 16px; }
+      .query { display: flex; flex: 1; max-width: 420px; min-width: min(100%, 280px); }
+      #scope { width: auto; border-radius: 7px 0 0 7px; background: var(--fog); padding: 7px; font-size: 14px; }
+      #search { flex: 1; min-width: 0; border-radius: 0 7px 7px 0; border-left: none; }
+      .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .pager select, .pager button { width: auto; padding: 5px 8px; font-size: 14px; min-height: 36px; }
+      .pager:empty, #summary:empty { display: none; }
+      #results { padding: 5px 0; }
+      #pageEnd { justify-content: center; margin: 15px 0; }
+      .match { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; font-size: 14px; }
+      mark { background: #ffecab; color: var(--ink); }
+      .grid { scroll-margin-top: 172px; }
       #search {
-        width: 225px;
         padding: 7px 12px;
         font-size: 14px;
       }
@@ -338,7 +357,7 @@
       }
       label input,
       textarea,
-      select {
+      label select {
         width: 100%;
         font-weight: 400;
         font-size: 16px;
@@ -472,10 +491,13 @@
           padding: 15px;
           margin-bottom: 15px;
         }
-        #search {
-          width: 100%;
-          order: -1;
-        }
+        .query { flex-basis: 100%; max-width: none; order: -1; }
+        #search, #scope { font-size: 16px; }
+        .grid { scroll-margin-top: 190px; }
+        .pager { gap: 3px; }
+        .pager select, .pager button { padding: 4px 5px; }
+        #toolbar > .row { column-gap: 6px; }
+        #filters { width: 100%; }
         .grid {
           grid-template-columns: 1fr auto;
           gap: 9px;
@@ -498,6 +520,9 @@
         #legend {
           gap: 4px 12px;
         }
+      }
+      @media (max-height: 560px) {
+        #toolbar { position: static; }
       }
       .folded {
         display: -webkit-box;
@@ -538,8 +563,37 @@
         font-size: 18px;
         line-height: 1.95;
       }
-      #modal:has(.reader) {
+      #modal[open]:has(.reader) {
         width: min(800px, 96vw);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        overflow: hidden;
+      }
+      #modal:has(.reader) .close {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: start;
+      }
+      #modal:has(.reader) h2 {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      #modal:has(.reader) small {
+        overflow-wrap: anywhere;
+        max-height: 3em;
+        overflow: auto;
+      }
+      .reader {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        min-height: 0;
+        max-height: min(70dvh, calc(95dvh - 158px));
+        margin-top: 14px;
+        padding: 12px 2px;
+        border-top: 1px solid var(--line);
+        overflow: auto;
+        overscroll-behavior: contain;
       }
       .countText {
         display: block;
@@ -555,6 +609,26 @@
       }
       .tools {
         margin: 10px 0;
+      }
+      #detail.comparing { width: min(1120px, 100vw); }
+      #comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      #comparison:not([hidden]) { display: grid; }
+      #comparison select { min-width: 0; text-overflow: ellipsis; margin: 5px 0 10px; }
+      .passage {
+        max-height: 58dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      #detail:has([data-api=resolve]) .passage { max-height: 36dvh; }
+      .dissent { color: #9b392a; font-weight: 600; }
+      #detail.comparing .overview-notes { display: none; }
+      #detail.comparing [data-api=resolve] { border-top: 1px solid var(--line); padding-top: 14px; }
+      @media (max-width: 680px) {
+        #comparison { grid-template-columns: 1fr; gap: 10px; }
+        #detail .passage, #detail:has([data-api=resolve]) .passage { max-height: 26dvh; }
       }
       #capacity:empty {
         display: none;
@@ -599,12 +673,24 @@
           <div id="legend" class="row"></div>
           <small id="capacity"></small>
         </div>
+      </div>
+      <div id="start"></div>
+      <div id="toolbar" hidden>
         <div class="row between">
           <div id="filters"></div>
-          <input id="search" type="search" placeholder="搜尋主題、筆記或組員" aria-label="搜尋" />
+          <button class="link" data-do="export" id="exportAll" hidden>匯出全部活動 JSON</button>
+          <div class="query">
+            <select id="scope" aria-label="搜尋範圍"><option value="all">全文</option><option value="title">只搜題名</option></select>
+            <input id="search" type="search" placeholder="搜尋主題、筆記或組員" aria-label="搜尋" />
+          </div>
+        </div>
+        <div class="row between" id="results">
+          <small id="summary" role="status"></small>
+          <div class="pager" id="pageStart"></div>
         </div>
       </div>
       <div id="list"></div>
+      <div class="pager" id="pageEnd"></div>
     </main>
     <dialog id="detail" aria-label="主題內容"></dialog>
     <dialog id="modal" aria-label="設定與操作"></dialog>
@@ -727,6 +813,29 @@
           (long ? btn('expand', '展開全文') + btn('read:' + key, '專注閱讀') : '')
         );
       }
+      // Match on the original string: case conversion can change UTF-16 offsets.
+      function searchPattern() {
+        const text = $('#search').value.trim();
+        return text ? new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu') : null;
+      }
+      // Highlight text nodes only. Never interpolate the query into Markdown or HTML.
+      function markMatches(root) {
+        const query = searchPattern();
+        if (!query || $('#scope').value === 'title') return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) {
+          const hit = query.exec(node.data);
+          if (!hit) continue;
+          const at = hit.index;
+          const range = document.createRange();
+          range.setStart(node, at);
+          range.setEnd(node, at + hit[0].length);
+          range.surroundContents(document.createElement('mark'));
+          return;
+        }
+      }
       function counters(root) {
         for (const input of root.querySelectorAll('[data-limit]')) {
           const counter = document.createElement('small');
@@ -777,6 +886,37 @@
         location.hash = code;
       }
       window.onhashchange = () => location.reload();
+      const errorMessages = new Map([
+        ['This classroom board has reached its 200-topic limit', '這個小組已達 200 個主題上限。'],
+        ['Note limit reached for this topic', '這個主題已達 100 篇筆記上限，仍可編輯自己的筆記。'],
+        ['This topic changed. Refresh, review the latest notes, and try again', '主題已更新，請重新開啟後核對草稿。'],
+        ['Every topic must be covered and explicitly agreed before publishing', '還有主題未確認，請同步後再試。'],
+        ['The assigned owner must record the resolution', '請由負責人確認結論。'],
+        ['Two distinct named contributors must add notes; one of them must review the resolution',
+          '請至少兩位組員各寫一篇筆記，再由其中一位負責確認結論。'],
+        ['Topic does not exist', '找不到主題，請同步後再試。'],
+        ['Invalid confidence', '請重新選擇信心程度。'],
+        ['Disputed must be true or false', '請確認是否有不同意見。'],
+        ['Board is busy. Refresh and try again', '看板忙碌中，請同步後再試。'],
+        ['Storage temporarily unavailable. Please retry', '暫時無法存取資料，請稍後再試。'],
+        ['Request too large', '送出的內容太長，請縮短後再試。'],
+        ['Invalid request size', '送出的內容大小不符，請檢查後再試。'],
+        ['Origin not allowed', '請從讀書看板的網站開啟此頁。'],
+        ['Not found', '找不到指定的頁面或資料。'],
+      ]);
+      function errorText(error) {
+        const message = error.message || '';
+        if (errorMessages.has(message)) return errorMessages.get(message);
+        if (error.name === 'TimeoutError') return '連線逾時，請稍後再試。';
+        if (error instanceof TypeError) return '暫時無法連線，請確認網路後再試。';
+        const field = /^(\w+): enter 1–(\d+) characters$/.exec(message);
+        if (field) {
+          const labels = { actor: '名字', name: '小組名稱', title: '主題名稱', explanation: '筆記',
+            owner: '負責人', resolution: '共同結論', source: '參考依據' };
+          return (labels[field[1]] || '此欄位') + '請輸入 1 至 ' + field[2] + ' 個字。';
+        }
+        return /[一-鿿]/.test(message) ? message : '操作失敗，請重新整理後再試。';
+      }
       async function request(action = 'board', data, conditional = false) {
         const r = await fetch(
           API_BASE +
@@ -785,9 +925,10 @@
             '?room=' +
             encodeURIComponent(room) +
             (conditional && board?.revision != null ? '&since=' + board.revision : ''),
-          data
-            ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
-            : { signal: AbortSignal.timeout?.(15000) },
+          {
+            signal: AbortSignal.timeout?.(15000),
+            ...(data && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+          },
         );
         const value = await r.json();
         if (!r.ok) throw Error(value.error);
@@ -858,10 +999,10 @@
           $('#refresh').textContent = '重新連線';
           if (!board && !modal.open) {
             groupMenu();
-            notice(e.message);
+            notice(errorText(e));
           } else if (detail.open && detail.querySelector('[data-do=latest]'))
             requireReview('同步失敗，草稿已保留。請重新連線後重試。');
-          else if (force) notice(e.message);
+          else if (force) notice(errorText(e));
         } finally {
           if (token === seq) syncing = false;
         }
@@ -891,8 +1032,8 @@
             history.replaceState(null, '', '#' + room);
             detail.close();
             view = 'board';
-            filter = 'all';
-            $('#search').value = '';
+            resetList();
+            savedViews.clear();
           }
           board = next;
           channel?.postMessage(room);
@@ -901,8 +1042,7 @@
           modal.close();
           if (action === 'topics') {
             view = 'board';
-            filter = 'all';
-            $('#search').value = '';
+            resetList({ page: Math.ceil(board.topics.length / pageSize) });
             showTopic(board.topics.at(-1).id);
           } else if (action === 'remove') detail.close();
           else if (detail.open) showTopic(current.id, true);
@@ -915,21 +1055,14 @@
             notice(next.duplicate ? '內容與最新版相同，已保留原版。' : actions[action] + '成功');
         } catch (e) {
           const stale = e.message.includes('This topic changed');
-          if (stale && detail.open && current.id === data.topic) {
+          const timedOut = e.name === 'TimeoutError';
+          if ((stale || timedOut) && detail.open && current.id === data.topic) {
             modal.close();
-            requireReview('其他人已更新此主題，草稿已保留。');
+            requireReview(timedOut
+              ? '送出逾時，資料可能已儲存。草稿已保留，請先查看最新版本，避免重複送出。'
+              : '其他人已更新此主題，草稿已保留。');
             detail.scrollTop = 0;
-          } else
-            notice(
-              {
-                'This topic changed. Refresh, review the latest notes, and try again': '主題已更新，請重新開啟後核對草稿。',
-                'Failed to fetch': '暫時無法連線，請確認網路後再試。',
-                'Every topic must be covered and explicitly agreed before publishing':
-                  '還有主題未確認，請同步後再試。',
-                'The assigned owner must record the resolution': '請由負責人確認結論。',
-                'Topic does not exist': '找不到主題，請同步後再試。',
-              }[e.message] || e.message,
-            );
+          } else notice(timedOut ? '送出逾時，請先同步確認結果再重試。' : errorText(e));
         } finally {
           busy = false;
         }
@@ -966,6 +1099,10 @@
           events: '最近 1,000 筆操作，匯出檔使用 UTC 時間。',
         }[view];
         $('#workspace').hidden = !['board', 'mine'].includes(view);
+        $('#toolbar').hidden = !['board', 'mine', 'events'].includes(view);
+        $('#filters').hidden = $('#scope').hidden = view === 'events';
+        $('#exportAll').hidden = view !== 'events';
+        $('#pageEnd').replaceChildren();
         $('#add').hidden = view !== 'board';
         $('#overview').hidden = view === 'mine';
         $('#progress').textContent =
@@ -1030,17 +1167,6 @@
                   `<article><b>${esc(m.name)}</b>　負責中 ${topics.filter((t) => t.owner === m.name && t.status !== 'agreed').length} 項</article>`,
               )
               .join('');
-        else if (view === 'events')
-          list.innerHTML =
-            '<section>' +
-            btn('export', '匯出活動 JSON', 'primary') +
-            '</section>' +
-            board.events
-              .map(
-                (e) =>
-                  `<article><time>${timestamp(e.created)}</time>　${esc(e.actor)}　${actions[e.action]}　${esc(e.title)}</article>`,
-              )
-              .join('');
         else if (view === 'guide')
           list.innerHTML =
             board.publications
@@ -1051,40 +1177,101 @@
               .join('') || '<p class="empty">確認所有主題後，就能從讀書看板發布第一版指南。</p>';
         else renderList();
       }
-      const searchText = new WeakMap();
-      function matchesQuery(t, q) {
-        if (!q) return true;
-        if (!searchText.has(t))
-          searchText.set(
-            t,
-            [t.title, t.owner, t.resolution, t.source, ...t.notes.flatMap((n) => [n.author, n.explanation])]
-              .join(' ')
-              .toLowerCase(),
-          );
-        return searchText.get(t).includes(q);
+      const savedViews = new Map();
+      const pageSize = 20;
+      let page = 1;
+      function resetList(state = {}) {
+        filter = state.filter || 'all';
+        page = state.page || 1;
+        $('#search').value = state.query || '';
+        $('#scope').value = state.scope || 'all';
+        updatePlaceholder();
+      }
+      function updatePlaceholder() {
+        $('#search').placeholder = view === 'events' ? '搜尋活動、組員或主題' :
+          $('#scope').value === 'title' ? '搜尋主題名稱' : '搜尋主題、筆記或組員';
+      }
+      function goToPage(number) {
+        page = number;
+        renderList();
+        $('#start').scrollIntoView();
+        const first = $('#list button.grid, #list article');
+        first?.focus({ preventScroll: true });
+      }
+      function pager(total) {
+        if (total < 2) return '';
+        const options = Array.from({ length: total }, (_, i) =>
+          `<option value="${i + 1}" ${page === i + 1 ? 'selected' : ''}>${i + 1} / ${total} 頁</option>`);
+        return `<button data-do="page:${page - 1}" ${page === 1 ? 'disabled' : ''}>上一頁</button>
+          <select aria-label="跳至頁碼">${options.join('')}</select>
+          <button data-do="page:${page + 1}" ${page === total ? 'disabled' : ''}>下一頁</button>`;
+      }
+      const fields = new WeakMap();
+      function match(t, q) {
+        if (!q) return { title: true };
+        if ($('#scope').value === 'title') {
+          const hit = q.exec(t.title);
+          return hit && { title: true, text: t.title, index: hit.index, length: hit[0].length };
+        }
+        if (!fields.has(t)) {
+          const values = [['題名', t.title], ['負責人', t.owner], ['結論', t.resolution], ['依據', t.source],
+            ...t.notes.flatMap(n => [['作者', n.author], [n.author + ' 的筆記', n.explanation]])];
+          fields.set(t, values.map(([label, text]) => ({ label, text: text || '' })));
+        }
+        for (const field of fields.get(t)) {
+          const hit = q.exec(field.text);
+          if (hit) return { ...field, index: hit.index, length: hit[0].length, title: field.label === '題名' };
+        }
+      }
+      function highlight({ text, index, title, length }) {
+        const start = title ? 0 : Math.max(0, index - 14);
+        const end = title ? text.length : index + length + 24;
+        return (start ? '…' : '') + esc(text.slice(start, index)) +
+          '<mark>' + esc(text.slice(index, index + length)) + '</mark>' +
+          esc(text.slice(index + length, end)) + (end < text.length ? '…' : '');
+      }
+      function paginate(results, unit) {
+        const total = results.length;
+        const pages = Math.ceil(total / pageSize);
+        page = Math.max(1, Math.min(page, pages));
+        const start = (page - 1) * pageSize;
+        const visible = results.slice(start, start + pageSize);
+        $('#summary').textContent = pages > 1
+          ? `${start + 1}–${start + visible.length} / ${total} ${unit}` : `共 ${total} ${unit}`;
+        $('#pageStart').innerHTML = $('#pageEnd').innerHTML = pager(pages);
+        return visible;
       }
       function renderList() {
-        const q = $('#search').value.trim().toLowerCase();
-        const visible = board.topics.filter(
-          (t) =>
-            (view !== 'mine' || mine(t)) &&
-            (filter === 'all' ||
-              filter === t.status ||
+        if (!board) return;
+        const q = searchPattern();
+        if (view === 'events') {
+          const rows = board.events.filter(e =>
+            !q || [e.actor, actions[e.action], e.title].some(value => q.test(value || '')));
+          $('#list').innerHTML = paginate(rows, '筆').map(e =>
+            `<article tabindex="-1"><time>${timestamp(e.created)}</time>　${esc(e.actor)}　${actions[e.action]}　${esc(e.title)}</article>`
+          ).join('') || '<p class="empty">沒有符合條件的活動。' + btn('clear', '清除搜尋') + '</p>';
+          return;
+        }
+        const results = [];
+        for (const t of board.topics) {
+          if (view === 'mine' && !mine(t)) continue;
+          if (!(filter === 'all' || filter === t.status ||
               (filter === 'pending' && t.status !== 'agreed') ||
-              (filter === 'unassigned' && !t.owner)) &&
-            matchesQuery(t, q),
-        );
+              (filter === 'unassigned' && !t.owner))) continue;
+          const hit = match(t, q);
+          if (hit) results.push({ t, hit });
+        }
+        if (q) results.sort((a, b) => Number(b.hit.title) - Number(a.hit.title));
+        const visible = paginate(results, '題');
         $('#list').innerHTML =
           '<div class="grid labels"><span>主題與下一步</span><span>狀態</span><span>負責人</span></div>' +
-          (visible
-            .map((t) =>
-              btn(
-                'topic:' + t.id,
-                `<span><strong>${esc(t.title)}</strong><small>${t.notes.length} 則筆記　${esc(step(t))}</small></span>${badge(t.status)}<span>${esc(t.owner || '未指派')}</span>${icon('go')}`,
-                'grid',
-              ),
-            )
-            .join('') ||
+          (visible.map(({ t, hit }) => {
+            const title = q && hit.title ? highlight(hit) : esc(t.title);
+            const preview = hit.title ? '' :
+              `<span class="match">${esc(hit.label)} · ${highlight(hit)}</span>`;
+            return btn('topic:' + t.id,
+              `<span><strong>${title}</strong><small>${t.notes.length} 則筆記　${esc(step(t))}</small>${preview}</span>${badge(t.status)}<span>${esc(t.owner || '未指派')}</span>${icon('go')}`, 'grid');
+          }).join('') ||
             '<div class="empty">' +
               (!board.topics.length
                 ? '新增第一個考試主題，邀請組員一起寫下各自的理解。'
@@ -1108,10 +1295,59 @@
  <label><input name="disputed" type="checkbox" ${n?.disputed ? 'checked' : ''}>我有不同意見</label></div>
  <button class="primary">${n ? '儲存修改' : '提交筆記'}</button></form>`;
       }
+      function compareNotes(previous = [], updated = []) {
+        const panel = $('#comparison');
+        const toggle = $('[data-do=compare]');
+        const opening = panel.hidden;
+        panel.hidden = !opening;
+        toggle.setAttribute('aria-expanded', String(opening));
+        toggle.textContent = opening ? '返回全部筆記' : '比較筆記';
+        detail.classList.toggle('comparing', opening);
+        const form = detail.querySelector('[data-api=resolve]');
+        if (form) {
+          if (opening) panel.after(form);
+          else detail.append(form);
+        }
+        if (!opening || panel.childElementCount) return;
+        const notes = current.notes;
+        // Start with the first contribution and a contrasting author when possible.
+        const first = notes[0];
+        const second = notes.find(n => n.author !== first.author && !!n.disputed !== !!first.disputed)
+          || notes.find(n => n.author !== first.author) || notes[1];
+        const options = notes.map((n, i) => {
+          const text = Array.from(n.explanation.replace(/\s+/g, ' '));
+          const snippet = text.slice(0, 24).join('') + (text.length > 24 ? '…' : '');
+          return `<option value="${i}">${i + 1} · ${esc(n.author)}${n.disputed ? '（異議）' : ''}${updated.includes(n.id) ? '（更新）' : ''} · ${esc(snippet)}</option>`;
+        }).join('');
+        panel.innerHTML = ['甲', '乙'].map(side =>
+          `<div><label>筆記${side}<select>${options}</select></label><div class="meta"></div>
+          <div class="readable passage" tabindex="0" role="region" aria-label="筆記${side}全文"></div></div>`
+        ).join('');
+        const selectors = [...panel.querySelectorAll('select')];
+        const selected = previous.map(id => notes.findIndex(n => n.id === id));
+        const restore = selected.length === 2 && selected.every(index => index >= 0);
+        selectors[0].value = String(restore ? selected[0] : 0);
+        selectors[1].value = String(restore ? selected[1] : notes.indexOf(second));
+        selectors.forEach((select, i) => {
+          const column = panel.children[i];
+          select.onchange = () => {
+            const n = notes[Number(select.value)];
+            for (const option of selectors[1 - i].options) option.disabled = option.value === select.value;
+            column.querySelector('.meta').innerHTML = '<small>信心' + confidence[n.confidence] + '</small>' +
+              (n.disputed ? '　<span class="dissent">提出異議</span>' : '');
+            const passage = column.querySelector('.passage');
+            passage.innerHTML = markdown(n.explanation);
+            passage.scrollTop = 0;
+          };
+          select.onchange();
+        });
+      }
       function showTopic(id, keep = false) {
         const t = board.topics.find((t) => t.id === id);
         if (!t) return;
         current = t;
+        detail.classList.remove('comparing');
+        const disagreements = t.notes.filter(n => n.disputed).length;
         const prior = detail.scrollTop;
         const eligible =
           t.owner === actor &&
@@ -1121,15 +1357,18 @@
           close +
           `<h2>${esc(t.title)}</h2>${badge(t.status)}　${btn('rename', '重新命名')}${!t.notes.length && t.creator === actor ? btn('remove', '刪除空主題', 'link danger') : ''}
  <div role="alert" class="alert"></div>
- <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${eligible ? btn('review', '整理結論') : ''}</div>
+ <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${t.notes.length >= 2 ? '<button type="button" data-do="compare" aria-expanded="false" aria-controls="comparison">比較筆記</button>' : ''}${eligible ? btn('review', '整理結論') : ''}</div>
+ <div id="comparison" hidden></div>
  <div class="callout">${esc(step(t))}${t.resolution ? `${excerpt(t.resolution, 'resolution')}<small>參考依據　${esc(t.source)}</small>` : ''}</div>
- <h3>組員筆記 · ${t.notes.length}</h3>
- ${t.notes.map((n) => `<article><b>${esc(n.author)}</b>　<small>信心${confidence[n.confidence]}${n.disputed ? ' · 有不同意見' : ''}</small>${excerpt(n.explanation, n.id)}${n.author === actor ? '<details><summary>編輯筆記</summary>' + noteForm(n) + '</details>' : ''}</article>`).join('')}
+ <div class="overview-notes">
+ <h3>組員筆記 · ${t.notes.length}${disagreements ? '　<span class="dissent">' + disagreements + (t.resolution ? ' 則曾提出異議' : ' 則異議待核對') + '</span>' : ''}</h3>
+ ${t.notes.map((n, i) => `<article><small>第 ${i + 1} 則　</small><b>${esc(n.author)}</b>　<small>信心${confidence[n.confidence]}${n.disputed ? ' · 有不同意見' : ''}</small>${excerpt(n.explanation, n.id)}${n.author === actor ? '<details><summary>編輯筆記</summary>' + noteForm(n) + '</details>' : ''}</article>`).join('')}
+ </div>
  ${
    member()
      ? `<section><small>未送出的內容暫存在此分頁。變更筆記、題名或負責人後，需重新確認結論。</small>${noteForm()}</section>
  <form data-api="owner"><label>負責人<select required name="owner"><option value="">選擇組員</option>${board.members.map((m) => `<option ${m.name === t.owner ? 'selected' : ''} value="${esc(m.name)}">${esc(m.name)}</option>`).join('')}</select></label><button>指派負責人</button></form>
- ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label><button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
+ ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution" placeholder="各方同意什麼？分歧在哪裡？寫下核對結果與適用條件。">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label><button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
      : ''
  }`;
         for (const f of detail.querySelectorAll('form')) {
@@ -1152,6 +1391,11 @@
           }
           f.oninput = () =>
             sessionStorage.setItem(key, JSON.stringify({ values: values(f), version: t.version }));
+        }
+        for (const text of detail.querySelectorAll('.readable')) {
+          markMatches(text);
+          if (text.querySelector('mark') && text.classList.contains('folded'))
+            text.parentElement.querySelector('[data-do^="read:"]').textContent = '閱讀命中段落';
         }
         counters(detail);
         if (!detail.open) detail.showModal();
@@ -1185,6 +1429,7 @@
         const b = e.target.closest('button[data-do]');
         if (!b) return;
         const [op, arg] = b.dataset.do.split(':');
+        if (op === 'compare') compareNotes();
         if (op === 'expand') {
           const folded = b.previousElementSibling.classList.toggle('folded');
           b.textContent = folded ? '展開全文' : '收合';
@@ -1198,10 +1443,12 @@
               esc(current.title) +
               '</h2><small>' +
               esc(note?.author || '共同結論') +
-              '</small><div class="readable reader">' +
+              '</small><div class="readable reader" tabindex="0" role="region" aria-label="筆記全文">' +
               markdown(note?.explanation ?? current.resolution) +
               '</div>',
           );
+          markMatches(modal.querySelector('.reader'));
+          modal.querySelector('mark')?.scrollIntoView({ block: 'center' });
         }
         if (op === 'write' || op === 'review') {
           const input = detail.querySelector(
@@ -1226,9 +1473,10 @@
         }
         if (op === 'view') {
           if (arg === 'mine' && !member()) return identify();
+          if (['board', 'mine', 'events'].includes(view))
+            savedViews.set(view, { filter, page, query: $('#search').value, scope: $('#scope').value });
           view = arg;
-          filter = 'all';
-          $('#search').value = '';
+          resetList(savedViews.get(view));
           render();
           window.scrollTo(0, 0);
         }
@@ -1239,9 +1487,17 @@
           showTopic(current.id, true);
         }
         if (op === 'clear' || op === 'filter') {
+          const pinned = $('#toolbar').getBoundingClientRect().top <= 1;
           filter = arg || 'all';
-          if (!arg) $('#search').value = '';
+          page = 1;
+          if (!arg) resetList();
           render();
+          if (pinned) $('#start').scrollIntoView();
+          const active = op === 'clear' ? $('#search') : $('#filters [aria-pressed=true]');
+          active?.focus({ preventScroll: true });
+        }
+        if (op === 'page') {
+          goToPage(Number(arg));
         }
         if (op === 'topic') {
           // A click immediately after manual refresh must use the refreshed topic.
@@ -1250,7 +1506,23 @@
         }
         if (op === 'latest') {
           const topic = current;
-          if (await sync(true) && detail.open && current === topic) showTopic(topic.id);
+          if (await sync(true) && detail.open && current === topic) {
+            const selected = detail.classList.contains('comparing')
+              ? [...detail.querySelectorAll('#comparison select')].map(el => topic.notes[el.selectedIndex].id)
+              : [];
+            showTopic(topic.id);
+            if (selected.length && current.notes.length >= 2) {
+              const before = new Map(topic.notes.map(n => [n.id, n]));
+              const changed = current.notes.filter(n => {
+                const old = before.get(n.id);
+                return !old || old.explanation !== n.explanation || old.confidence !== n.confidence ||
+                  old.disputed !== n.disputed;
+              });
+              compareNotes(selected, changed.map(n => n.id));
+              if (changed.length)
+                $('#detail .alert').textContent = changed.length + ' 則筆記有更新，請在比較選單核對標示「更新」的內容。';
+            }
+          }
         }
         if (op === 'rename') {
           if (!member()) return identify();
@@ -1282,7 +1554,15 @@
             )
           : identify();
       $('#group').onclick = groupMenu;
-      $('#search').oninput = renderList;
+      for (const bar of document.querySelectorAll('.pager'))
+        bar.onchange = (e) => goToPage(Number(e.target.value));
+      $('#search').oninput = $('#scope').onchange = () => {
+        page = 1;
+        updatePlaceholder();
+        const pinned = $('#toolbar').getBoundingClientRect().top <= 1;
+        renderList();
+        if (pinned) $('#start').scrollIntoView();
+      };
       let manualRefresh;
       $('#refresh').onclick = async () => {
         if (busy || manualRefresh) return;
