@@ -41,7 +41,7 @@ export function nextStep(t) {
 }
 
 export function view(state) {
-  const members = state.members || [];
+  const members = [...(state.members || [])];
   for (const t of state.topics)
     for (const n of t.notes)
       if (!members.some((m) => m.name === n.author)) members.push({ id: members.length + 1, name: n.author });
@@ -247,11 +247,6 @@ export default {
       const room = codes[0] ?? '1';
       if (codes.length > 1 || !/^(1|[1-9][0-9]{11})$/.test(room))
         return reply(400, { error: '邀請碼格式不正確。' });
-      if (room === '1' && !url.searchParams.has('since'))
-        await db
-          .prepare('INSERT OR IGNORE INTO study_board (id, revision, data) VALUES (1, 0, ?)')
-          .bind(JSON.stringify(initialState()))
-          .run();
       let data;
       if (request.method === 'POST') {
         const body = await request.text();
@@ -292,7 +287,15 @@ export default {
           .prepare('SELECT revision, data FROM study_board WHERE id=?')
           .bind(Number(room))
           .first();
-        if (!row) return reply(400, { error: '找不到這個小組，請檢查邀請碼。' });
+        if (!row) {
+          if (room !== '1') return reply(400, { error: '找不到這個小組，請檢查邀請碼。' });
+          // Create the shared demo board on first use rather than writing on every request.
+          await db
+            .prepare('INSERT OR IGNORE INTO study_board (id, revision, data) VALUES (1, 0, ?)')
+            .bind(JSON.stringify(initialState()))
+            .run();
+          continue;
+        }
         if (
           request.method === 'GET' &&
           lastInline?.room === room &&
