@@ -99,7 +99,7 @@ class RoomTests(unittest.TestCase):
         self.act('resolve', resolution='Updated', source='test')
         self.assertGreater(self.state['revision'], rev)
         self.act('publish')
-        self.assertEqual(len(self.state['publications']), 2)
+        self.assertEqual([p['id'] for p in self.state['publications']], [2, 1])
 
     def test_unicode_limit(self):
         self.act('notes', explanation='😀' * 8000, confidence='high', disputed=False)
@@ -118,5 +118,6 @@ class RoomTests(unittest.TestCase):
             state = self.board.state(room=room)
             self.assertEqual([t['status'] for t in state['topics']], ['agreed', 'disputed'])
             self.assertEqual(len(state['publications']), 1)
+            self.assertEqual(state['publications'][0]['id'], 1)
             self.assertNotIn('LEFT JOIN', state['publications'][0]['guide'])
             self.assertEqual(state['topics'][1]['owner'], '小宇')

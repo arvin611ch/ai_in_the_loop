@@ -37,12 +37,14 @@ async (a) => {
   await fill(a, 'explanation', '所有操作一起完成或一起失敗。');
   await send(a, 'notes');
   await click(b, '#refresh');
+  await b.locator('button.grid').filter({ hasText: '1 則筆記' }).waitFor();
   await click(b, 'button.grid');
   await fill(b, 'explanation', '如果失敗應回滾。');
   await b.check('[name=disputed]');
   await fill(a, 'explanation', '保留草稿');
   await send(b, 'notes');
-  await send(a, 'notes', 400);
+  await a.waitForSelector('[data-do=latest]');
+  if (!await a.isDisabled('[data-api=notes] button.primary')) throw Error('Stale note can be submitted');
   await click(a, '[data-do=latest]');
   if ((await a.inputValue('[data-api=notes] textarea')) !== '保留草稿') throw Error('draft lost');
   await a.reload();

@@ -787,7 +787,7 @@
             (conditional && board?.revision != null ? '&since=' + board.revision : ''),
           data
             ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
-            : {},
+            : { signal: AbortSignal.timeout?.(15000) },
         );
         const value = await r.json();
         if (!r.ok) throw Error(value.error);
@@ -804,10 +804,18 @@
         channel.onmessage = (e) => {
           if (e.data === room) sync(true);
         };
+      function requireReview(message) {
+        const alert = $('#detail .alert');
+        alert.textContent = message + ' ';
+        alert.insertAdjacentHTML('beforeend', btn('latest', '查看最新版本'));
+        for (const button of detail.querySelectorAll('form button:not([type=button]), [data-do=remove], [data-do=rename], [data-do=discard]'))
+          button.disabled = true;
+      }
       async function sync(force = false) {
         if (busy) return;
         if (syncing && !force) return;
         syncing = true;
+        if (force) $('#refresh').textContent = '同步中…';
         const token = ++seq;
         try {
           const next = await request('board', undefined, !force);
@@ -838,19 +846,22 @@
             if (!latest) {
               detail.close();
               notice('這個主題已移除。');
-            } else if (latest.version !== current.version)
-              $('#detail .alert').innerHTML = '有新內容，草稿已保留。' + btn('latest', '查看最新版本');
+            } else if (latest.version !== current.version && !detail.querySelector('[data-do=latest]'))
+              requireReview('其他人已更新主題。請先比對最新內容，草稿會保留。');
           }
           $('#refresh').textContent =
             '同步於 ' +
             new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
+          return true;
         } catch (e) {
           if (token !== seq) return;
           $('#refresh').textContent = '重新連線';
           if (!board && !modal.open) {
             groupMenu();
             notice(e.message);
-          } else if (force) notice(e.message);
+          } else if (detail.open && detail.querySelector('[data-do=latest]'))
+            requireReview('同步失敗，草稿已保留。請重新連線後重試。');
+          else if (force) notice(e.message);
         } finally {
           if (token === seq) syncing = false;
         }
@@ -865,7 +876,10 @@
           !confirm('小組已有這個名字。確定要繼續使用「' + data.actor.trim() + '」的身分嗎？')
         )
           return;
+        const key = form?.dataset.draft;
+        const submitted = key && sessionStorage.getItem(key);
         busy = true;
+        if (syncing) $('#refresh').textContent = '同步';
         syncing = false;
         seq++;
         try {
@@ -882,7 +896,8 @@
           }
           board = next;
           channel?.postMessage(room);
-          if (form?.dataset.draft) sessionStorage.removeItem(form.dataset.draft);
+          // The user may have continued typing while the POST was in flight.
+          if (key && sessionStorage.getItem(key) === submitted) sessionStorage.removeItem(key);
           modal.close();
           if (action === 'topics') {
             view = 'board';
@@ -900,14 +915,14 @@
             notice(next.duplicate ? '內容與最新版相同，已保留原版。' : actions[action] + '成功');
         } catch (e) {
           const stale = e.message.includes('This topic changed');
-          if (stale) {
+          if (stale && detail.open && current.id === data.topic) {
             modal.close();
-            $('#detail .alert').innerHTML =
-              '其他人已更新此主題，草稿已保留。' + btn('latest', '查看最新版本');
+            requireReview('其他人已更新此主題，草稿已保留。');
             detail.scrollTop = 0;
           } else
             notice(
               {
+                'This topic changed. Refresh, review the latest notes, and try again': '主題已更新，請重新開啟後核對草稿。',
                 'Failed to fetch': '暫時無法連線，請確認網路後再試。',
                 'Every topic must be covered and explicitly agreed before publishing':
                   '還有主題未確認，請同步後再試。',
@@ -1160,6 +1175,7 @@
         const f = e.target,
           d = values(f);
         if (f.id === 'switch') return navigate(d.code.trim().split('#').at(-1));
+        if (f.closest('#detail') && detail.querySelector('[data-do=latest]')) return;
         if (f.dataset.note) d.note = Number(f.dataset.note);
         if (f.closest('#detail') || f.dataset.api === 'rename')
           Object.assign(d, { topic: current.id, version: current.version });
@@ -1217,6 +1233,7 @@
           window.scrollTo(0, 0);
         }
         if (op === 'discard') {
+          if (detail.querySelector('[data-do=latest]')) return;
           const f = b.closest('form');
           sessionStorage.removeItem(f.dataset.draft);
           showTopic(current.id, true);
@@ -1226,10 +1243,14 @@
           if (!arg) $('#search').value = '';
           render();
         }
-        if (op === 'topic') showTopic(Number(arg));
+        if (op === 'topic') {
+          // A click immediately after manual refresh must use the refreshed topic.
+          if (manualRefresh && !(await manualRefresh)) return;
+          if (!detail.open && !modal.open && ['board', 'mine'].includes(view)) showTopic(Number(arg));
+        }
         if (op === 'latest') {
-          await sync(true);
-          if (detail.open) showTopic(current.id);
+          const topic = current;
+          if (await sync(true) && detail.open && current === topic) showTopic(topic.id);
         }
         if (op === 'rename') {
           if (!member()) return identify();
@@ -1262,7 +1283,18 @@
           : identify();
       $('#group').onclick = groupMenu;
       $('#search').oninput = renderList;
-      $('#refresh').onclick = () => sync(true);
+      let manualRefresh;
+      $('#refresh').onclick = async () => {
+        if (busy || manualRefresh) return;
+        $('#refresh').disabled = true;
+        try {
+          manualRefresh = sync(true);
+          await manualRefresh;
+        } finally {
+          manualRefresh = null;
+          $('#refresh').disabled = false;
+        }
+      };
       $('#publish').onclick = () => save('publish');
       sync();
       setInterval(() => {
