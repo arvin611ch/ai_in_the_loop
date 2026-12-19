@@ -49,6 +49,8 @@ Visible tabs check the room revision once a second. An unchanged board returns a
 
 Run these commands from the repository root. Use Node 24 for the Worker tests, including the SQLite migration and rollback cases. Earlier versions without the SQLite test adapter skip those cases.
 
+GitHub Actions (`.github/workflows/tests.yml`) runs the Python tests on Linux and Windows and the Worker tests on Node 24 for every pull request. The Worker job fails if any SQLite case is skipped. The Playwright browser flows are not part of CI.
+
 ```sh
 python3 -m unittest discover -s tests -v
 cd deployment/backend
