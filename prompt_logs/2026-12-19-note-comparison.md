@@ -27,3 +27,11 @@ OpenAI Codex (GPT-6). User feedback excerpts:
 > 我現在傳給你的這張圖片，是這個網頁在 16:9 的螢幕上面會遇到的排版問題。因為我們之前可能是在 Codex 內建的瀏覽器測，所以沒有發現它右半邊的部分沒有延伸過去
 
 The reviewer accepted the limits in #23 and requested consistent Traditional Chinese messages as a follow-up. The retained code is the diff from 7ac2784 in app/index.html, its generated Pages copy, and tests/browser-navigation.js. The UI translates errors after checking for stale edits, preserving the recovery path. Removing the width cap fixes the uneven margins seen in Edge. The navigation test reproduced the issue at 1920 pixels before the fix. The comparison CSS moved to avoid an overlap with #24. Human review of these changes is pending.
+
+## December 20 review follow-up
+
+OpenAI Codex (GPT-6). User prompt:
+
+> 我已经发讯息到群组了，然后开始你讲一下我的PR修改流程还有哪些没达标的，我们赶快来做。
+
+The retained output is the diff from 91fe5c2 in app/index.html, deployment/pages/index.html, tests/browser-recovery.js and tests/browser-navigation.js. It follows [#21](https://github.com/arvin611ch/ai_in_the_loop/pull/21#discussion_r4988076282) and [#22](https://github.com/arvin611ch/ai_in_the_loop/pull/22#discussion_r4988085343). A timed-out save may have committed, so the editor keeps the draft and requires a fresh read instead of resending it. The search uses literal matches on the original text to retain correct positions. Edge reproduced both issues before the fixes and passed the new cases afterwards. Human review and disposition are pending. These earlier comments do not establish a completed revision cycle on #25.
