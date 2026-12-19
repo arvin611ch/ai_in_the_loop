@@ -283,3 +283,27 @@ test('non-BMP characters count once', () => {
   note(s, 'Alice', { explanation: '😀'.repeat(8000) });
   assert.throws(() => note(s, 'Alice', { explanation: '😀'.repeat(8001) }));
 });
+test('room 1 is created once instead of written on every request', async () => {
+  const env = { DB: new MemoryD1() };
+  const inserts = [];
+  const prepare = env.DB.prepare.bind(env.DB);
+  env.DB.prepare = (sql) => {
+    if (sql.startsWith('INSERT')) inserts.push(sql);
+    return prepare(sql);
+  };
+  const first = await worker.fetch(req('/api/board'), env);
+  assert.equal(first.status, 200);
+  assert.equal((await first.json()).revision, 0);
+  assert.equal(inserts.length, 1);
+  assert.equal((await worker.fetch(req('/api/board'), env)).status, 200);
+  assert.equal((await worker.fetch(req('/api/board?since=0'), env)).status, 200);
+  assert.equal((await worker.fetch(req('/api/topics', { actor: 'Alice', title: 'SQL' }), env)).status, 200);
+  assert.equal(inserts.length, 1);
+});
+test('view does not change the stored member list', () => {
+  const s = ready();
+  s.members = [{ id: 1, name: 'Alice' }];
+  const members = view(s).members;
+  assert.deepEqual(members.map((m) => m.name), ['Alice', 'Bob']);
+  assert.deepEqual(s.members, [{ id: 1, name: 'Alice' }]);
+});
