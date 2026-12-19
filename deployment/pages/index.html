@@ -614,6 +614,26 @@
       #capacity:empty {
         display: none;
       }
+      #detail.comparing { width: min(1120px, 100vw); }
+      #comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      #comparison:not([hidden]) { display: grid; }
+      #comparison select { margin: 5px 0 10px; }
+      .passage {
+        max-height: 58dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      #detail:has([data-api=resolve]) .passage { max-height: 36dvh; }
+      .dissent { color: #9b392a; font-weight: 600; }
+      #detail.comparing .overview-notes { display: none; }
+      #detail.comparing [data-api=resolve] { border-top: 1px solid var(--line); padding-top: 14px; }
+      @media (max-width: 680px) {
+        #comparison { grid-template-columns: 1fr; gap: 10px; }
+        #detail .passage, #detail:has([data-api=resolve]) .passage { max-height: 26dvh; }
+      }
     </style>
   </head>
   <body>
@@ -1246,10 +1266,53 @@
  <label><input name="disputed" type="checkbox" ${n?.disputed ? 'checked' : ''}>我有不同意見</label></div>
  <button class="primary">${n ? '儲存修改' : '提交筆記'}</button></form>`;
       }
+      function compareNotes() {
+        const panel = $('#comparison');
+        const toggle = $('[data-do=compare]');
+        const opening = panel.hidden;
+        panel.hidden = !opening;
+        toggle.setAttribute('aria-expanded', String(opening));
+        toggle.textContent = opening ? '返回全部筆記' : '比較筆記';
+        detail.classList.toggle('comparing', opening);
+        const form = detail.querySelector('[data-api=resolve]');
+        if (form) {
+          if (opening) panel.after(form);
+          else detail.append(form);
+        }
+        if (!opening || panel.childElementCount) return;
+        const notes = current.notes;
+        // Start with the first contribution and a contrasting author when possible.
+        const first = notes[0];
+        const second = notes.find(n => n.author !== first.author && !!n.disputed !== !!first.disputed)
+          || notes.find(n => n.author !== first.author) || notes[1];
+        const options = notes.map((n, i) =>
+          `<option value="${i}">${i + 1} · ${esc(n.author)}${n.disputed ? '（異議）' : ''}</option>`).join('');
+        panel.innerHTML = ['甲', '乙'].map(side =>
+          `<div><label>筆記${side}<select>${options}</select></label><div class="meta"></div>
+          <div class="readable passage" tabindex="0" role="region" aria-label="筆記${side}全文"></div></div>`
+        ).join('');
+        const selectors = [...panel.querySelectorAll('select')];
+        selectors[1].value = String(notes.indexOf(second));
+        selectors.forEach((select, i) => {
+          const column = panel.children[i];
+          select.onchange = () => {
+            const n = notes[Number(select.value)];
+            for (const option of selectors[1 - i].options) option.disabled = option.value === select.value;
+            column.querySelector('.meta').innerHTML = '<small>信心' + confidence[n.confidence] + '</small>' +
+              (n.disputed ? '　<span class="dissent">提出異議</span>' : '');
+            const passage = column.querySelector('.passage');
+            passage.innerHTML = markdown(n.explanation);
+            passage.scrollTop = 0;
+          };
+          select.onchange();
+        });
+      }
       function showTopic(id, keep = false) {
         const t = board.topics.find((t) => t.id === id);
         if (!t) return;
         current = t;
+        detail.classList.remove('comparing');
+        const disagreements = t.notes.filter(n => n.disputed).length;
         const prior = detail.scrollTop;
         const eligible =
           t.owner === actor &&
@@ -1259,15 +1322,18 @@
           close +
           `<h2>${esc(t.title)}</h2>${badge(t.status)}　${btn('rename', '重新命名')}${!t.notes.length && t.creator === actor ? btn('remove', '刪除空主題', 'link danger') : ''}
  <div role="alert" class="alert"></div>
- <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${eligible ? btn('review', '整理結論') : ''}</div>
+ <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${t.notes.length >= 2 ? '<button type="button" data-do="compare" aria-expanded="false" aria-controls="comparison">比較筆記</button>' : ''}${eligible ? btn('review', '整理結論') : ''}</div>
+ <div id="comparison" hidden></div>
  <div class="callout">${esc(step(t))}${t.resolution ? `${excerpt(t.resolution, 'resolution')}<small>參考依據　${esc(t.source)}</small>` : ''}</div>
- <h3>組員筆記 · ${t.notes.length}</h3>
+ <div class="overview-notes">
+ <h3>組員筆記 · ${t.notes.length}${disagreements ? '　<span class="dissent">' + disagreements + (t.resolution ? ' 則曾提出異議' : ' 則異議待核對') + '</span>' : ''}</h3>
  ${t.notes.map((n) => `<article><b>${esc(n.author)}</b>　<small>信心${confidence[n.confidence]}${n.disputed ? ' · 有不同意見' : ''}</small>${excerpt(n.explanation, n.id)}${n.author === actor ? '<details><summary>編輯筆記</summary>' + noteForm(n) + '</details>' : ''}</article>`).join('')}
+ </div>
  ${
    member()
      ? `<section><small>未送出的內容暫存在此分頁。變更筆記、題名或負責人後，需重新確認結論。</small>${noteForm()}</section>
  <form data-api="owner"><label>負責人<select required name="owner"><option value="">選擇組員</option>${board.members.map((m) => `<option ${m.name === t.owner ? 'selected' : ''} value="${esc(m.name)}">${esc(m.name)}</option>`).join('')}</select></label><button>指派負責人</button></form>
- ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label><button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
+ ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution" placeholder="各方同意什麼？分歧在哪裡？寫下核對結果與適用條件。">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label><button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
      : ''
  }`;
         for (const f of detail.querySelectorAll('form')) {
@@ -1328,6 +1394,7 @@
         const b = e.target.closest('button[data-do]');
         if (!b) return;
         const [op, arg] = b.dataset.do.split(':');
+        if (op === 'compare') compareNotes();
         if (op === 'expand') {
           const folded = b.previousElementSibling.classList.toggle('folded');
           b.textContent = folded ? '展開全文' : '收合';
