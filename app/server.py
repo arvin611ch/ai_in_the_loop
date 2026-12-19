@@ -145,7 +145,11 @@ class Board:
             'topics': topics,
             'publications': [
                 dict(p)
-                for p in db.execute('SELECT * FROM publications WHERE room=? ORDER BY id DESC', (room,))
+                # Match the Worker: guide versions start at 1 in each room.
+                for p in db.execute(
+                    'SELECT ROW_NUMBER() OVER (ORDER BY p.id) AS id, created, publisher, guide, room '
+                    'FROM publications p WHERE room=? ORDER BY p.id DESC', (room,)
+                )
             ],
         }
 
