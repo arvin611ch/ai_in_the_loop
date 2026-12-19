@@ -70,6 +70,10 @@ After editing `app/index.html`, run `python3 deployment/sync_pages.py` from the 
 
 ## Long notes and guides
 
+In 讀書指南, expand 與第 1 版比較 on version 2 to see what changed since version 1. Each later version compares with its immediate predecessor. The two columns show the old and new Markdown sections, including sources and reviewers. Matching sections are hidden even if reordered. A blank line followed by a level-two heading inside a conclusion also starts a section. This view never changes the downloaded guides.
+
+Run `node --test tests/guide-comparison.test.mjs` to check the comparison logic.
+
 Open a topic and use the write shortcut to focus the editor. Longer text opens as a three-line preview. Expand it in place or open reading mode. The reader formats headings, list markers, quotes, bold, inline code and fenced code. Raw HTML stays text. The 8,000 character limit counts Unicode code points. A combined emoji can use several code points.
 
 Publishing the same guide again returns the current version. A changed title, conclusion, source or reviewer can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.

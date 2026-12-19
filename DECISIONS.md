@@ -189,3 +189,7 @@ The CP3 development branch needs a repeatable classroom walkthrough without carr
 The CP3 branch needs a public deployment that any team member can update. The existing Worker already targets the Workers runtime with D1, so it now runs unchanged on Cloudflare. A single Worker serves `app/index.html` as static assets and the API on the same origin. That removes the CORS allowlist and the separate Pages copy from this path. The configuration lives in `deployment/cloudflare/`. Members invited to the Cloudflare account can deploy with `npx wrangler deploy`.
 
 Alternative rejected for now: Workers Builds deploys automatically on push, but it needs the Cloudflare GitHub app installed on this repository. The 100,000 daily request limit on the free plan and the one-second polling interval still need checking before a larger trial.
+
+## 2026-12-19 — Proposed CP3 guide comparison
+
+The two-person demo asks readers to compare the second guide with the first. Show changed sections from adjacent published Markdown snapshots on demand. Matching text cancels out one occurrence at a time, so reordering leaves no changes and removing one duplicate remains visible. Stored guides have no stable topic IDs. The comparison therefore shows removed and added sections without guessing which topic was renamed. A level-two heading inside a conclusion can split a section. Team review is pending.
