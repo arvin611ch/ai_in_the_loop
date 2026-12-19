@@ -39,6 +39,8 @@ jobs:
           node-version: 24
       - name: Worker tests (SQLite migration cases must run, not skip)
         working-directory: deployment/backend
+        # Explicit bash adds pipefail, so a failing test is not hidden behind tee.
+        shell: bash
         run: |
           node --test --test-reporter=tap tests/*.test.mjs | tee "$RUNNER_TEMP/worker-tests.txt"
           grep -q '^# skipped 0$' "$RUNNER_TEMP/worker-tests.txt"
