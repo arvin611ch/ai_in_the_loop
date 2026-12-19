@@ -72,6 +72,8 @@ After editing `app/index.html`, run `python3 deployment/sync_pages.py` from the 
 
 Open a topic and use the write shortcut to focus the editor. Longer text opens as a three-line preview. Expand it in place or open reading mode. The reader formats headings, list markers, quotes, bold, inline code and fenced code. Raw HTML stays text. The 8,000 character limit counts Unicode code points. A combined emoji can use several code points.
 
+Each room supports 200 active topics and 100 guide versions. Each topic holds up to 100 notes. At the limit you can still edit notes, remove an empty topic to free a slot, or resubmit the latest guide unchanged.
+
 Publishing the same guide again returns the current version. A changed title, conclusion, source or reviewer can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
 
 ## Scope and limitations
