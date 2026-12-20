@@ -202,3 +202,16 @@ The CP3 development branch needs a repeatable classroom walkthrough without carr
 The CP3 branch needs a public deployment that any team member can update. The existing Worker already targets the Workers runtime with D1, so it now runs unchanged on Cloudflare. A single Worker serves `app/index.html` as static assets and the API on the same origin. That removes the CORS allowlist and the separate Pages copy from this path. The configuration lives in `deployment/cloudflare/`. Members invited to the Cloudflare account can deploy with `npx wrangler deploy`.
 
 Alternative rejected for now: Workers Builds deploys automatically on push, but it needs the Cloudflare GitHub app installed on this repository. The 100,000 daily request limit on the free plan and the one-second polling interval still need checking before a larger trial.
+
+## 2026-12-21 — Steward handover: 簡惟捷 → C.W. Arvin Chiang
+**Open PRs:** #24, #28, #29, #30, #31, #32, #33, #34
+**Acknowledged by incoming steward:** yes, 2026-12-21
+
+**Steward actions on 2026-12-21** (Taipei time):
+- 01:10. Version check. The live board at https://study-alignment-board.iamsean2017.workers.dev/ served a 66,387-byte page that matches no commit on `main`. It includes the guide comparison from #24 and the room export from #29.
+- 01:20. Reviewed and approved #30 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/30#pullrequestreview-6431494900)), then merged it as 5e822bd.
+- 01:21. Merged #31 as f227c15. It was approved on 2026-12-20 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/31#pullrequestreview-6430623310)).
+- #29 stays open. It is a draft, its base is a branch that #20 already merged, and the requested test is missing ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7891125222)).
+- Open after these actions: #24, #28, #29, #32, #33, #34.
+
+**AI assistance:** Claude Code ran the checks, wrote the review and the comments, and carried out the two merges on Arvin's machine at his direction. Each review and comment says so.
