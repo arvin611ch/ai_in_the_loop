@@ -60,5 +60,44 @@ async (page) => {
   if (await page.isVisible('#detail')) throw Error('Opened stale topic during refresh');
   finishRefresh();
   await page.locator('#detail').waitFor();
-  return 'Delayed draft, offline retry, resubmission and manual refresh passed';
+  await editor.fill('只修改信心程度');
+  let unlock;
+  const releaseSave = new Promise(resolve => { unlock = resolve; });
+  await page.route('**/api/notes?*', async route => {
+    const response = await route.fetch();
+    await releaseSave;
+    await route.fulfill({ response });
+  }, { times: 1 });
+  const sending = page.waitForRequest('**/api/notes?*');
+  await submit.click();
+  await sending;
+  const confidence = page.locator('[data-api=notes] select');
+  await confidence.selectOption('low');
+  unlock();
+  await page.locator('#detail article').nth(2).waitFor();
+  if (await confidence.inputValue() !== 'low') throw Error('Confidence selection lost');
+
+  // Let the server commit the note, but withhold its response beyond the client timeout.
+  let posts = 0, releaseResponse;
+  const held = new Promise(resolve => { releaseResponse = resolve; });
+  await page.route('**/api/notes?*', async route => {
+    posts++;
+    const response = await route.fetch();
+    await held;
+    await route.fulfill({ response }).catch(() => {});
+  });
+  await editor.fill('已送達但未收到回應');
+  await submit.click();
+  try {
+    await page.locator('#detail .alert').filter({ hasText: '逾時' }).waitFor({ timeout: 18000 });
+    if (!await submit.isDisabled()) throw Error('Retry enabled before sync');
+    await latest.click();
+    await latest.waitFor({ state: 'hidden' });
+    await page.locator('#detail article').nth(3).waitFor();
+    if (posts !== 1 || await submit.isDisabled() || await editor.inputValue() !== '已送達但未收到回應')
+      throw Error('Lost draft or repeated an uncertain save');
+  } finally {
+    releaseResponse();
+  }
+  return 'Delayed draft, offline retry, refresh and write timeout passed';
 }

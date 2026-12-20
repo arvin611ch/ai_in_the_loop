@@ -54,8 +54,17 @@ async (a) => {
   await send(a, 'notes');
   await a.selectOption('[name=owner]', '小安');
   await send(a, 'owner');
+  await click(a, '[data-do=compare]');
+  if (await a.locator('#comparison .passage').count() !== 2) throw Error('Missing comparison');
+  if (!await a.locator('#comparison .dissent').isVisible()) throw Error('Missing disagreement');
+  await a.locator('#comparison select').first().selectOption('2');
+  if (!(await a.locator('#comparison .passage').first().innerText()).includes('請確認回滾條件'))
+    throw Error('Wrong comparison note');
   await fill(a, 'resolution', '交易內的操作全部成功或全部失敗。');
   await fill(a, 'source', 'ACID 講義');
+  await click(a, '[data-do=compare]');
+  await click(a, '[data-do=compare]');
+  if ((await a.inputValue('[name=source]')) !== 'ACID 講義') throw Error('Lost source draft');
   await send(a, 'resolve');
   await click(a, '#detail .close');
   await send(a, 'publish');
