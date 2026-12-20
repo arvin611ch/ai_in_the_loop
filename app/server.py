@@ -37,17 +37,16 @@ def guide_text(topics):
 
     A confirmed topic can still hold notes marked as disagreeing, because the owner alone
     confirms. The guide names who flagged them, so a reader of the download can ask.
+    The line sits right under the conclusion. "Reviewed by" stays the last line of a topic.
     """
     sections = []
     for t in topics:
-        section = (
-            f"## {t['title']}\n\n{t['resolution']}\n\n"
-            f"Source: {t['source'] or '(not recorded)'}\n\nReviewed by: {t['resolver']}"
-        )
         flagged = flagged_by(t)
-        if flagged:
-            section += f"\n\nDisagreement flagged by: {', '.join(flagged)}"
-        sections.append(section)
+        sections.append(
+            f"## {t['title']}\n\n{t['resolution']}\n\n"
+            + (f"Disagreement flagged by: {', '.join(flagged)}\n\n" if flagged else '')
+            + f"Source: {t['source'] or '(not recorded)'}\n\nReviewed by: {t['resolver']}"
+        )
     return '\n\n'.join(sections)
 
 

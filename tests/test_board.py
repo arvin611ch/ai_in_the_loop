@@ -153,7 +153,8 @@ class BoardTests(unittest.TestCase):
         state = self.act('resolve', resolution='Alice confirms her own answer.', source='Slides p. 14')
         self.assertEqual(state['topics'][0]['status'], 'agreed')  # the owner alone decides
         guide = self.act('publish')['publications'][0]['guide']
-        self.assertTrue(guide.endswith('Reviewed by: Alice\n\nDisagreement flagged by: Bob, Carol'), guide)
+        self.assertEqual(guide, '## Transactions\n\nAlice confirms her own answer.\n\n'
+                                'Disagreement flagged by: Bob, Carol\n\nSource: Slides p. 14\n\nReviewed by: Alice')
 
     def test_guide_without_a_flag_has_no_disagreement_line(self):
         self.ready()
@@ -171,7 +172,8 @@ class BoardTests(unittest.TestCase):
         confirm()
         second = self.act('publish')
         self.assertNotIn('duplicate', second)
-        self.assertEqual(second['publications'][0]['guide'], first + '\n\nDisagreement flagged by: Alice')
+        self.assertEqual(second['publications'][0]['guide'],
+                         first.replace('\n\nSource:', '\n\nDisagreement flagged by: Alice\n\nSource:'))
         edit(False)  # Alice withdraws the flag, so the line goes away in the next version
         confirm()
         self.assertEqual(self.act('publish')['publications'][0]['guide'], first)

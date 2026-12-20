@@ -41,7 +41,8 @@ export function nextStep(t) {
 }
 
 // Same layout as guide_text in app/server.py. A confirmed topic can still hold notes marked as
-// disagreeing, because the owner alone confirms. The guide names who flagged them.
+// disagreeing, because the owner alone confirms. The guide names who flagged them, right under
+// the conclusion. "Reviewed by" stays the last line of a topic.
 export function flaggedBy(t) {
   return [...new Set(t.notes.filter((n) => n.disputed).map((n) => n.author))];
 }
@@ -51,8 +52,8 @@ export function guideText(topics) {
       const flagged = flaggedBy(t);
       return (
         `## ${t.title}\n\n${t.resolution}\n\n` +
-        `Source: ${t.source || '(not recorded)'}\n\nReviewed by: ${t.resolver}` +
-        (flagged.length ? `\n\nDisagreement flagged by: ${flagged.join(', ')}` : '')
+        (flagged.length ? `Disagreement flagged by: ${flagged.join(', ')}\n\n` : '') +
+        `Source: ${t.source || '(not recorded)'}\n\nReviewed by: ${t.resolver}`
       );
     })
     .join('\n\n');

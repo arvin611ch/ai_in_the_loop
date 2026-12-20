@@ -132,7 +132,11 @@ test('the guide names who flagged a disagreement, once per member', () => {
   act(s, 'resolve', { resolution: 'Alice confirms her own answer.', source: 'Slides p. 14' });
   assert.equal(view(s).topics[0].status, 'agreed');
   act(s, 'publish');
-  assert.ok(s.publications[0].guide.endsWith('Reviewed by: Alice\n\nDisagreement flagged by: Bob, Carol'));
+  assert.equal(
+    s.publications[0].guide,
+    '## SQL\n\nAlice confirms her own answer.\n\n' +
+      'Disagreement flagged by: Bob, Carol\n\nSource: Slides p. 14\n\nReviewed by: Alice',
+  );
   const plain = ready();
   act(plain, 'publish');
   assert.doesNotMatch(plain.publications[0].guide, /Disagreement/);
@@ -148,7 +152,10 @@ test('a flag added or withdrawn after publishing changes the next guide', () => 
   edit(true);
   confirm();
   assert.equal(act(s, 'publish').duplicate, undefined);
-  assert.equal(s.publications[0].guide, first + '\n\nDisagreement flagged by: Alice');
+  assert.equal(
+    s.publications[0].guide,
+    first.replace('\n\nSource:', '\n\nDisagreement flagged by: Alice\n\nSource:'),
+  );
   edit(false);
   confirm();
   act(s, 'publish');
