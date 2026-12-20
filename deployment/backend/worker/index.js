@@ -40,6 +40,24 @@ export function nextStep(t) {
   return 'owner confirms';
 }
 
+// Same layout as guide_text in app/server.py. A confirmed topic can still hold notes marked as
+// disagreeing, because the owner alone confirms. The guide names who flagged them.
+export function flaggedBy(t) {
+  return [...new Set(t.notes.filter((n) => n.disputed).map((n) => n.author))];
+}
+export function guideText(topics) {
+  return topics
+    .map((t) => {
+      const flagged = flaggedBy(t);
+      return (
+        `## ${t.title}\n\n${t.resolution}\n\n` +
+        `Source: ${t.source || '(not recorded)'}\n\nReviewed by: ${t.resolver}` +
+        (flagged.length ? `\n\nDisagreement flagged by: ${flagged.join(', ')}` : '')
+      );
+    })
+    .join('\n\n');
+}
+
 export function view(state) {
   const members = [...(state.members || [])];
   for (const t of state.topics)
@@ -52,6 +70,13 @@ export function view(state) {
     ...state,
     members,
     topics: state.topics.map((t) => ({ ...t, status: status(t), next_step: nextStep(t) })),
+    // True when publishing now would repeat the newest guide. The page reads this instead of
+    // rebuilding the guide text itself.
+    guide_current:
+      state.topics.length > 0 &&
+      state.publications.length > 0 &&
+      state.topics.every((t) => status(t) === 'agreed') &&
+      state.publications[0].guide === guideText(state.topics),
   };
 }
 
@@ -85,13 +110,7 @@ export function mutate(state, action, data) {
     if (!state.topics.length || state.topics.some((t) => status(t) !== 'agreed'))
       throw new Error('Every topic must be covered and explicitly agreed before publishing');
 
-    const guide = state.topics
-      .map(
-        (t) =>
-          `## ${t.title}\n\n${t.resolution}\n\n` +
-          `Source: ${t.source || '(not recorded)'}\n\nReviewed by: ${t.resolver}`,
-      )
-      .join('\n\n');
+    const guide = guideText(state.topics);
     if (state.publications[0]?.guide === guide) return { ...state, duplicate: true };
     if (state.publications.length >= 100) throw new Error('已達 100 版指南上限。');
     state.publications.unshift({

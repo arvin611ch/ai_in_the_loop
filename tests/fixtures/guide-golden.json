@@ -1,0 +1,58 @@
+{
+  "about": "Both backends replay these steps and must publish exactly this guide. Used by tests/test_board.py and deployment/backend/tests/board.test.mjs.",
+  "topics": [
+    {
+      "title": "LEFT JOIN and WHERE",
+      "notes": [
+        {
+          "author": "Alice",
+          "explanation": "A condition on the right table in WHERE gives the same rows as INNER JOIN.",
+          "confidence": "high",
+          "disputed": false
+        },
+        {
+          "author": "Bob",
+          "explanation": "WHERE r.id IS NULL keeps exactly the rows with no match, so it is not the same as INNER JOIN.",
+          "confidence": "high",
+          "disputed": true
+        },
+        {
+          "author": "Carol",
+          "explanation": "I ran both queries and the row counts differ.",
+          "confidence": "medium",
+          "disputed": true
+        },
+        {
+          "author": "Bob",
+          "explanation": "Second note from Bob. His name must appear once.",
+          "confidence": "low",
+          "disputed": true
+        }
+      ],
+      "owner": "Alice",
+      "resolution": "Put conditions on the right table in ON, not WHERE.",
+      "source": "Lecture 6 slides, p. 14"
+    },
+    {
+      "title": "Atomicity",
+      "notes": [
+        {
+          "author": "Alice",
+          "explanation": "All or nothing.",
+          "confidence": "high",
+          "disputed": false
+        },
+        {
+          "author": "Bob",
+          "explanation": "A failed step rolls back the whole transaction.",
+          "confidence": "high",
+          "disputed": false
+        }
+      ],
+      "owner": "Bob",
+      "resolution": "Every change in a transaction takes effect, or none does.",
+      "source": "Week 5 slides, p. 12"
+    }
+  ],
+  "guide": "## LEFT JOIN and WHERE\n\nPut conditions on the right table in ON, not WHERE.\n\nSource: Lecture 6 slides, p. 14\n\nReviewed by: Alice\n\nDisagreement flagged by: Bob, Carol\n\n## Atomicity\n\nEvery change in a transaction takes effect, or none does.\n\nSource: Week 5 slides, p. 12\n\nReviewed by: Bob"
+}

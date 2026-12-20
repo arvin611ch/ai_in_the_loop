@@ -144,6 +144,76 @@ class BoardTests(unittest.TestCase):
         topic = self.note('Bob', disputed=True)['topics'][0]
         self.assertEqual((topic['resolution'], topic['source']), ('', ''))
 
+    def test_guide_names_who_flagged_a_disagreement(self):
+        self.note()
+        self.note('Bob', disputed=True)
+        self.note('Carol', disputed=True)
+        self.note('Bob', disputed=True)  # two flagged notes by Bob, one name
+        self.act('owner', owner='Alice')
+        state = self.act('resolve', resolution='Alice confirms her own answer.', source='Slides p. 14')
+        self.assertEqual(state['topics'][0]['status'], 'agreed')  # the owner alone decides
+        guide = self.act('publish')['publications'][0]['guide']
+        self.assertTrue(guide.endswith('Reviewed by: Alice\n\nDisagreement flagged by: Bob, Carol'), guide)
+
+    def test_guide_without_a_flag_has_no_disagreement_line(self):
+        self.ready()
+        self.assertNotIn('Disagreement', self.act('publish')['publications'][0]['guide'])
+
+    def test_flag_added_or_withdrawn_after_publishing_changes_the_next_guide(self):
+        self.ready()
+        first = self.act('publish')['publications'][0]['guide']
+        note = self.board.state()['topics'][0]['notes'][0]
+        confirm = lambda: self.act('resolve', 'Bob', resolution='Checked against lecture notes: all or nothing.',
+                                   source='Week 5 slides, p. 12')
+        edit = lambda disputed: self.act('edit', note=note['id'], explanation=note['explanation'],
+                                         confidence='high', disputed=disputed)
+        edit(True)  # Alice now disagrees; Bob confirms the same words again
+        confirm()
+        second = self.act('publish')
+        self.assertNotIn('duplicate', second)
+        self.assertEqual(second['publications'][0]['guide'], first + '\n\nDisagreement flagged by: Alice')
+        edit(False)  # Alice withdraws the flag, so the line goes away in the next version
+        confirm()
+        self.assertEqual(self.act('publish')['publications'][0]['guide'], first)
+        self.assertEqual(len(self.board.state()['publications']), 3)
+
+    def test_guide_current_tells_the_page_when_publishing_would_repeat(self):
+        current = lambda: self.board.state()['guide_current']
+        self.assertFalse(current())  # nothing agreed, nothing published
+        self.ready()
+        self.assertFalse(current())  # agreed, but no guide yet
+        self.act('publish')
+        self.assertTrue(current())
+        self.assertIn('duplicate', self.act('publish'))  # the server agrees with its own flag
+        self.note('Alice', disputed=True)  # reopened
+        self.assertFalse(current())
+        self.act('resolve', 'Bob', resolution='Checked against lecture notes: all or nothing.',
+                 source='Week 5 slides, p. 12')
+        self.assertFalse(current())  # same conclusion, but the guide now names Alice
+        self.act('publish')
+        self.assertTrue(current())
+        self.board.mutate('topics', {'actor': 'Alice', 'title': 'Isolation'})
+        self.assertFalse(current())  # a new uncovered topic
+
+    def test_page_reads_guide_current_instead_of_rebuilding_the_guide(self):
+        page = (Path(__file__).resolve().parents[1] / 'app' / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('board.guide_current', page)
+        self.assertNotIn('Reviewed by', page)  # the guide layout lives in the two backends only
+
+    def test_guide_matches_the_fixture_shared_with_the_worker(self):
+        golden = json.loads((Path(__file__).parent / 'fixtures' / 'guide-golden.json').read_text(encoding='utf-8'))
+        board = Board(Path(self.temp.name) / 'golden.sqlite3')
+        for wanted in golden['topics']:
+            topic = lambda: board.state()['topics'][-1]
+            act = lambda action, actor, **extra: board.mutate(
+                action, dict(actor=actor, topic=topic()['id'], version=topic()['version'], **extra))
+            board.mutate('topics', {'actor': 'Alice', 'title': wanted['title']})
+            for n in wanted['notes']:
+                act('notes', **{**n, 'actor': n['author']})
+            act('owner', wanted['owner'], owner=wanted['owner'])
+            act('resolve', wanted['owner'], resolution=wanted['resolution'], source=wanted['source'])
+        self.assertEqual(board.mutate('publish', {'actor': 'Alice'})['publications'][0]['guide'], golden['guide'])
+
     def test_board_from_before_the_source_field_still_opens(self):
         import sqlite3
         path = Path(self.temp.name) / 'old.sqlite3'

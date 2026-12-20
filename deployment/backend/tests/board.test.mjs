@@ -3,6 +3,7 @@ import { webcrypto } from 'node:crypto';
 globalThis.crypto ??= webcrypto;
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import worker, { mutate, view } from '../worker/index.js';
 
 const fresh = () => ({ topics: [], publications: [] });
@@ -119,6 +120,85 @@ test('a stored board from before the source field still publishes', () => {
   };
   mutate(s, 'publish', { actor: 'Alice' });
   assert.match(s.publications[0].guide, /Source: \(not recorded\)/);
+});
+test('the guide names who flagged a disagreement, once per member', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'SQL' });
+  note(s);
+  note(s, 'Bob', { disputed: true });
+  note(s, 'Carol', { disputed: true });
+  note(s, 'Bob', { disputed: true });
+  act(s, 'owner', { owner: 'Alice' });
+  act(s, 'resolve', { resolution: 'Alice confirms her own answer.', source: 'Slides p. 14' });
+  assert.equal(view(s).topics[0].status, 'agreed');
+  act(s, 'publish');
+  assert.ok(s.publications[0].guide.endsWith('Reviewed by: Alice\n\nDisagreement flagged by: Bob, Carol'));
+  const plain = ready();
+  act(plain, 'publish');
+  assert.doesNotMatch(plain.publications[0].guide, /Disagreement/);
+});
+test('a flag added or withdrawn after publishing changes the next guide', () => {
+  const s = ready();
+  act(s, 'publish');
+  const first = s.publications[0].guide;
+  const confirm = () =>
+    act(s, 'resolve', { actor: 'Bob', resolution: 'Verified against lecture notes', source: 'Week 5 slides, p. 12' });
+  const edit = (disputed) =>
+    act(s, 'edit', { note: 1, explanation: 'Test notes', confidence: 'high', disputed });
+  edit(true);
+  confirm();
+  assert.equal(act(s, 'publish').duplicate, undefined);
+  assert.equal(s.publications[0].guide, first + '\n\nDisagreement flagged by: Alice');
+  edit(false);
+  confirm();
+  act(s, 'publish');
+  assert.equal(s.publications[0].guide, first);
+  assert.equal(s.publications.length, 3);
+});
+test('guide_current tells the page when publishing would repeat, and is not stored', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'Transactions' });
+  const current = () => view(s).guide_current;
+  assert.equal(current(), false);
+  note(s);
+  note(s, 'Bob');
+  act(s, 'owner', { owner: 'Bob' });
+  const confirm = () =>
+    act(s, 'resolve', { actor: 'Bob', resolution: 'Verified against lecture notes', source: 'Slides' });
+  confirm();
+  assert.equal(current(), false, 'agreed, but no guide yet');
+  act(s, 'publish');
+  assert.equal(current(), true);
+  assert.equal(act(s, 'publish').duplicate, true, 'the server agrees with its own flag');
+  note(s, 'Alice', { disputed: true });
+  assert.equal(current(), false, 'reopened');
+  confirm();
+  assert.equal(current(), false, 'same conclusion, but the guide now names Alice');
+  act(s, 'publish');
+  assert.equal(current(), true);
+  mutate(s, 'topics', { actor: 'Alice', title: 'Isolation' });
+  assert.equal(current(), false, 'a new uncovered topic');
+  assert.equal(s.guide_current, undefined, 'derived in view(), not stored');
+  // A stored value cannot override the derived one.
+  assert.equal(view({ ...s, guide_current: true }).guide_current, false);
+});
+test('the guide matches the fixture shared with the Python server', () => {
+  const golden = JSON.parse(
+    readFileSync(new URL('../../../tests/fixtures/guide-golden.json', import.meta.url), 'utf8'),
+  );
+  const s = fresh();
+  for (const wanted of golden.topics) {
+    mutate(s, 'topics', { actor: 'Alice', title: wanted.title });
+    const on = (action, actor, extra) => {
+      const t = s.topics.at(-1);
+      mutate(s, action, { actor, topic: t.id, version: t.version, ...extra });
+    };
+    for (const n of wanted.notes) on('notes', n.author, n);
+    on('owner', wanted.owner, { owner: wanted.owner });
+    on('resolve', wanted.owner, { resolution: wanted.resolution, source: wanted.source });
+  }
+  mutate(s, 'publish', { actor: 'Alice' });
+  assert.equal(s.publications[0].guide, golden.guide);
 });
 class MemoryD1 {
   row = null;
