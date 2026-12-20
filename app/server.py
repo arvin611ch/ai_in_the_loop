@@ -50,6 +50,17 @@ def guide_text(topics):
     return '\n\n'.join(sections)
 
 
+def guide_evidence(topics):
+    return [
+        {'title': t['title'], 'notes': [
+            dict(author=n['author'], explanation=n['explanation'],
+                 confidence=n['confidence'], disputed=bool(n['disputed']))
+            for n in t['notes']
+        ]}
+        for t in topics
+    ]
+
+
 class Board:
     def __init__(self, path):
         self.path = str(path)
@@ -90,6 +101,7 @@ class Board:
                 ('topics', 'creator', "TEXT NOT NULL DEFAULT ''"),
                 ('topics', 'hidden', 'INTEGER NOT NULL DEFAULT 0'),
                 ('publications', 'room', 'INTEGER NOT NULL DEFAULT 1'),
+                ('publications', 'evidence', 'TEXT'),
             ]:
                 if column not in {c['name'] for c in db.execute(f'PRAGMA table_info({table})')}:
                     db.execute(f'ALTER TABLE {table} ADD COLUMN {column} {definition}')
@@ -152,10 +164,10 @@ class Board:
             topic['next_step'] = next_step(topic)
             topics.append(topic)
         publications = [
-            dict(p)
+            dict(p, evidence=json.loads(p['evidence']) if p['evidence'] else None)
             # Match the Worker: guide versions start at 1 in each room.
             for p in db.execute(
-                'SELECT ROW_NUMBER() OVER (ORDER BY p.id) AS id, created, publisher, guide, room '
+                'SELECT ROW_NUMBER() OVER (ORDER BY p.id) AS id, created, publisher, guide, room, evidence '
                 'FROM publications p WHERE room=? ORDER BY p.id DESC', (room,)
             )
         ]
@@ -182,6 +194,7 @@ class Board:
                 and publications
                 and all(t['status'] == 'agreed' for t in topics)
                 and publications[0]['guide'] == guide_text(topics)
+                and publications[0]['evidence'] == guide_evidence(topics)
             ),
         }
 
@@ -223,12 +236,13 @@ class Board:
                     raise ValueError('Every topic must be covered and explicitly agreed before publishing')
                 guide = guide_text(topics)
                 history = state['publications']
-                if history and history[0]['guide'] == guide:
+                if state['guide_current']:
                     return {**state, 'duplicate': True}
                 if len(history) >= 100:
                     raise ValueError('已達 100 版指南上限。')
                 db.execute(
-                    'INSERT INTO publications(publisher,guide,room) VALUES (?,?,?)', (actor, guide, room)
+                    'INSERT INTO publications(publisher,guide,room,evidence) VALUES (?,?,?,?)',
+                    (actor, guide, room, json.dumps(guide_evidence(topics), ensure_ascii=False))
                 )
             elif action in ('notes', 'owner', 'resolve', 'rename', 'remove', 'edit'):
                 if type(data.get('topic')) is not int:

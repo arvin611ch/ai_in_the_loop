@@ -209,3 +209,7 @@ Alternative rejected for now: Workers Builds deploys automatically on push, but 
 **Alternatives rejected:** Blocking confirmation while any note is flagged. That turns review into a unanimous vote, which the README says it is not, and one member could hold a topic open. Printing the objecting notes in full. A note can be 8,000 characters, and a name is enough for the reader to ask. Clearing the flags on confirmation. That would erase the only record of who objected.
 **Limits:** The line reflects the checkbox. A member who was overruled without ticking it is not named. A flag stays until its writer edits the note, and that edit reopens the topic for the owner.
 **Led by:** 江晟維 (arvin611ch). The finding is from his Week 15 lab. Claude Code chose this fix and wrote it when he asked it to complete his CP3 work. PR: arvin/guide-open-objections.
+
+## 2026-12-21 — Keep the notes behind a published conclusion (pending team review)
+
+Jackson8787 requested that readers be able to revisit the reasoning behind each guide without changing the four-step demo. The proposed guide keeps the conclusion visible and lets readers expand notes or just the flagged ones. The publication stores a copy so later edits cannot change an older version. Earlier publications lack that history, so the reader says so. This uses more storage and keeps past text accessible to room members. A live lookup would be cheaper but could show the wrong reasoning for an old conclusion. This builds on #33 and preserves its Markdown summary.

@@ -82,6 +82,8 @@ Publishing the same guide again returns the current version. A changed title, co
 
 Use nicknames and non-sensitive examples in trusted groups. Anyone with the link can read and contribute. Member IDs distinguish records, but participants choose their own names and can reuse a name. The development server is for local use. Humans flag disagreements and verify sources. The topic owner alone confirms a conclusion, so a confirmed topic can still hold notes marked as disagreeing. The published guide names those members in a `Disagreement flagged by:` line under the topic's conclusion. A member who objected without ticking the box is not named. Two different contributor names and a contributing owner are required for confirmation.
 
+In a published guide, expand a topic's notes or flagged disagreements to see what people wrote at publication time. Editing a note later does not erase it from older versions. The Markdown download stays concise. Anyone with room access can read the saved notes. Older guides without a snapshot say so. Each new version uses more of the room's storage allowance.
+
 The activity view exports the latest 1,000 successful actions per room as JSON, newest first. Each record includes a UTC timestamp, nickname, action, topic ID and title where applicable, and a disagreement flag for note submissions and edits. Use a separate room per trial. Record baseline time, facilitator interventions and clarification questions separately. Board actions alone cannot establish whether the tool improved outcomes.
 
 ## Project documents

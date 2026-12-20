@@ -59,6 +59,20 @@ export function guideText(topics) {
     .join('\n\n');
 }
 
+function guideEvidence(topics) {
+  // Copy only published fields. Later note edits mutate the originals in place.
+  return topics.map(({ title, notes }) => ({
+    title,
+    notes: notes.map(({ author, explanation, confidence, disputed }) => ({
+      author, explanation, confidence, disputed: Boolean(disputed),
+    })),
+  }));
+}
+
+function matchesGuide(last, guide, evidence) {
+  return last?.guide === guide && JSON.stringify(last.evidence) === JSON.stringify(evidence);
+}
+
 export function view(state) {
   const members = [...(state.members || [])];
   for (const t of state.topics)
@@ -77,7 +91,7 @@ export function view(state) {
       state.topics.length > 0 &&
       state.publications.length > 0 &&
       state.topics.every((t) => status(t) === 'agreed') &&
-      state.publications[0].guide === guideText(state.topics),
+      matchesGuide(state.publications[0], guideText(state.topics), guideEvidence(state.topics)),
   };
 }
 
@@ -112,13 +126,16 @@ export function mutate(state, action, data) {
       throw new Error('Every topic must be covered and explicitly agreed before publishing');
 
     const guide = guideText(state.topics);
-    if (state.publications[0]?.guide === guide) return { ...state, duplicate: true };
+    const evidence = guideEvidence(state.topics);
+    if (matchesGuide(state.publications[0], guide, evidence))
+      return { ...state, duplicate: true };
     if (state.publications.length >= 100) throw new Error('已達 100 版指南上限。');
     state.publications.unshift({
       id: Math.max(0, ...state.publications.map((p) => p.id)) + 1,
       created: new Date().toISOString().replace('T', ' ').slice(0, 19),
       publisher: actor,
       guide,
+      evidence,
     });
   } else if (['notes', 'edit', 'rename', 'remove', 'owner', 'resolve'].includes(action)) {
     const topic = state.topics.find((t) => t.id === data.topic);

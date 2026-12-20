@@ -394,3 +394,25 @@ test('view does not change the stored member list', () => {
   assert.deepEqual(members.map((m) => m.name), ['Alice', 'Bob']);
   assert.deepEqual(s.members, [{ id: 1, name: 'Alice' }]);
 });
+
+test('a publication freezes notes and disputes even when the summary stays identical', () => {
+  const s = ready();
+  const { resolution, source } = s.topics[0];
+  act(s, 'publish');
+  const first = s.publications[0];
+  act(s, 'edit', { note: 1, explanation: 'Changed', confidence: 'low', disputed: false });
+  act(s, 'resolve', { actor: 'Bob', resolution, source });
+  assert.equal(view(s).guide_current, false);
+  act(s, 'publish');
+  assert.equal(s.publications.length, 2);
+  assert.equal(first.guide, s.publications[0].guide);
+  assert.deepEqual(first.evidence[0].notes[0], {
+    author: 'Alice', explanation: 'Test notes', confidence: 'high', disputed: false,
+  });
+  assert.equal(s.publications[0].evidence[0].notes[0].explanation, 'Changed');
+  assert.equal(act(s, 'publish').duplicate, true);
+  delete s.publications[0].evidence;
+  act(s, 'publish');
+  assert.equal(s.publications.length, 3);
+  assert.equal(s.publications[1].evidence, undefined);
+});

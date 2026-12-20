@@ -420,6 +420,15 @@
         font-size: 20px;
         margin: 18px 0 6px;
       }
+      .evidence {
+        white-space: normal;
+        border-top: 1px solid #ccd7df;
+        margin-top: 20px;
+        padding-top: 12px;
+        overflow-wrap: anywhere;
+      }
+      .evidence summary { padding: 10px 0; cursor: pointer; }
+      .evidence article div { white-space: pre-wrap; }
       .guide {
         max-width: 72ch;
         line-height: 1.9;
@@ -782,6 +791,39 @@
         if (box.id === 'toast') timer = setTimeout(() => (box.textContent = ''), 4500);
         else box.scrollIntoView({ block: 'nearest' });
       }
+      function readGuide(publication) {
+        const summary = markdown(publication.guide);
+        if (!publication.evidence)
+          return summary + '<p><small>此舊版未保存當時的筆記與分歧。</small></p>';
+
+        // Never infer a historical discussion from the current board.
+        return summary + publication.evidence.map(({ title, notes }, i) => {
+          const count = notes.filter(n => n.disputed).length;
+          return `<section class="evidence"><h3>${esc(title)}</h3>
+            <details data-evidence="${i}"><summary>查看原始筆記（${notes.length} 則）</summary></details>
+            ${count ? `<details data-evidence="${i}" data-disputes><summary>查看意見分歧（${count} 則）</summary></details>`
+              : '<small>發布時沒有標記異議的筆記。</small>'}</section>`;
+        }).join('');
+      }
+
+      function showEvidence(details) {
+        if (details.querySelector('article')) return;
+        const id = Number(details.closest('[data-guide]').dataset.guide);
+        const topic = board.publications.find(p => p.id === id)?.evidence?.[details.dataset.evidence];
+        if (!topic) return;
+        for (const n of topic.notes) {
+          if (details.hasAttribute('data-disputes') && !n.disputed) continue;
+          const item = document.createElement('article');
+          const meta = document.createElement('strong');
+          meta.textContent = n.author + ' · 信心' + confidence[n.confidence] +
+            (n.disputed ? ' · 曾提出異議' : '');
+          const body = document.createElement('div');
+          body.textContent = n.explanation;
+          item.append(meta, body);
+          details.append(item);
+        }
+      }
+
       // Keep untrusted Markdown inert. Only these fixed formatting tags are emitted.
       function markdown(text) {
         const inline = (line) =>
@@ -1160,7 +1202,7 @@
             board.publications
               .map(
                 (p) =>
-                  `<article><div class="row between"><h2>第 ${p.id} 版</h2>${btn('download:' + p.id, '下載 Markdown', '')}</div><small>${timestamp(p.created)}　${esc(p.publisher)} 發布</small><details data-guide="${p.id}" ${p === board.publications[0] ? 'open' : ''}><summary>閱讀指南</summary><div class="guide readable">${p === board.publications[0] ? markdown(p.guide) : ''}</div></details></article>`,
+                  `<article><div class="row between"><h2>第 ${p.id} 版</h2>${btn('download:' + p.id, '下載 Markdown', '')}</div><small>${timestamp(p.created)}　${esc(p.publisher)} 發布</small><details data-guide="${p.id}" ${p === board.publications[0] ? 'open' : ''}><summary>閱讀指南</summary><div class="guide readable">${p === board.publications[0] ? readGuide(p) : ''}</div></details></article>`,
               )
               .join('') || '<p class="empty">確認所有主題後，就能從讀書看板發布第一版指南。</p>';
         else renderList();
@@ -1528,10 +1570,11 @@
         'toggle',
         (e) => {
           const details = e.target;
+          if (details.open && details.hasAttribute('data-evidence')) return showEvidence(details);
           if (!details.open || !details.dataset.guide) return;
           const body = details.querySelector('.guide');
           const publication = board.publications.find((p) => p.id === Number(details.dataset.guide));
-          if (publication && !body.hasChildNodes()) body.innerHTML = markdown(publication.guide);
+          if (publication && !body.hasChildNodes()) body.innerHTML = readGuide(publication);
         },
         true,
       );
