@@ -74,6 +74,19 @@ The external review found a Windows locale crash and supplied PR #12 against thi
 
 The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally for E3 instead of keeping a stale committed artifact. Python now rejects boolean and other non-integer topic IDs before binding SQLite, with a regression test covering all three topic-edit actions. Frontend generation remains a nonblocking follow-up. These are implementation changes, not a human steward approval.
 
+## 2026-12-20 — Second steward rotation for the CP3 deadline
+
+簡惟捷 proposed the shorter rotation in LINE and reported the team's agreement on December 20. The November 29 schedule put three second turns after the December 24 deadline. The four daily shifts below replace only the second round. The order and alternate reviewers stay the same. Dates use Taipei time (UTC+8).
+
+| Date | Code steward | Alternate for the steward's own PRs |
+|---|---|---|
+| 2026-12-21 | C.W. Arvin Chiang (`arvin611ch`) | 蕭群恩 |
+| 2026-12-22 | 蕭群恩 (`xiao-0001`) | 王祥麟 |
+| 2026-12-23 | 王祥麟 (`Sean-Fang178`) | 簡惟捷 |
+| 2026-12-24 | 簡惟捷 (`Jackson8787`) | C.W. Arvin Chiang |
+
+At each change of shift, the outgoing steward lists open PRs in LINE. The incoming steward acknowledges the handover and uses the November 29 template in this log to record the date, both stewards, open PRs and acknowledgment. Link actual reviews, merge decisions or version checks as they happen. The table records assignments only.
+
 ## 2026-11-29 — Code steward rotation (proposal, needs team approval on this PR)
 **What:** The code steward rotates weekly. Each steward is responsible for the 24-hour review fallback and for the final merge call under `AI_USAGE_GUIDELINES.md` §3.
 

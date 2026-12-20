@@ -1,6 +1,6 @@
 # Study Alignment Board — Group 15
 
-The [CP2 deployment](https://xiaoce.me/study-board/) may run an older build. Run this branch locally to try the CP3 changes.
+Try the [live study board on Cloudflare](https://study-alignment-board.iamsean2017.workers.dev/). For a classroom rehearsal, create a new study group and share its invite link with your partner.
 
 A shared study board for making topic coverage, confidence, disagreement and ownership visible. No in-product AI, API keys, third-party Python packages or build step.
 
