@@ -1,153 +1,1588 @@
 <!doctype html>
 <html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>讀書看板 · Study Alignment Board</title>
-<meta name="description" content="小組共用的讀書筆記、分歧討論與已確認結論。">
-<link rel="canonical" href="https://xiaoce.me/study-board/">
-<style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;color:#25282e;background:#fff;font-size:16px;line-height:1.6;--ink:#25282e;--muted:#686d76;--line:#e4e6e9;--accent:#304a72}
-*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button,a,input,textarea,select,summary{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;color:#858992;background:#f3f4f5;border-color:#e4e6e9}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}input:focus,textarea:focus,select:focus{outline:2px solid #c1cce0;outline-offset:1px;border-color:var(--accent)}a{color:inherit;text-underline-offset:4px}.skip{position:absolute;left:20px;top:-100px;background:white;padding:10px;z-index:10}.skip:focus{top:10px}
-.topbar{border-bottom:1px solid var(--line)}.topbar-inner{max-width:1240px;margin:auto;min-height:74px;padding:14px 36px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{font-weight:600;text-decoration:none;letter-spacing:-.03em}.brand span{font-weight:400;color:var(--muted);margin-left:12px;font-size:14px;letter-spacing:0}.identity{display:flex;align-items:center;gap:12px}.identity label{font-size:14px;color:var(--muted);white-space:nowrap}.identity input{width:148px;padding:7px 10px}.layout{max-width:1240px;padding:44px 36px 60px;margin:auto;display:grid;grid-template-columns:176px minmax(0,1fr);gap:56px}.sidebar{padding-top:5px}.sidebar-inner{position:sticky;top:28px}.group{margin:0 0 28px;font-size:14px;color:var(--muted)}.group strong{color:var(--ink);font-size:16px;font-weight:600;display:block;margin-bottom:2px}.sidebar nav{display:grid;gap:6px;margin-bottom:36px}.sidebar nav a{font-size:14px;text-decoration:none;padding:8px 0;color:var(--muted)}.sidebar nav a:first-child{color:var(--ink);font-weight:600}.side-label{font-size:14px;color:var(--muted);margin:0 0 8px}#progress-label{font-size:14px;margin:8px 0 0}progress{appearance:none;width:100%;height:3px;border:0;display:block;background:#eceef1}progress::-webkit-progress-bar{background:#eceef1}progress::-webkit-progress-value{background:var(--accent)}progress::-moz-progress-bar{background:var(--accent)}.sidebar-note{font-size:14px;color:var(--muted);line-height:1.8;border-top:1px solid var(--line);padding-top:20px;margin-top:30px}
-main{min-width:0}.page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 0 36px}.eyebrow{font-size:14px;color:var(--muted);margin:0 0 8px}h1{font-family:"Iowan Old Style","Songti TC","Noto Serif TC",serif;font-weight:600;font-size:38px;letter-spacing:.03em;line-height:1.3;margin:0}h2{font-size:19px;font-weight:600;margin:0}h3{font-size:16px;font-weight:600;margin:0}.sync{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;white-space:nowrap}.text-button{padding:0;background:none!important;border:0!important;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:4px}.notice{border-left:2px solid var(--accent);padding:9px 12px;background:#f5f7fa;margin-bottom:24px;font-size:14px}.notice:empty{display:none}.notice.error{border-color:#a23f32;color:#8a3329;background:#fff7f5}
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}.muted{color:var(--muted);font-size:14px}#counts{margin:0}.add-form{display:flex;align-items:flex-end;gap:10px;margin-bottom:24px}.add-form label{flex:1;min-width:0}.add-form input{width:100%}label{display:block;font-size:14px}input,textarea,select{border:1px solid #cfd3d9;border-radius:3px;background:#fff;color:var(--ink);padding:9px 11px;max-width:100%;font-size:16px}input::placeholder,textarea::placeholder{color:#90959e}label>input:not([type=checkbox]),label>textarea{display:block;margin-top:6px}textarea{width:100%;min-height:116px;resize:vertical;line-height:1.7}button{border:1px solid #cbd0d8;border-radius:3px;background:white;color:var(--ink);padding:9px 15px;font-size:14px;font-weight:500;line-height:1.7}button:hover:not(:disabled){background:#f1f3f6;border-color:#aeb6c2}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover:not(:disabled){background:#243b5e;border-color:#243b5e}select{appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23686d76' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}.filters{display:flex;gap:24px;border-bottom:1px solid #bfc5ce;margin-bottom:0;overflow-x:auto}.filter{border:0;border-radius:0;background:none;white-space:nowrap;padding:0 0 12px;color:var(--muted);position:relative}.filter:hover:not(:disabled){background:none;border:0;color:var(--ink)}.filter[aria-pressed=true]{color:var(--ink);font-weight:600}.filter[aria-pressed=true]:after{content:"";height:2px;background:var(--accent);position:absolute;bottom:0;left:0;right:0}.filter span{font-size:14px;font-weight:400;margin-left:7px;color:var(--muted)}
-.column-labels,.topic-summary{display:grid;grid-template-columns:minmax(0,1fr) 110px 120px;gap:20px}.column-labels{font-size:14px;color:var(--muted);padding:12px 0;border-bottom:1px solid var(--line)}.topic{border-bottom:1px solid var(--line)}.topic-summary{padding:20px 0;cursor:pointer;list-style:none;align-items:center}.topic-summary::-webkit-details-marker{display:none}.topic-summary::marker{content:""}.topic-summary:hover .topic-title{color:var(--accent)}.topic-title{display:flex;align-items:flex-start;gap:12px;min-width:0}.chevron{width:7px;height:7px;flex:0 0 7px;border-right:1px solid #7b818b;border-bottom:1px solid #7b818b;transform:rotate(-45deg);margin:9px 2px 0 1px}.topic[open]>.topic-summary .chevron{transform:rotate(45deg);margin-top:6px}.topic-title h3{overflow-wrap:anywhere;line-height:1.5}.topic-subtitle{font-size:14px;color:var(--muted);display:block;margin-top:4px}.status{font-size:14px;color:#686d76}.status.agreed{color:#32634a}.status.disputed{color:#a23f32}.status.low-confidence{color:#876329}.owner-name{font-size:14px;overflow-wrap:anywhere}.unassigned{color:#90959e}.topic-content{padding:0 0 28px 22px}.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px;margin:4px 0 24px}.note{border-top:1px solid var(--line);padding-top:14px;min-width:0}.note-meta{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}.note-author{font-size:14px;font-weight:600}.note-meta .muted{font-size:14px}.note-body,.resolution-body{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;line-height:1.85;margin:0}.resolution{border-left:2px solid #64806c;padding-left:16px;margin:24px 0}.resolution h4{margin:0 0 8px;font-size:14px;font-weight:600;color:#32634a}.resolution .muted{margin:10px 0 0}.compose{border-top:1px solid var(--line);padding-top:16px}.compose>summary{font-size:14px;color:var(--accent);cursor:pointer;list-style:none;width:fit-content}.compose>summary::-webkit-details-marker{display:none}.compose>summary:before{content:"+";display:inline-block;width:19px}.compose[open]>summary:before{content:"−"}.columns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;margin-top:24px}.columns h4{font-size:14px;margin:0 0 16px;font-weight:600}.columns form>label{margin-bottom:16px}.field-row{display:flex;align-items:center;gap:12px}.field-row select{margin-left:10px}.checkbox{display:flex;align-items:flex-start;gap:8px}.checkbox input{margin:5px 0 0;width:15px;height:15px;accent-color:var(--accent)}.form-help{font-size:14px;color:var(--muted);line-height:1.7;margin:12px 0 16px}.review-column{border-left:1px solid var(--line);padding-left:32px}.owner-form{display:flex;align-items:flex-end;gap:8px;margin-bottom:24px}.owner-form label{flex:1;min-width:0}.owner-form input{width:100%}.owner-form button{white-space:nowrap}.empty{padding:32px 0;color:var(--muted);font-size:14px}
-.guide-section{margin-top:52px;scroll-margin-top:24px}.guide-intro{max-width:580px;margin:0 0 24px}.publication{border-top:1px solid var(--line);padding:18px 0}.publication-heading{display:flex;justify-content:space-between;align-items:center;gap:20px}.publication-heading .muted{display:block;margin-top:4px}.guide-content{margin-top:14px}.guide-content summary{font-size:14px;color:var(--accent);cursor:pointer;width:fit-content}.guide-content pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.85;padding:20px 0;margin:0}.footer{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:var(--muted);font-size:14px}.footer p{margin:0}.loading{padding:28px 0;color:var(--muted)}
-.next-step{font-size:14px;margin:16px 0;padding:8px 12px;background:#f5f7fa;border-left:2px solid var(--accent)}.blockers{margin:-12px 0 24px;padding-left:20px;font-size:14px;max-width:580px}.blockers li{margin:4px 0}.blockers .muted{margin-left:6px}
-@media(min-width:900px){.topic-summary .owner-name{padding-left:0}}
-@media(max-width:900px){.layout{grid-template-columns:140px minmax(0,1fr);gap:32px;padding:32px 24px}.topbar-inner{padding:14px 24px}.column-labels,.topic-summary{grid-template-columns:minmax(0,1fr) 90px 82px;gap:12px}.columns{grid-template-columns:1fr;gap:24px}.review-column{border-left:0;border-top:1px solid var(--line);padding:24px 0 0}.brand span{display:none}}
-@media(max-width:650px){.topbar-inner{padding:12px 20px;min-height:66px;gap:12px}.brand{font-size:14px}.identity{gap:8px}.identity label{font-size:14px}.identity input{width:106px;padding:6px 8px}.layout{display:block;padding:28px 20px 40px}.sidebar{display:none}.page-heading{margin-bottom:28px;align-items:flex-start;gap:12px}h1{font-size:32px}.eyebrow{font-size:14px}.sync{display:block;text-align:right;font-size:14px;padding-top:2px}.sync time{display:block;margin-bottom:5px}.section-heading{align-items:baseline}h2{font-size:18px}.add-form{gap:8px}.add-form button{padding:10px 12px}.column-labels{display:none}.topic-summary{grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;padding:18px 0}.topic-summary .owner-name{grid-column:1 / -1;padding-left:22px;margin-top:-2px}.topic-summary .owner-name:before{content:"負責人："}.topic-content{padding-left:0}.notes{gap:20px}.filters{gap:22px}.guide-section{margin-top:40px}.publication-heading{align-items:flex-start;gap:12px}.publication-heading button{padding:7px 10px;white-space:nowrap}.owner-form{gap:8px}#counts{font-size:14px}.guide-intro{font-size:14px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
-<a class="skip" href="#main">跳到看板內容</a>
-<header class="topbar">
-  <div class="topbar-inner">
-    <a class="brand" href="#main">Study Alignment Board<span>小組共用筆記</span></a>
-    <div class="identity"><label for="actor">你的名字</label><input id="actor" maxlength="80" placeholder="填入名字" autocomplete="nickname"></div>
-  </div>
-</header>
-<div class="layout">
-  <aside class="sidebar" aria-label="看板導覽">
-    <div class="sidebar-inner">
-      <p class="group"><strong>Group 15</strong>CSIC30216</p>
-      <nav><a href="#topics-section">主題筆記</a><a href="#guide-section">已發布指南</a></nav>
-      <p class="side-label">整理進度</p>
-      <progress id="progress" value="0" max="1" aria-label="已確認主題比例"></progress>
-      <p id="progress-label">等待載入</p>
-      <p class="sidebar-note">共用示範看板<br>所有訪客看到同一份筆記。</p>
-    </div>
-  </aside>
-  <main id="main">
-    <div class="page-heading">
-      <div><p class="eyebrow">小組筆記 / Group 15</p><h1>讀書看板</h1></div>
-      <div class="sync"><time id="synced">連線中</time><button id="refresh" class="text-button">重新整理</button></div>
-    </div>
-    <div id="message" class="notice" role="status" aria-live="polite"></div>
-    <section id="topics-section" aria-labelledby="topics-heading">
-      <div class="section-heading"><h2 id="topics-heading">考試主題</h2><p id="counts" class="muted">載入中</p></div>
-      <form id="add" class="add-form">
-        <label>新增主題<input name="title" required maxlength="200" placeholder="例如：交易與並行控制"></label>
-        <button class="primary">新增</button>
-      </form>
-      <div id="filters" class="filters" role="group" aria-label="篩選主題">
-        <button class="filter" data-filter="all" aria-pressed="true">全部<span></span></button>
-        <button class="filter" data-filter="pending" aria-pressed="false">待處理<span></span></button>
-        <button class="filter" data-filter="disputed" aria-pressed="false">有分歧<span></span></button>
-        <button class="filter" data-filter="agreed" aria-pressed="false">已確認<span></span></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>讀書看板 · Study Alignment Board</title>
+    <link rel="icon" href="data:," />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --ink: #172b40;
+        --muted: #566b7e;
+        --line: #dce4ea;
+        --sea: #086e66;
+        --fog: #f2f6f8;
+        --ice: #def4ee;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font:
+          15px/1.6 'Avenir Next',
+          'PingFang TC',
+          sans-serif;
+        overflow-wrap: anywhere;
+      }
+      button,
+      input,
+      textarea,
+      select {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+        padding: 9px 13px;
+        border: 1px solid #c9d5dd;
+        border-radius: 7px;
+        background: white;
+      }
+      button {
+        font-weight: 600;
+        cursor: pointer;
+        line-height: 1.45;
+      }
+      button:hover {
+        background: var(--fog);
+      }
+      button:disabled {
+        cursor: default;
+        opacity: 0.48;
+      }
+      :focus-visible {
+        outline: 3px solid #30b5a9;
+        outline-offset: 2px;
+      }
+      .primary {
+        background: var(--sea);
+        color: white;
+        border-color: var(--sea);
+      }
+      .primary:hover {
+        background: #04594f;
+      }
+      .link {
+        border: none;
+        padding: 5px;
+        background: none;
+        color: var(--sea);
+      }
+      .danger,
+      #error {
+        color: #9c382b;
+      }
+      svg {
+        vertical-align: -4px;
+        margin-right: 8px;
+        flex: none;
+      }
+      aside {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: 228px;
+        display: flex;
+        flex-direction: column;
+        background: #142f43;
+        color: #edf7fb;
+        padding: 29px 16px;
+        overflow: auto;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        margin: 0 9px 32px;
+      }
+      .brand svg {
+        color: #7ce0cb;
+      }
+      aside button {
+        display: flex;
+        align-items: center;
+        background: none;
+        border: 0;
+        color: inherit;
+        text-align: left;
+        padding: 12px;
+        width: 100%;
+        margin: 3px 0;
+        font-weight: 500;
+      }
+      aside button:hover,
+      aside button.active {
+        background: #25485d;
+        color: #96f1dc;
+      }
+      #group {
+        border-block: 1px solid #395369;
+        border-radius: 0;
+        margin-bottom: 21px;
+        justify-content: space-between;
+      }
+      #identity {
+        margin-top: auto;
+        padding-top: 30px;
+      }
+      #identity small,
+      aside small {
+        color: #bed1dd;
+      }
+      .avatar {
+        display: inline-grid;
+        place-items: center;
+        min-width: 32px;
+        height: 32px;
+        background: var(--ice);
+        color: var(--sea);
+        border-radius: 50%;
+        font-weight: 600;
+        margin-right: 10px;
+      }
+      main {
+        margin-left: 228px;
+        padding: 32px clamp(24px, 5vw, 84px) 80px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .between {
+        justify-content: space-between;
+      }
+      .grow {
+        flex: 1;
+        min-width: 100px;
+      }
+      small,
+      .muted,
+      time {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: 32px;
+        letter-spacing: 0.02em;
+        line-height: 1.4;
+      }
+      h2 {
+        font-size: 21px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      header {
+        margin-bottom: 28px;
+      }
+      header p {
+        margin: 6px 0;
+      }
+      #overview {
+        padding: 19px 23px;
+        background: var(--fog);
+        border-radius: 12px;
+        margin-bottom: 26px;
+      }
+      #meter {
+        display: flex;
+        gap: 4px;
+        margin: 15px 0 10px;
+        height: 10px;
+      }
+      #meter span {
+        border-radius: 3px;
+        min-width: 0;
+      }
+      #meter:empty {
+        background: #dae3e9;
+      }
+      #legend {
+        gap: 4px 18px;
+      }
+      #legend button {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+        padding: 3px 0;
+      }
+      .dot {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        margin-right: 7px;
+        background: var(--tone);
+      }
+      [hidden] { display: none !important; }
+      #filters {
+        display: flex;
+        overflow: auto;
+        gap: 20px;
+      }
+      #filters button {
+        flex: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        border-radius: 0;
+        background: none;
+        padding: 12px 1px;
+        color: var(--muted);
+      }
+      #filters [aria-pressed='true'] {
+        border-color: var(--sea);
+        color: var(--sea);
+      }
+      #toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        padding: 8px 0 0;
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      #toolbar > .row { gap: 4px 16px; }
+      .query { display: flex; flex: 1; max-width: 420px; min-width: min(100%, 280px); }
+      #scope { width: auto; border-radius: 7px 0 0 7px; background: var(--fog); padding: 7px; font-size: 14px; }
+      #search { flex: 1; min-width: 0; border-radius: 0 7px 7px 0; border-left: none; }
+      .pager { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+      .pager select, .pager button { width: auto; padding: 5px 8px; font-size: 14px; min-height: 36px; }
+      .pager:empty, #summary:empty { display: none; }
+      #results { padding: 5px 0; }
+      #pageEnd { justify-content: center; margin: 15px 0; }
+      .match { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; font-size: 14px; }
+      mark { background: #ffecab; color: var(--ink); }
+      .grid { scroll-margin-top: 172px; }
+      #search {
+        padding: 7px 12px;
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 110px 125px 18px;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        text-align: left;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        padding: 20px 10px;
+      }
+      .grid strong {
+        display: block;
+        font-size: 17px;
+        margin-bottom: 5px;
+      }
+      .grid small {
+        font-weight: 400;
+      }
+      .labels {
+        padding: 11px 10px;
+        background: var(--fog);
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .status {
+        font-size: 13px;
+      }
+      .grid svg {
+        margin: 0;
+      }
+      .empty {
+        padding: 35px 0;
+        color: var(--muted);
+      }
+      section,
+      article {
+        padding: 19px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      article p,
+      .prose {
+        white-space: pre-wrap;
+        margin-top: 10px;
+      }
+      dialog {
+        color: inherit;
+        border: none;
+        padding: 26px 30px;
+        width: min(480px, 95vw);
+        max-height: 95dvh;
+        border-radius: 12px;
+      }
+      dialog::backdrop {
+        background: #0a233a66;
+      }
+      #detail {
+        margin: 0 0 0 auto;
+        width: min(610px, 100vw);
+        max-width: 100%;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        overscroll-behavior: contain;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      .close {
+        position: sticky;
+        top: 0;
+        float: right;
+        padding: 3px 11px;
+        font-size: 20px;
+        margin-left: 12px;
+        z-index: 2;
+      }
+      form {
+        display: grid;
+        gap: 13px;
+        margin: 15px 0;
+      }
+      label {
+        display: grid;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      label input,
+      textarea,
+      label select {
+        width: 100%;
+        font-weight: 400;
+        font-size: 16px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 104px;
+      }
+      label:has([type='checkbox']) {
+        display: flex;
+        align-items: center;
+        font-weight: 400;
+      }
+      input[type='checkbox'] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--sea);
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--sea);
+        padding: 10px 0;
+      }
+      .callout {
+        background: var(--ice);
+        padding: 15px 18px;
+        margin: 15px 0;
+        border-left: 3px solid var(--sea);
+      }
+      #toast,
+      .alert {
+        position: fixed;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #142f43;
+        color: white;
+        border-radius: 7px;
+        padding: 12px 18px;
+        z-index: 10;
+        max-width: 90vw;
+        width: max-content;
+      }
+      .alert {
+        position: sticky;
+        top: 0;
+        transform: none;
+        left: auto;
+        background: #fff1dc;
+        color: #834425;
+        margin: 8px 0;
+        width: 100%;
+        z-index: 1;
+      }
+      :empty:is(.alert, #toast) {
+        display: none;
+      }
+      .guide h3 {
+        font-size: 20px;
+        margin: 18px 0 6px;
+      }
+      .guide {
+        max-width: 72ch;
+        line-height: 1.9;
+      }
+      @media (max-width: 850px) {
+        aside {
+          position: static;
+          width: 100%;
+          padding: 10px 16px;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          gap: 6px;
+        }
+        .brand {
+          margin: 0;
+          font-size: 17px;
+        }
+        #identity {
+          margin: 0;
+          padding: 0;
+          grid-row: 1;
+          grid-column: 2;
+        }
+        #identity small {
+          display: none;
+        }
+        aside button {
+          margin: 0;
+          padding: 8px;
+          font-size: 14px;
+          width: auto;
+        }
+        nav {
+          display: grid;
+          grid-template-columns: repeat(5, 1fr);
+          grid-column: 1/-1;
+        }
+        nav button {
+          display: grid;
+          justify-items: center;
+          text-align: center;
+          padding: 6px 0;
+          font-size: 12px;
+          gap: 4px;
+        }
+        nav svg {
+          margin: 0;
+        }
+        nav .count {
+          display: none;
+        }
+        #group {
+          grid-column: 1/-1;
+          margin: 0;
+          border: 0;
+          padding: 2px 4px;
+        }
+        main {
+          margin: 0;
+          padding: 21px 16px;
+        }
+        h1 {
+          font-size: 25px;
+        }
+        header {
+          margin-bottom: 16px;
+        }
+        #overview {
+          padding: 15px;
+          margin-bottom: 15px;
+        }
+        .query { flex-basis: 100%; max-width: none; order: -1; }
+        #search, #scope { font-size: 16px; }
+        .grid { scroll-margin-top: 190px; }
+        .pager { gap: 3px; }
+        .pager select, .pager button { padding: 4px 5px; }
+        #toolbar > .row { column-gap: 6px; }
+        #filters { width: 100%; }
+        .grid {
+          grid-template-columns: 1fr auto;
+          gap: 9px;
+          padding: 15px 2px;
+        }
+        .grid > :first-child {
+          grid-column: 1/-1;
+        }
+        .labels,
+        .grid > svg {
+          display: none;
+        }
+        #detail,
+        dialog {
+          padding: 18px;
+        }
+        #filters {
+          gap: 15px;
+        }
+        #legend {
+          gap: 4px 12px;
+        }
+      }
+      @media (max-height: 560px) {
+        #toolbar { position: static; }
+      }
+      .folded {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .readable {
+        font-size: 16px;
+        line-height: 1.85;
+        white-space: pre-wrap;
+        margin: 8px 0;
+      }
+      .readable code {
+        background: #e6ecf0;
+        color: #223c4b;
+        padding: 2px 4px;
+      }
+      .readable .quote {
+        border-left: 3px solid var(--sea);
+        padding-left: 12px;
+        display: inline-block;
+      }
+      .readable .heading {
+        font-size: 1.13em;
+        color: var(--sea);
+        font-weight: 650;
+      }
+      .readable pre {
+        background: var(--fog);
+        white-space: pre-wrap;
+        padding: 12px;
+        overflow-wrap: anywhere;
+      }
+      .reader {
+        max-width: 68ch;
+        margin: auto;
+        font-size: 18px;
+        line-height: 1.95;
+      }
+      #modal[open]:has(.reader) {
+        width: min(800px, 96vw);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        overflow: hidden;
+      }
+      #modal:has(.reader) .close {
+        grid-area: 1 / 2 / 3 / 3;
+        align-self: start;
+      }
+      #modal:has(.reader) h2 {
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        overflow: hidden;
+      }
+      #modal:has(.reader) small {
+        overflow-wrap: anywhere;
+        max-height: 3em;
+        overflow: auto;
+      }
+      .reader {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        min-height: 0;
+        max-height: min(70dvh, calc(95dvh - 158px));
+        margin-top: 14px;
+        padding: 12px 2px;
+        border-top: 1px solid var(--line);
+        overflow: auto;
+        overscroll-behavior: contain;
+      }
+      .countText {
+        display: block;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      #detail .callout small {
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      #detail h2 {
+        padding-right: 32px;
+      }
+      .tools {
+        margin: 10px 0;
+      }
+      #detail.comparing { width: min(1120px, 100vw); }
+      #comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      #comparison:not([hidden]) { display: grid; }
+      #comparison select { min-width: 0; text-overflow: ellipsis; margin: 5px 0 10px; }
+      .passage {
+        max-height: 58dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      #detail:has([data-api=resolve]) .passage { max-height: 36dvh; }
+      .dissent { color: #9b392a; font-weight: 600; }
+      #detail.comparing .overview-notes { display: none; }
+      #detail.comparing [data-api=resolve] { border-top: 1px solid var(--line); padding-top: 14px; }
+      @media (max-width: 680px) {
+        #comparison { grid-template-columns: 1fr; gap: 10px; }
+        #detail .passage, #detail:has([data-api=resolve]) .passage { max-height: 26dvh; }
+      }
+      #capacity:empty {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <aside>
+      <div class="brand">
+        <svg
+          width="32"
+          height="32"
+          viewBox="0 0 32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M2 6Q9 5 16 10Q23 5 30 6V25Q23 24 16 29Q9 24 2 25Z M16 10V29 M7 12L12 14M20 16L23 19L28 12"
+          /></svg
+        >Study Board
       </div>
-      <div class="column-labels" aria-hidden="true"><span>主題 / 筆記</span><span>狀態</span><span>負責人</span></div>
-      <div id="topics" aria-busy="true"><p class="loading">正在讀取小組筆記…</p></div>
-    </section>
-    <section id="guide-section" class="guide-section" aria-labelledby="guide-heading">
-      <div class="section-heading"><h2 id="guide-heading">共同讀書指南</h2><button id="publish" disabled>發布指南</button></div>
-      <p id="publish-help" class="muted guide-intro">每個主題需有兩位成員的筆記，再由負責人確認結論，才能發布。</p>
-      <ul id="blockers" class="blockers"></ul>
-      <div id="publications"></div>
-    </section>
-    <footer class="footer"><p>這是公開的課堂示範。名字由使用者自行填寫，請勿放入個資或私人筆記。</p></footer>
-    <noscript><p>請啟用 JavaScript，才能載入與編輯共享看板。</p></noscript>
-  </main>
-</div>
-<script>
-const API_BASE='https://study-alignment-board-xiaoce.xiao-ce.chatgpt.site';
-const $=s=>document.querySelector(s);
-let board={topics:[],publications:[]},signature='',filter='all',loaded=false,rendered=false;
-const labels={'not covered':'尚未涵蓋','needs review':'待確認','low confidence':'信心偏低','disputed':'有分歧','agreed':'已確認'};
-const confidenceLabels={low:'低',medium:'中',high:'高'};
-function stepText(t){return {'add notes':'還沒有筆記，需要兩位成員各寫一則','second contributor':'還需要另一位成員寫筆記','assign owner':'請指派一位寫過筆記的成員當負責人','owner must add a note':`負責人 ${t.owner} 還沒寫筆記，請先補一則，或改指派寫過筆記的人`,'owner confirms':`等 ${t.owner} 核對後確認共同結論`}[t.next_step]||''}
-function openTopic(id){filter='all';signature='';render(true);const topic=document.querySelector(`.topic[data-topic="${id}"]`);if(topic){topic.open=true;topic.scrollIntoView({block:'start'});topic.querySelector('summary').focus()}}
-$('#actor').value=sessionStorage.getItem('actor')||'';
-$('#actor').oninput=()=>sessionStorage.setItem('actor',$('#actor').value);
-function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e}
-function message(text,error=false){$('#message').textContent=text;$('#message').className=error?'notice error':'notice'}
-function markSynced(){const now=new Date();$('#synced').dateTime=now.toISOString();$('#synced').textContent='同步於 '+now.toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false})}
-async function refresh(){try{const r=await fetch(API_BASE+'/api/board');if(!r.ok)throw Error('無法載入筆記，請稍後再試。');board=await r.json();loaded=true;render();markSynced()}catch(e){$('#synced').textContent='連線中斷';message(e.message,true)}}
-async function send(action,data){try{const actor=$('#actor').value.trim();if(!actor){$('#actor').focus();throw Error('先在右上角填入你的名字。')}const r=await fetch(API_BASE+'/api/'+action,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,actor})});const result=await r.json();if(!r.ok)throw Error(result.error);board=result;loaded=true;signature='';render(true);markSynced();message('已儲存。');return true}catch(e){message(e.message,true);return false}}
-function matches(t,value){return value==='all'||(value==='pending'?t.status!=='agreed':t.status===value)}
-function makeTopic(t,openTopics,openForms,firstRender){
-  const topic=el('details',undefined,'topic');topic.dataset.topic=t.id;
-  topic.open=openTopics.has(String(t.id))||(firstRender&&board.topics.length===1);
-  const summary=el('summary',undefined,'topic-summary');
-  const title=el('div',undefined,'topic-title');const chevron=el('span',undefined,'chevron');chevron.setAttribute('aria-hidden','true');
-  const titleText=el('div');titleText.append(el('h3',t.title),el('span',`${t.notes.length} 則筆記`,'topic-subtitle'));title.append(chevron,titleText);
-  summary.append(title,el('span',labels[t.status],'status '+t.status.replaceAll(' ','-')),el('span',t.owner||'尚未指派','owner-name'+(t.owner?'':' unassigned')));topic.append(summary);
-  const content=el('div',undefined,'topic-content');
-  if(t.notes.length){const notes=el('div',undefined,'notes');for(const n of t.notes){const note=el('article',undefined,'note');const meta=el('div',undefined,'note-meta');meta.append(el('span',n.author,'note-author'),el('span','信心：'+confidenceLabels[n.confidence]+(n.disputed?' · 有分歧':''),'muted'));note.append(meta,el('p',n.explanation,'note-body'));notes.append(note)}content.append(notes)}
-  else content.append(el('p','還沒有筆記。先寫下你對這個主題的解釋。','muted'));
-  if(t.resolution){const resolution=el('section',undefined,'resolution');resolution.append(el('h4','共同結論'),el('p',t.resolution,'resolution-body'));if(t.source)resolution.append(el('p','依據：'+t.source,'muted'));resolution.append(el('p',t.resolver+' 確認','muted'));content.append(resolution)}
-  if(t.next_step)content.append(el('p','下一步：'+stepText(t),'next-step'));
-  const compose=el('details',undefined,'compose');compose.dataset.form=t.id;compose.open=openForms.has(String(t.id));compose.append(el('summary','新增筆記與整理結論'));
-  const cols=el('div',undefined,'columns');const form=el('form');
-  form.innerHTML='<h4>新增你的筆記</h4><label>解釋<textarea name="explanation" required maxlength="8000" placeholder="寫下你的理解；有不確定的地方也可以註明。"></textarea></label><label class="field-row">信心程度<select name="confidence"><option value="low">低</option><option value="medium" selected>中</option><option value="high">高</option></select></label><label class="checkbox"><input type="checkbox" name="disputed"><span>我對目前的解釋有不同意見</span></label><p class="form-help">新增筆記後，這個主題需要重新確認。</p><button class="primary">提交筆記</button>';
-  form.onsubmit=async e=>{e.preventDefault();await send('notes',{topic:t.id,version:t.version,explanation:form.elements.explanation.value,confidence:form.elements.confidence.value,disputed:form.elements.disputed.checked})};cols.append(form);
-  const review=el('div',undefined,'review-column');review.append(el('h4','整理共同結論'));
-  const owner=el('form',undefined,'owner-form');owner.innerHTML='<label>負責人<input name="owner" required maxlength="80" placeholder="填入成員名字"></label><button>指派</button>';owner.elements.owner.value=t.owner;
-  owner.onsubmit=async e=>{e.preventDefault();await send('owner',{topic:t.id,version:t.version,owner:owner.elements.owner.value})};review.append(owner);
-  const resolve=el('form');resolve.innerHTML='<label>共同結論<textarea name="resolution" required maxlength="8000" placeholder="記下核對後的結論。"></textarea></label><label>參考依據<input name="source" required maxlength="500" placeholder="例如：第 5 週投影片 p.12、實際跑過的 SQL"></label><p class="form-help">至少兩位成員提交筆記後，由負責人核對並確認。結論要寫明是對照什麼確認的。</p><button>確認結論</button>';resolve.elements.resolution.value=t.resolution;resolve.elements.source.value=t.source||'';
-  resolve.onsubmit=async e=>{e.preventDefault();await send('resolve',{topic:t.id,version:t.version,resolution:resolve.elements.resolution.value,source:resolve.elements.source.value})};review.append(resolve);cols.append(review);compose.append(cols);content.append(compose);topic.append(content);return topic;
-}
-function render(force=false){
-  const next=JSON.stringify(board);if(next===signature)return;
-  // Keep drafts intact while a member is editing; server versions reject stale submissions.
-  if(!force&&$('#topics').contains(document.activeElement))return;
-  const firstRender=!rendered;rendered=true;
-  const openTopics=new Set([...document.querySelectorAll('.topic[open]')].map(e=>e.dataset.topic));
-  const openForms=new Set([...document.querySelectorAll('.compose[open]')].map(e=>e.dataset.form));
-  const openGuides=new Set([...document.querySelectorAll('.guide-content[open]')].map(e=>e.dataset.guide));
-  signature=next;
-  const agreed=board.topics.filter(t=>t.status==='agreed').length;
-  $('#counts').textContent=`${board.topics.length} 個主題 · ${board.topics.length-agreed} 個待處理`;
-  $('#progress').max=Math.max(1,board.topics.length);$('#progress').value=agreed;$('#progress-label').textContent=`${agreed} / ${board.topics.length} 個已確認`;
-  for(const button of document.querySelectorAll('[data-filter]')){button.setAttribute('aria-pressed',String(filter===button.dataset.filter));button.querySelector('span').textContent=board.topics.filter(t=>matches(t,button.dataset.filter)).length}
-  $('#topics').replaceChildren();$('#topics').setAttribute('aria-busy','false');
-  const visible=board.topics.filter(t=>matches(t,filter));
-  if(!visible.length)$('#topics').append(el('p',!board.topics.length?'還沒有主題。在上方新增一個，開始整理筆記。':'這個分類目前沒有主題。','empty'));
-  for(const t of visible)$('#topics').append(makeTopic(t,openTopics,openForms,firstRender));
-  const canPublish=board.topics.length>0&&agreed===board.topics.length;
-  $('#publish').disabled=!canPublish;
-  $('#publish-help').textContent=canPublish?'所有主題都已確認。可以將目前的共同結論存成一版指南。':'每個主題需有兩位成員的筆記，再由負責人確認結論，才能發布。';
-  const blocked=board.topics.filter(t=>t.status!=='agreed');$('#blockers').replaceChildren();
-  if(blocked.length)$('#publish-help').textContent=`還不能發布：${blocked.length} 個主題還沒確認。每個主題需有兩位成員的筆記，再由負責人確認結論。`;
-  for(const t of blocked){const item=el('li');const link=el('button',t.title,'text-button');link.type='button';link.onclick=()=>openTopic(t.id);item.append(link,el('span',stepText(t),'muted'));$('#blockers').append(item)}
-  $('#publications').replaceChildren();
-  if(!board.publications.length)$('#publications').append(el('p','還沒有發布的版本。','muted'));
-  for(const p of board.publications){
-    const publication=el('article',undefined,'publication');const heading=el('div',undefined,'publication-heading');const meta=el('div');
-    const date=new Date(p.created.replace(' ','T')+'Z');const when=Number.isNaN(date.getTime())?p.created:date.toLocaleString('zh-TW',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});
-    meta.append(el('h3',`讀書指南 · 第 ${p.id} 版`),el('span',`${when} · ${p.publisher}`,'muted'));
-    const download=el('button','下載 Markdown');download.setAttribute('aria-label',`下載第 ${p.id} 版讀書指南`);
-    download.onclick=()=>{const url=URL.createObjectURL(new Blob([p.guide],{type:'text/markdown;charset=utf-8'}));const a=el('a');a.href=url;a.download=`study-guide-${p.id}.md`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-    heading.append(meta,download);const guide=el('details',undefined,'guide-content');guide.dataset.guide=p.id;guide.open=openGuides.has(String(p.id));guide.append(el('summary','閱讀內容'),el('pre',p.guide));publication.append(heading,guide);$('#publications').append(publication);
-  }
-}
-$('#add').onsubmit=async e=>{e.preventDefault();const form=e.currentTarget;if(await send('topics',{title:form.elements.title.value}))form.reset()};
-$('#publish').onclick=()=>send('publish',{});
-$('#refresh').onclick=()=>{signature='';refresh()};
-$('#filters').onclick=e=>{const button=e.target.closest('[data-filter]');if(!button||!loaded)return;filter=button.dataset.filter;signature='';render(true)};
-setInterval(refresh,3000);refresh();
-</script>
-</body>
+      <button id="group">讀取小組</button>
+      <nav></nav>
+      <div id="identity"></div>
+    </aside>
+    <main>
+      <header class="row between">
+        <div>
+          <h1>讀書看板</h1>
+          <p class="muted" id="subtitle"></p>
+        </div>
+        <div class="row">
+          <button class="link" id="refresh">同步</button><button class="primary" id="add">＋ 新增主題</button>
+        </div>
+      </header>
+      <div id="workspace">
+        <div id="overview">
+          <div class="row between"><strong id="progress"></strong><button id="publish">發布指南</button></div>
+          <div id="meter"></div>
+          <div id="legend" class="row"></div>
+          <small id="capacity"></small>
+        </div>
+      </div>
+      <div id="start"></div>
+      <div id="toolbar" hidden>
+        <div class="row between">
+          <div id="filters"></div>
+          <button class="link" data-do="export" id="exportAll" hidden>匯出全部活動 JSON</button>
+          <div class="query">
+            <select id="scope" aria-label="搜尋範圍"><option value="all">全文</option><option value="title">只搜題名</option></select>
+            <input id="search" type="search" placeholder="搜尋主題、筆記或組員" aria-label="搜尋" />
+          </div>
+        </div>
+        <div class="row between" id="results">
+          <small id="summary" role="status"></small>
+          <div class="pager" id="pageStart"></div>
+        </div>
+      </div>
+      <div id="list"></div>
+      <div class="pager" id="pageEnd"></div>
+    </main>
+    <dialog id="detail" aria-label="主題內容"></dialog>
+    <dialog id="modal" aria-label="設定與操作"></dialog>
+    <div id="toast" role="status"></div>
+    <script>
+      const API_BASE='https://study-alignment-board-xiaoce.xiao-ce.chatgpt.site';
+      const $ = (s) => document.querySelector(s),
+        detail = $('#detail'),
+        modal = $('#modal');
+      const icons = {
+        board: 'M3 4h18v16H3z M3 10h18 M10 10v10',
+        mine: 'M4 5h16v15H4z M8 12l3 3 5-6',
+        guide: 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+        people: 'M16 21v-2a7 6 0 0 0-14 0v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 4q6 3 0 6 M17 14q5 1 5 7',
+        events: 'M4 7a9 9 0 1 1-1 8 M3 2v6h6 M12 7v6l4 2',
+        go: 'M9 5l7 7-7 7',
+      };
+      const icon = (k) =>
+        '<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' +
+        icons[k] +
+        '"/></svg>';
+      const esc = (v) =>
+        String(v ?? '')
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '&lt;')
+          .replaceAll('>', '&gt;')
+          .replaceAll('"', '&quot;')
+          .replaceAll("'", '&#39;');
+      const btn = (action, label, cls = 'link') =>
+        `<button type="button" class="${cls}" data-do="${action}">${label}</button>`;
+      const close = '<button type="button" class="close" data-do="close" aria-label="關閉">×</button>';
+      const names = {
+        board: '讀書看板',
+        mine: '我的任務',
+        guide: '讀書指南',
+        people: '小組成員',
+        events: '活動紀錄',
+      };
+      const states = {
+        agreed: ['已確認', '#148474'],
+        disputed: ['有分歧', '#c54b3b'],
+        'low confidence': ['信心偏低', '#bf8017'],
+        'needs review': ['待確認', '#547bc4'],
+        'not covered': ['未涵蓋', '#98a8b5'],
+      };
+      const actions = {
+        create: '建立小組',
+        join: '加入小組',
+        topics: '新增主題',
+        notes: '提交筆記',
+        owner: '指派負責人',
+        resolve: '確認結論',
+        rename: '修改題名',
+        remove: '刪除空主題',
+        edit: '編輯筆記',
+        publish: '發布指南',
+      };
+      const confidence = { low: '低', medium: '中', high: '高' };
+      const step = (t) =>
+        ({
+          'add notes': '需要兩人各寫一則筆記',
+          'second contributor': '等待第二位組員補充',
+          'assign owner': '請指派一位筆記作者',
+          'owner must add a note': t.owner + ' 需要先寫筆記',
+          'owner confirms': '等待 ' + t.owner + ' 確認結論',
+        })[t.next_step] || '已由 ' + t.resolver + ' 確認';
+      const badge = (k) =>
+        `<span class="status"><i class="dot" style="--tone:${states[k][1]}"></i>${states[k][0]}</span>`;
+      const timestamp = (s) => new Date(s.replace(' ', 'T') + 'Z').toLocaleString('zh-TW', { hour12: false });
+      let room = location.hash.slice(1) || '1',
+        board,
+        view = 'board',
+        filter = 'all',
+        current,
+        busy = false,
+        seq = 0,
+        timer;
+      const identityKey = () => 'study-member:' + room;
+      let actor = sessionStorage.getItem(identityKey()) || '';
+      const member = () => board?.members.find((m) => m.name === actor);
+      const mine = (t) => t.owner === actor && actor && t.status !== 'agreed';
+      function notice(msg) {
+        clearTimeout(timer);
+        const box = modal.open ? $('#modal .alert') : detail.open ? $('#detail .alert') : $('#toast');
+        box.textContent = msg;
+        if (box.id === 'toast') timer = setTimeout(() => (box.textContent = ''), 4500);
+        else box.scrollIntoView({ block: 'nearest' });
+      }
+      // Keep untrusted Markdown inert. Only these fixed formatting tags are emitted.
+      function markdown(text) {
+        const inline = (line) =>
+          esc(line).replace(/\*\*([^*\n]+)\*\*|`([^`\n]+)`/g, (_, bold, code) =>
+            bold ? '<strong>' + bold + '</strong>' : '<code>' + code + '</code>',
+          );
+        let fence = false;
+        const html = text
+          .split('\n')
+          .map((line) => {
+            if (line.startsWith('```')) {
+              fence = !fence;
+              return fence ? '<pre>' : '</pre>';
+            }
+            if (fence) return esc(line);
+            if (/^#{1,4} /.test(line))
+              return '<span class="heading">' + inline(line.replace(/^#+ /, '')) + '</span>';
+            if (line.startsWith('> ')) return '<span class="quote">' + inline(line.slice(2)) + '</span>';
+            return inline(line.replace(/^[-*] /, '• '));
+          })
+          .join('\n');
+        return html + (fence ? '</pre>' : '');
+      }
+      function excerpt(text, key) {
+        const long = text.length > 110 || text.split('\n').length > 3;
+        return (
+          '<div class="readable' +
+          (long ? ' folded' : '') +
+          '">' +
+          markdown(text) +
+          '</div>' +
+          (long ? btn('expand', '展開全文') + btn('read:' + key, '專注閱讀') : '')
+        );
+      }
+      // Match on the original string: case conversion can change UTF-16 offsets.
+      function searchPattern() {
+        const text = $('#search').value.trim();
+        return text ? new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu') : null;
+      }
+      // Highlight text nodes only. Never interpolate the query into Markdown or HTML.
+      function markMatches(root) {
+        const query = searchPattern();
+        if (!query || $('#scope').value === 'title') return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const node of nodes) {
+          const hit = query.exec(node.data);
+          if (!hit) continue;
+          const at = hit.index;
+          const range = document.createRange();
+          range.setStart(node, at);
+          range.setEnd(node, at + hit[0].length);
+          range.surroundContents(document.createElement('mark'));
+          return;
+        }
+      }
+      function counters(root) {
+        for (const input of root.querySelectorAll('[data-limit]')) {
+          const counter = document.createElement('small');
+          counter.className = 'countText';
+          input.after(counter);
+          const update = () => {
+            const count = Array.from(input.value).length,
+              limit = Number(input.dataset.limit);
+            const message = count > limit ? '超出 ' + (count - limit) + ' 字，請縮短內容。' : '';
+            input.setCustomValidity(message);
+            counter.textContent = message || count.toLocaleString() + ' / ' + limit.toLocaleString() + ' 字';
+            counter.classList.toggle('danger', !!message);
+            counter.hidden = false;
+            counter.style.display = input.tagName === 'TEXTAREA' || count > limit * 0.8 ? 'block' : 'none';
+          };
+          input.addEventListener('input', update);
+          update();
+        }
+      }
+      function popup(body) {
+        modal.innerHTML = close + '<div class="alert" role="alert"></div>' + body;
+        counters(modal);
+        if (!modal.open) modal.showModal();
+        modal.scrollTop = 0;
+        modal.querySelector('input:not([readonly]),textarea')?.focus();
+      }
+      function groupMenu() {
+        const url = location.href.split('#')[0] + '#' + room;
+        popup(`<h2>讀書小組</h2>
+ ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small></section>` : ''}
+ <form id="switch"><label>加入其他小組<input name="code" required placeholder="邀請碼或連結"></label><button>切換小組</button></form>
+ <form data-api="create"><label>建立新小組<input name="name" data-limit="80" required placeholder="例如 資料庫期末複習"></label>${nameInput()}<button class="primary">建立並加入</button></form>
+ ${btn('home', '回共用示範組')}<p class="muted">持有連結的人可讀寫，名字由本人填寫。${['127.0.0.1', 'localhost'].includes(location.hostname) ? '這個本機連結只能在同一台電腦開啟。' : ''}請勿放入私人資料。</p>`);
+      }
+      const nameInput = () =>
+        `<label>你的名字<input name="actor" required data-limit="80" autocomplete="off" value="${esc(actor)}"></label>`;
+      function identify() {
+        popup(
+          `<h2>加入${esc(board.name)}</h2><p>請使用小組內可辨識的名字，同名會視為同一人。</p><form data-api="join">${nameInput()}<button class="primary">加入小組</button></form><p class="muted">名字只保留在此分頁，活動紀錄會顯示給組員。請用暱稱，避免填入個資。</p>${btn('groups', '建立或切換小組')}`,
+        );
+      }
+      function navigate(code) {
+        if (!/^(1|[1-9]\d{11})$/.test(code)) return notice('請輸入 12 位邀請碼。');
+        if (code === room) {
+          modal.close();
+          return;
+        }
+        location.hash = code;
+      }
+      window.onhashchange = () => location.reload();
+      const errorMessages = new Map([
+        ['This classroom board has reached its 200-topic limit', '這個小組已達 200 個主題上限。'],
+        ['Note limit reached for this topic', '這個主題已達 100 篇筆記上限，仍可編輯自己的筆記。'],
+        ['This topic changed. Refresh, review the latest notes, and try again', '主題已更新，請重新開啟後核對草稿。'],
+        ['Every topic must be covered and explicitly agreed before publishing', '還有主題未確認，請同步後再試。'],
+        ['The assigned owner must record the resolution', '請由負責人確認結論。'],
+        ['Two distinct named contributors must add notes; one of them must review the resolution',
+          '請至少兩位組員各寫一篇筆記，再由其中一位負責確認結論。'],
+        ['Topic does not exist', '找不到主題，請同步後再試。'],
+        ['Invalid confidence', '請重新選擇信心程度。'],
+        ['Disputed must be true or false', '請確認是否有不同意見。'],
+        ['Board is busy. Refresh and try again', '看板忙碌中，請同步後再試。'],
+        ['Storage temporarily unavailable. Please retry', '暫時無法存取資料，請稍後再試。'],
+        ['Request too large', '送出的內容太長，請縮短後再試。'],
+        ['Invalid request size', '送出的內容大小不符，請檢查後再試。'],
+        ['Origin not allowed', '請從讀書看板的網站開啟此頁。'],
+        ['Not found', '找不到指定的頁面或資料。'],
+      ]);
+      function errorText(error) {
+        const message = error.message || '';
+        if (errorMessages.has(message)) return errorMessages.get(message);
+        if (error.name === 'TimeoutError') return '連線逾時，請稍後再試。';
+        if (error instanceof TypeError) return '暫時無法連線，請確認網路後再試。';
+        const field = /^(\w+): enter 1–(\d+) characters$/.exec(message);
+        if (field) {
+          const labels = { actor: '名字', name: '小組名稱', title: '主題名稱', explanation: '筆記',
+            owner: '負責人', resolution: '共同結論', source: '參考依據' };
+          return (labels[field[1]] || '此欄位') + '請輸入 1 至 ' + field[2] + ' 個字。';
+        }
+        return /[一-鿿]/.test(message) ? message : '操作失敗，請重新整理後再試。';
+      }
+      async function request(action = 'board', data, conditional = false) {
+        const r = await fetch(
+          API_BASE +
+            '/api/' +
+            action +
+            '?room=' +
+            encodeURIComponent(room) +
+            (conditional && board?.revision != null ? '&since=' + board.revision : ''),
+          {
+            signal: AbortSignal.timeout?.(15000),
+            ...(data && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+          },
+        );
+        const value = await r.json();
+        if (!r.ok) throw Error(value.error);
+        if (value.unchanged) return value;
+        if (!value.members || !value.events) throw Error('後端版本過舊，請先更新服務。');
+        return value;
+      }
+      let syncing = false;
+      const channel =
+        typeof BroadcastChannel === 'function'
+          ? new BroadcastChannel('study-board:' + location.pathname)
+          : null;
+      if (channel)
+        channel.onmessage = (e) => {
+          if (e.data === room) sync(true);
+        };
+      function requireReview(message) {
+        const alert = $('#detail .alert');
+        alert.textContent = message + ' ';
+        alert.insertAdjacentHTML('beforeend', btn('latest', '查看最新版本'));
+        for (const button of detail.querySelectorAll('form button:not([type=button]), [data-do=remove], [data-do=rename], [data-do=discard]'))
+          button.disabled = true;
+      }
+      async function sync(force = false) {
+        if (busy) return;
+        if (syncing && !force) return;
+        syncing = true;
+        if (force) $('#refresh').textContent = '同步中…';
+        const token = ++seq;
+        try {
+          const next = await request('board', undefined, !force);
+          if (token !== seq) return;
+          if (next.unchanged) {
+            $('#refresh').textContent =
+              '同步於 ' +
+              new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
+            return;
+          }
+          const changed = !board || next.revision == null || next.revision !== board.revision;
+          board = next;
+          if (member()) sessionStorage.setItem(identityKey(), actor);
+          if (changed || force) render();
+          if (
+            detail.open &&
+            board.members.length !== detail.querySelectorAll('select[name=owner] option').length - 1 &&
+            member()
+          ) {
+            const selector = detail.querySelector('select[name=owner]');
+            if (selector)
+              for (const m of board.members)
+                if (!Array.from(selector.options).some((o) => o.value === m.name))
+                  selector.add(new Option(m.name, m.name));
+          }
+          if (detail.open) {
+            const latest = board.topics.find((t) => t.id === current.id);
+            if (!latest) {
+              detail.close();
+              notice('這個主題已移除。');
+            } else if (latest.version !== current.version && !detail.querySelector('[data-do=latest]'))
+              requireReview('其他人已更新主題。請先比對最新內容，草稿會保留。');
+          }
+          $('#refresh').textContent =
+            '同步於 ' +
+            new Date().toLocaleTimeString('zh-TW', { hour12: false, hour: '2-digit', minute: '2-digit' });
+          return true;
+        } catch (e) {
+          if (token !== seq) return;
+          $('#refresh').textContent = '重新連線';
+          if (!board && !modal.open) {
+            groupMenu();
+            notice(errorText(e));
+          } else if (detail.open && detail.querySelector('[data-do=latest]'))
+            requireReview('同步失敗，草稿已保留。請重新連線後重試。');
+          else if (force) notice(errorText(e));
+        } finally {
+          if (token === seq) syncing = false;
+        }
+      }
+      async function save(action, data = {}, form) {
+        if (busy) return;
+        if (!['create', 'join'].includes(action) && !member()) return identify();
+        if (
+          action === 'join' &&
+          data.actor.trim() !== actor &&
+          board.members.some((m) => m.name === data.actor.trim()) &&
+          !confirm('小組已有這個名字。確定要繼續使用「' + data.actor.trim() + '」的身分嗎？')
+        )
+          return;
+        const key = form?.dataset.draft;
+        const submitted = key && sessionStorage.getItem(key);
+        busy = true;
+        if (syncing) $('#refresh').textContent = '同步';
+        syncing = false;
+        seq++;
+        try {
+          const next = await request(action, { actor, member: member()?.id, ...data });
+          if (action === 'join' || action === 'create') {
+            actor = data.actor.trim();
+            room = String(next.room);
+            sessionStorage.setItem(identityKey(), actor);
+            history.replaceState(null, '', '#' + room);
+            detail.close();
+            view = 'board';
+            resetList();
+            savedViews.clear();
+          }
+          board = next;
+          channel?.postMessage(room);
+          // The user may have continued typing while the POST was in flight.
+          if (key && sessionStorage.getItem(key) === submitted) sessionStorage.removeItem(key);
+          modal.close();
+          if (action === 'topics') {
+            view = 'board';
+            resetList({ page: Math.ceil(board.topics.length / pageSize) });
+            showTopic(board.topics.at(-1).id);
+          } else if (action === 'remove') detail.close();
+          else if (detail.open) showTopic(current.id, true);
+          if (action === 'publish') {
+            view = 'guide';
+            window.scrollTo(0, 0);
+          }
+          render();
+          if (!detail.open)
+            notice(next.duplicate ? '內容與最新版相同，已保留原版。' : actions[action] + '成功');
+        } catch (e) {
+          const stale = e.message.includes('This topic changed');
+          const timedOut = e.name === 'TimeoutError';
+          if ((stale || timedOut) && detail.open && current.id === data.topic) {
+            modal.close();
+            requireReview(timedOut
+              ? '送出逾時，資料可能已儲存。草稿已保留，請先查看最新版本，避免重複送出。'
+              : '其他人已更新此主題，草稿已保留。');
+            detail.scrollTop = 0;
+          } else notice(timedOut ? '送出逾時，請先同步確認結果再重試。' : errorText(e));
+        } finally {
+          busy = false;
+        }
+      }
+      function render() {
+        const topics = board.topics,
+          remaining = topics.filter((t) => t.status !== 'agreed').length;
+        $('#group').innerHTML = esc(board.name) + icon('go');
+        $('nav').innerHTML = Object.entries(names)
+          .map(([k, v]) =>
+            btn(
+              'view:' + k,
+              icon(k) +
+                v +
+                (k === 'mine' ? '<span class="count">　' + topics.filter(mine).length + '</span>' : ''),
+              view === k ? 'active' : '',
+            ),
+          )
+          .join('');
+        $('#identity').innerHTML =
+          btn(
+            'identify',
+            member() ? '<span class="avatar">' + esc([...actor][0]) + '</span>' + esc(actor) : '＋ 加入小組',
+            '',
+          ) + '<small>名字自填，請勿放入個資</small>';
+        $('h1').textContent = names[view];
+        $('#subtitle').textContent = {
+          board: member()
+            ? '兩位組員各寫一則筆記，再由負責人核對結論。'
+            : '先加入小組寫筆記，或點選小組名稱建立新組。',
+          mine: '由你負責、尚未確認的主題。',
+          guide: '每次發布都會保留當時的結論與依據。',
+          people: '同名視為同一人，請和組員使用不同暱稱。',
+          events: '最近 1,000 筆操作，匯出檔使用 UTC 時間。',
+        }[view];
+        $('#workspace').hidden = !['board', 'mine'].includes(view);
+        $('#toolbar').hidden = !['board', 'mine', 'events'].includes(view);
+        $('#filters').hidden = $('#scope').hidden = view === 'events';
+        $('#exportAll').hidden = view !== 'events';
+        $('#pageEnd').replaceChildren();
+        $('#add').hidden = view !== 'board';
+        $('#overview').hidden = view === 'mine';
+        $('#progress').textContent =
+          '已確認 ' + (topics.length - remaining) + ' / ' + topics.length + ' 個主題';
+        const same =
+          !!board.publications.length &&
+          !remaining &&
+          board.publications[0].guide ===
+            topics
+              .map(
+                (t) =>
+                  '## ' +
+                  t.title +
+                  '\n\n' +
+                  t.resolution +
+                  '\n\nSource: ' +
+                  (t.source || '(not recorded)') +
+                  '\n\nReviewed by: ' +
+                  t.resolver,
+              )
+              .join('\n\n');
+        $('#publish').disabled = !!remaining || !topics.length || same;
+        $('#publish').textContent = same ? '已是最新版' : '發布指南';
+        const cap = board.storage;
+        $('#capacity').textContent = cap
+          ? '已使用 ' +
+            (cap.bytes / 1e6).toFixed(2) +
+            ' / ' +
+            cap.limit / 1e6 +
+            ' MB' +
+            (cap.bytes >= cap.limit * 0.85 ? '　容量即將用完，請備份指南。' : '')
+          : '';
+        $('#capacity').classList.toggle('danger', !!cap && cap.bytes >= cap.limit * 0.85);
+
+        const counts = Object.keys(states).map((k) => [k, topics.filter((t) => t.status === k).length]);
+        $('#meter').innerHTML = counts
+          .filter(([, n]) => n)
+          .map(([k, n]) => `<span style="flex:${n};background:${states[k][1]}"></span>`)
+          .join('');
+        $('#legend').innerHTML = counts.map(([k, n]) => btn('filter:' + k, badge(k) + ' ' + n)).join('');
+        $('#filters').innerHTML = Object.entries({
+          all: '全部',
+          pending: '待處理',
+          unassigned: '未指派',
+          disputed: '有分歧',
+          agreed: '已確認',
+          ...(!['all', 'pending', 'unassigned', 'disputed', 'agreed'].includes(filter)
+            ? { [filter]: states[filter][0] }
+            : {}),
+        })
+          .map(([k, v]) => `<button data-do="filter:${k}" aria-pressed="${filter === k}">${v}</button>`)
+          .join('');
+        const list = $('#list');
+        if (view === 'people')
+          list.innerHTML =
+            '<section>' +
+            btn('groups', '邀請組員', 'primary') +
+            '</section>' +
+            board.members
+              .map(
+                (m) =>
+                  `<article><b>${esc(m.name)}</b>　負責中 ${topics.filter((t) => t.owner === m.name && t.status !== 'agreed').length} 項</article>`,
+              )
+              .join('');
+        else if (view === 'guide')
+          list.innerHTML =
+            board.publications
+              .map(
+                (p) =>
+                  `<article><div class="row between"><h2>第 ${p.id} 版</h2>${btn('download:' + p.id, '下載 Markdown', '')}</div><small>${timestamp(p.created)}　${esc(p.publisher)} 發布</small><details data-guide="${p.id}" ${p === board.publications[0] ? 'open' : ''}><summary>閱讀指南</summary><div class="guide readable">${p === board.publications[0] ? markdown(p.guide) : ''}</div></details></article>`,
+              )
+              .join('') || '<p class="empty">確認所有主題後，就能從讀書看板發布第一版指南。</p>';
+        else renderList();
+      }
+      const savedViews = new Map();
+      const pageSize = 20;
+      let page = 1;
+      function resetList(state = {}) {
+        filter = state.filter || 'all';
+        page = state.page || 1;
+        $('#search').value = state.query || '';
+        $('#scope').value = state.scope || 'all';
+        updatePlaceholder();
+      }
+      function updatePlaceholder() {
+        $('#search').placeholder = view === 'events' ? '搜尋活動、組員或主題' :
+          $('#scope').value === 'title' ? '搜尋主題名稱' : '搜尋主題、筆記或組員';
+      }
+      function goToPage(number) {
+        page = number;
+        renderList();
+        $('#start').scrollIntoView();
+        const first = $('#list button.grid, #list article');
+        first?.focus({ preventScroll: true });
+      }
+      function pager(total) {
+        if (total < 2) return '';
+        const options = Array.from({ length: total }, (_, i) =>
+          `<option value="${i + 1}" ${page === i + 1 ? 'selected' : ''}>${i + 1} / ${total} 頁</option>`);
+        return `<button data-do="page:${page - 1}" ${page === 1 ? 'disabled' : ''}>上一頁</button>
+          <select aria-label="跳至頁碼">${options.join('')}</select>
+          <button data-do="page:${page + 1}" ${page === total ? 'disabled' : ''}>下一頁</button>`;
+      }
+      const fields = new WeakMap();
+      function match(t, q) {
+        if (!q) return { title: true };
+        if ($('#scope').value === 'title') {
+          const hit = q.exec(t.title);
+          return hit && { title: true, text: t.title, index: hit.index, length: hit[0].length };
+        }
+        if (!fields.has(t)) {
+          const values = [['題名', t.title], ['負責人', t.owner], ['結論', t.resolution], ['依據', t.source],
+            ...t.notes.flatMap(n => [['作者', n.author], [n.author + ' 的筆記', n.explanation]])];
+          fields.set(t, values.map(([label, text]) => ({ label, text: text || '' })));
+        }
+        for (const field of fields.get(t)) {
+          const hit = q.exec(field.text);
+          if (hit) return { ...field, index: hit.index, length: hit[0].length, title: field.label === '題名' };
+        }
+      }
+      function highlight({ text, index, title, length }) {
+        const start = title ? 0 : Math.max(0, index - 14);
+        const end = title ? text.length : index + length + 24;
+        return (start ? '…' : '') + esc(text.slice(start, index)) +
+          '<mark>' + esc(text.slice(index, index + length)) + '</mark>' +
+          esc(text.slice(index + length, end)) + (end < text.length ? '…' : '');
+      }
+      function paginate(results, unit) {
+        const total = results.length;
+        const pages = Math.ceil(total / pageSize);
+        page = Math.max(1, Math.min(page, pages));
+        const start = (page - 1) * pageSize;
+        const visible = results.slice(start, start + pageSize);
+        $('#summary').textContent = pages > 1
+          ? `${start + 1}–${start + visible.length} / ${total} ${unit}` : `共 ${total} ${unit}`;
+        $('#pageStart').innerHTML = $('#pageEnd').innerHTML = pager(pages);
+        return visible;
+      }
+      function renderList() {
+        if (!board) return;
+        const q = searchPattern();
+        if (view === 'events') {
+          const rows = board.events.filter(e =>
+            !q || [e.actor, actions[e.action], e.title].some(value => q.test(value || '')));
+          $('#list').innerHTML = paginate(rows, '筆').map(e =>
+            `<article tabindex="-1"><time>${timestamp(e.created)}</time>　${esc(e.actor)}　${actions[e.action]}　${esc(e.title)}</article>`
+          ).join('') || '<p class="empty">沒有符合條件的活動。' + btn('clear', '清除搜尋') + '</p>';
+          return;
+        }
+        const results = [];
+        for (const t of board.topics) {
+          if (view === 'mine' && !mine(t)) continue;
+          if (!(filter === 'all' || filter === t.status ||
+              (filter === 'pending' && t.status !== 'agreed') ||
+              (filter === 'unassigned' && !t.owner))) continue;
+          const hit = match(t, q);
+          if (hit) results.push({ t, hit });
+        }
+        if (q) results.sort((a, b) => Number(b.hit.title) - Number(a.hit.title));
+        const visible = paginate(results, '題');
+        $('#list').innerHTML =
+          '<div class="grid labels"><span>主題與下一步</span><span>狀態</span><span>負責人</span></div>' +
+          (visible.map(({ t, hit }) => {
+            const title = q && hit.title ? highlight(hit) : esc(t.title);
+            const preview = hit.title ? '' :
+              `<span class="match">${esc(hit.label)} · ${highlight(hit)}</span>`;
+            return btn('topic:' + t.id,
+              `<span><strong>${title}</strong><small>${t.notes.length} 則筆記　${esc(step(t))}</small>${preview}</span>${badge(t.status)}<span>${esc(t.owner || '未指派')}</span>${icon('go')}`, 'grid');
+          }).join('') ||
+            '<div class="empty">' +
+              (!board.topics.length
+                ? '新增第一個考試主題，邀請組員一起寫下各自的理解。'
+                : view === 'mine' && !q && filter === 'all'
+                  ? '目前沒有待你確認的主題。'
+                  : '沒有符合條件的主題。' + btn('clear', '清除篩選')) +
+              '</div>');
+      }
+      function draftKey(action, id = '') {
+        return JSON.stringify(['draft', room, actor, current.id, action, id]);
+      }
+      function noteForm(n) {
+        const id = n?.id || '';
+        return `<form data-api="${n ? 'edit' : 'notes'}" data-note="${id}">
+ <label>${n ? '修改筆記' : '我的筆記'}<textarea name="explanation" required data-limit="8000" placeholder="用自己的話寫下你的理解">${esc(n?.explanation)}</textarea></label>
+ <div class="row between"><label>信心程度<select name="confidence">${Object.entries(confidence)
+   .map(
+     ([k, v]) => `<option value="${k}" ${k === (n?.confidence || 'medium') ? 'selected' : ''}>${v}</option>`,
+   )
+   .join('')}</select></label>
+ <label><input name="disputed" type="checkbox" ${n?.disputed ? 'checked' : ''}>我有不同意見</label></div>
+ <button class="primary">${n ? '儲存修改' : '提交筆記'}</button></form>`;
+      }
+      function compareNotes(previous = [], updated = []) {
+        const panel = $('#comparison');
+        const toggle = $('[data-do=compare]');
+        const opening = panel.hidden;
+        panel.hidden = !opening;
+        toggle.setAttribute('aria-expanded', String(opening));
+        toggle.textContent = opening ? '返回全部筆記' : '比較筆記';
+        detail.classList.toggle('comparing', opening);
+        const form = detail.querySelector('[data-api=resolve]');
+        if (form) {
+          if (opening) panel.after(form);
+          else detail.append(form);
+        }
+        if (!opening || panel.childElementCount) return;
+        const notes = current.notes;
+        // Start with the first contribution and a contrasting author when possible.
+        const first = notes[0];
+        const second = notes.find(n => n.author !== first.author && !!n.disputed !== !!first.disputed)
+          || notes.find(n => n.author !== first.author) || notes[1];
+        const options = notes.map((n, i) => {
+          const text = Array.from(n.explanation.replace(/\s+/g, ' '));
+          const snippet = text.slice(0, 24).join('') + (text.length > 24 ? '…' : '');
+          return `<option value="${i}">${i + 1} · ${esc(n.author)}${n.disputed ? '（異議）' : ''}${updated.includes(n.id) ? '（更新）' : ''} · ${esc(snippet)}</option>`;
+        }).join('');
+        panel.innerHTML = ['甲', '乙'].map(side =>
+          `<div><label>筆記${side}<select>${options}</select></label><div class="meta"></div>
+          <div class="readable passage" tabindex="0" role="region" aria-label="筆記${side}全文"></div></div>`
+        ).join('');
+        const selectors = [...panel.querySelectorAll('select')];
+        const selected = previous.map(id => notes.findIndex(n => n.id === id));
+        const restore = selected.length === 2 && selected.every(index => index >= 0);
+        selectors[0].value = String(restore ? selected[0] : 0);
+        selectors[1].value = String(restore ? selected[1] : notes.indexOf(second));
+        selectors.forEach((select, i) => {
+          const column = panel.children[i];
+          select.onchange = () => {
+            const n = notes[Number(select.value)];
+            for (const option of selectors[1 - i].options) option.disabled = option.value === select.value;
+            column.querySelector('.meta').innerHTML = '<small>信心' + confidence[n.confidence] + '</small>' +
+              (n.disputed ? '　<span class="dissent">提出異議</span>' : '');
+            const passage = column.querySelector('.passage');
+            passage.innerHTML = markdown(n.explanation);
+            passage.scrollTop = 0;
+          };
+          select.onchange();
+        });
+      }
+      function showTopic(id, keep = false) {
+        const t = board.topics.find((t) => t.id === id);
+        if (!t) return;
+        current = t;
+        detail.classList.remove('comparing');
+        const disagreements = t.notes.filter(n => n.disputed).length;
+        const prior = detail.scrollTop;
+        const eligible =
+          t.owner === actor &&
+          t.notes.some((n) => n.author === actor) &&
+          new Set(t.notes.map((n) => n.author)).size >= 2;
+        detail.innerHTML =
+          close +
+          `<h2>${esc(t.title)}</h2>${badge(t.status)}　${btn('rename', '重新命名')}${!t.notes.length && t.creator === actor ? btn('remove', '刪除空主題', 'link danger') : ''}
+ <div role="alert" class="alert"></div>
+ <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${t.notes.length >= 2 ? '<button type="button" data-do="compare" aria-expanded="false" aria-controls="comparison">比較筆記</button>' : ''}${eligible ? btn('review', '整理結論') : ''}</div>
+ <div id="comparison" hidden></div>
+ <div class="callout">${esc(step(t))}${t.resolution ? `${excerpt(t.resolution, 'resolution')}<small>參考依據　${esc(t.source)}</small>` : ''}</div>
+ <div class="overview-notes">
+ <h3>組員筆記 · ${t.notes.length}${disagreements ? '　<span class="dissent">' + disagreements + (t.resolution ? ' 則曾提出異議' : ' 則異議待核對') + '</span>' : ''}</h3>
+ ${t.notes.map((n, i) => `<article><small>第 ${i + 1} 則　</small><b>${esc(n.author)}</b>　<small>信心${confidence[n.confidence]}${n.disputed ? ' · 有不同意見' : ''}</small>${excerpt(n.explanation, n.id)}${n.author === actor ? '<details><summary>編輯筆記</summary>' + noteForm(n) + '</details>' : ''}</article>`).join('')}
+ </div>
+ ${
+   member()
+     ? `<section><small>未送出的內容暫存在此分頁。變更筆記、題名或負責人後，需重新確認結論。</small>${noteForm()}</section>
+ <form data-api="owner"><label>負責人<select required name="owner"><option value="">選擇組員</option>${board.members.map((m) => `<option ${m.name === t.owner ? 'selected' : ''} value="${esc(m.name)}">${esc(m.name)}</option>`).join('')}</select></label><button>指派負責人</button></form>
+ ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution" placeholder="各方同意什麼？分歧在哪裡？寫下核對結果與適用條件。">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label><button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
+     : ''
+ }`;
+        for (const f of detail.querySelectorAll('form')) {
+          const key = draftKey(f.dataset.api, f.dataset.note);
+          f.dataset.draft = key;
+          const draft = JSON.parse(sessionStorage.getItem(key) || 'null');
+          if (draft) {
+            for (const [k, v] of Object.entries(draft.values)) {
+              const el = f.elements.namedItem(k);
+              if (el.type === 'checkbox') el.checked = v;
+              else el.value = v;
+            }
+            f.insertAdjacentHTML('beforeend', btn('discard', '捨棄草稿'));
+            if (f.closest('details')) f.closest('details').open = true;
+            if (draft.version !== current.version)
+              f.insertAdjacentHTML(
+                'afterbegin',
+                '<p class="callout">已還原舊版草稿，請比對最新內容後再送出。</p>',
+              );
+          }
+          f.oninput = () =>
+            sessionStorage.setItem(key, JSON.stringify({ values: values(f), version: t.version }));
+        }
+        for (const text of detail.querySelectorAll('.readable')) {
+          markMatches(text);
+          if (text.querySelector('mark') && text.classList.contains('folded'))
+            text.parentElement.querySelector('[data-do^="read:"]').textContent = '閱讀命中段落';
+        }
+        counters(detail);
+        if (!detail.open) detail.showModal();
+        detail.scrollTop = keep ? prior : 0;
+      }
+      function values(f) {
+        const v = Object.fromEntries(new FormData(f));
+        if (f.elements.disputed) v.disputed = f.elements.disputed.checked;
+        return v;
+      }
+      function download(name, text) {
+        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+      document.onsubmit = (e) => {
+        e.preventDefault();
+        const f = e.target,
+          d = values(f);
+        if (f.id === 'switch') return navigate(d.code.trim().split('#').at(-1));
+        if (f.closest('#detail') && detail.querySelector('[data-do=latest]')) return;
+        if (f.dataset.note) d.note = Number(f.dataset.note);
+        if (f.closest('#detail') || f.dataset.api === 'rename')
+          Object.assign(d, { topic: current.id, version: current.version });
+        save(f.dataset.api, d, f);
+      };
+      document.onclick = async (e) => {
+        const b = e.target.closest('button[data-do]');
+        if (!b) return;
+        const [op, arg] = b.dataset.do.split(':');
+        if (op === 'compare') compareNotes();
+        if (op === 'expand') {
+          const folded = b.previousElementSibling.classList.toggle('folded');
+          b.textContent = folded ? '展開全文' : '收合';
+          b.setAttribute('aria-expanded', String(!folded));
+          if (folded) b.previousElementSibling.scrollIntoView({ block: 'nearest' });
+        }
+        if (op === 'read') {
+          const note = current.notes.find((n) => n.id === Number(arg));
+          popup(
+            '<h2>' +
+              esc(current.title) +
+              '</h2><small>' +
+              esc(note?.author || '共同結論') +
+              '</small><div class="readable reader" tabindex="0" role="region" aria-label="筆記全文">' +
+              markdown(note?.explanation ?? current.resolution) +
+              '</div>',
+          );
+          markMatches(modal.querySelector('.reader'));
+          modal.querySelector('mark')?.scrollIntoView({ block: 'center' });
+        }
+        if (op === 'write' || op === 'review') {
+          const input = detail.querySelector(
+            op === 'write' ? '[data-api=notes] textarea' : '[data-api=resolve] textarea',
+          );
+          input.focus({ preventScroll: true });
+          input.scrollIntoView({ block: 'center' });
+        }
+        if (op === 'close') b.closest('dialog').close();
+        if (op === 'identify') identify();
+        if (op === 'groups') groupMenu();
+        if (op === 'home') navigate('1');
+        if (op === 'copy') {
+          const input = modal.querySelector('input[readonly]');
+          input.select();
+          try {
+            await navigator.clipboard.writeText(input.value);
+            notice('已複製邀請連結。');
+          } catch {
+            notice('已選取連結，請手動複製。');
+          }
+        }
+        if (op === 'view') {
+          if (arg === 'mine' && !member()) return identify();
+          if (['board', 'mine', 'events'].includes(view))
+            savedViews.set(view, { filter, page, query: $('#search').value, scope: $('#scope').value });
+          view = arg;
+          resetList(savedViews.get(view));
+          render();
+          window.scrollTo(0, 0);
+        }
+        if (op === 'discard') {
+          if (detail.querySelector('[data-do=latest]')) return;
+          const f = b.closest('form');
+          sessionStorage.removeItem(f.dataset.draft);
+          showTopic(current.id, true);
+        }
+        if (op === 'clear' || op === 'filter') {
+          const pinned = $('#toolbar').getBoundingClientRect().top <= 1;
+          filter = arg || 'all';
+          page = 1;
+          if (!arg) resetList();
+          render();
+          if (pinned) $('#start').scrollIntoView();
+          const active = op === 'clear' ? $('#search') : $('#filters [aria-pressed=true]');
+          active?.focus({ preventScroll: true });
+        }
+        if (op === 'page') {
+          goToPage(Number(arg));
+        }
+        if (op === 'topic') {
+          // A click immediately after manual refresh must use the refreshed topic.
+          if (manualRefresh && !(await manualRefresh)) return;
+          if (!detail.open && !modal.open && ['board', 'mine'].includes(view)) showTopic(Number(arg));
+        }
+        if (op === 'latest') {
+          const topic = current;
+          if (await sync(true) && detail.open && current === topic) {
+            const selected = detail.classList.contains('comparing')
+              ? [...detail.querySelectorAll('#comparison select')].map(el => topic.notes[el.selectedIndex].id)
+              : [];
+            showTopic(topic.id);
+            if (selected.length && current.notes.length >= 2) {
+              const before = new Map(topic.notes.map(n => [n.id, n]));
+              const changed = current.notes.filter(n => {
+                const old = before.get(n.id);
+                return !old || old.explanation !== n.explanation || old.confidence !== n.confidence ||
+                  old.disputed !== n.disputed;
+              });
+              compareNotes(selected, changed.map(n => n.id));
+              if (changed.length)
+                $('#detail .alert').textContent = changed.length + ' 則筆記有更新，請在比較選單核對標示「更新」的內容。';
+            }
+          }
+        }
+        if (op === 'rename') {
+          if (!member()) return identify();
+          popup(
+            `<form data-api="rename"><label>主題名稱<input name="title" required data-limit="200" value="${esc(current.title)}"></label><small>改名後需重新確認結論。</small><button class="primary">儲存題名</button></form>`,
+          );
+        }
+        if (op === 'remove' && confirm('確定刪除這個空主題？'))
+          save('remove', { topic: current.id, version: current.version });
+        if (op === 'export') download('activity.json', JSON.stringify(board.events, null, 2));
+        if (op === 'download')
+          download('study-guide-' + arg + '.md', board.publications.find((p) => p.id === Number(arg)).guide);
+      };
+      $('#list').addEventListener(
+        'toggle',
+        (e) => {
+          const details = e.target;
+          if (!details.open || !details.dataset.guide) return;
+          const body = details.querySelector('.guide');
+          const publication = board.publications.find((p) => p.id === Number(details.dataset.guide));
+          if (publication && !body.hasChildNodes()) body.innerHTML = markdown(publication.guide);
+        },
+        true,
+      );
+      $('#add').onclick = () =>
+        member()
+          ? popup(
+              '<form data-api="topics"><label>新增主題<input name="title" data-limit="200" required placeholder="例如 交易的原子性"></label><button class="primary">建立主題</button></form>',
+            )
+          : identify();
+      $('#group').onclick = groupMenu;
+      for (const bar of document.querySelectorAll('.pager'))
+        bar.onchange = (e) => goToPage(Number(e.target.value));
+      $('#search').oninput = $('#scope').onchange = () => {
+        page = 1;
+        updatePlaceholder();
+        const pinned = $('#toolbar').getBoundingClientRect().top <= 1;
+        renderList();
+        if (pinned) $('#start').scrollIntoView();
+      };
+      let manualRefresh;
+      $('#refresh').onclick = async () => {
+        if (busy || manualRefresh) return;
+        $('#refresh').disabled = true;
+        try {
+          manualRefresh = sync(true);
+          await manualRefresh;
+        } finally {
+          manualRefresh = null;
+          $('#refresh').disabled = false;
+        }
+      };
+      $('#publish').onclick = () => save('publish');
+      sync();
+      setInterval(() => {
+        if (!document.hidden) sync();
+      }, 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) sync();
+      });
+    </script>
+  </body>
 </html>

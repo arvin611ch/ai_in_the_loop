@@ -1,0 +1,59 @@
+name: Tests
+
+on:
+  pull_request:
+  push:
+    branches: [main, jackson/cp3-study-workspace]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # README minimum and a current release; Windows because team members run the server there.
+          - { os: ubuntu-latest, python: '3.10' }
+          - { os: ubuntu-latest, python: '3.13' }
+          - { os: windows-latest, python: '3.13' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Includes tests/test_pages_sync.py, which fails if deployment/pages/index.html drifts from app/index.html.
+      - run: python -m unittest discover -s tests -v
+
+  worker:
+    name: Worker on Node 24
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Worker tests (SQLite migration cases must run, not skip)
+        working-directory: deployment/backend
+        # Explicit bash adds pipefail, so a failing test is not hidden behind tee.
+        shell: bash
+        run: |
+          node --test --test-reporter=tap tests/*.test.mjs | tee "$RUNNER_TEMP/worker-tests.txt"
+          grep -q '^# skipped 0$' "$RUNNER_TEMP/worker-tests.txt"
+      - name: Build the Worker artifact
+        working-directory: deployment/backend
+        run: node scripts/build.mjs
+      - name: Frontend tests, if any
+        run: |
+          shopt -s nullglob
+          files=(tests/*.test.mjs)
+          if [ ${#files[@]} -gt 0 ]; then node --test "${files[@]}"; else echo 'No tests/*.test.mjs files'; fi
+      - name: Cloudflare frontend build
+        working-directory: deployment/cloudflare
+        run: |
+          node build.mjs
+          cmp public/index.html ../../app/index.html
