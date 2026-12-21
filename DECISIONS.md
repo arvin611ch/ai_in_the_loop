@@ -120,19 +120,24 @@ The generated CP2 ZIP is now untracked and remains ignored; rebuild it locally f
 
 簡惟捷 uses [`Jackson8787`](https://github.com/Jackson8787). The November schedule now shows this account to resolve the attribution gap identified in CP2. [PR #21](https://github.com/arvin611ch/ai_in_the_loop/pull/21) and [PR #22](https://github.com/arvin611ch/ai_in_the_loop/pull/22) show work under this account as an author.
 
-The first scheduled term runs from December 14 through 20. The following actions occurred during that single term. Times are in Taipei (UTC+8), verified against GitHub on December 19 at 23:42.
+This first term covered December 14–20. Times are in Taipei (UTC+8). The December 21 update reconciles the end of the shift with GitHub reviews, commits and the incoming steward’s record.
 
 | Date and time | Evidence | Outcome and reason |
 |---|---|---|
 | Dec 18 15:10 | [#19](https://github.com/arvin611ch/ai_in_the_loop/pull/19) | Merged the Cloudflare deployment setup into `jackson/cp3-study-workspace`. No formal approval recorded. |
 | Dec 19 23:13 | [#23 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/23#pullrequestreview-6424424353) | Tested the topic, note and guide limits. The rejected note retained its draft. Consistent Chinese messages were a follow-up suggestion. Merged into `jackson/cp3-board-navigation` at 23:14. |
-| Dec 19 23:25 | [#24 change request](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6424493468) | A one-digit source edit was hard to spot and a Markdown subheading lost its parent topic. Requested text highlighting and preservation of topic context. Awaiting revision and retest. |
+| Dec 19 23:25 | [#24 change request](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6424493468) | A one-digit source edit was hard to spot and a Markdown subheading lost its parent topic. Requested text highlighting and preservation of topic context. |
 | Dec 19 23:30 | [#26](https://github.com/arvin611ch/ai_in_the_loop/pull/26) | Merged automated Python and Worker checks into `jackson/cp3-study-workspace`. No formal approval recorded. |
 | Dec 19 23:33 | [#27 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/27#pullrequestreview-6424548824) | Compared both versions. The Worker avoids redundant room creation attempts and preserves the original member list. Suggested a concurrent first-open test. Merged into `jackson/cp3-study-workspace` at 23:33. |
+| Dec 20 04:26 | [#24 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6426179578) | Retested [fbf4b8c](https://github.com/arvin611ch/ai_in_the_loop/pull/24/commits/fbf4b8c7f2ce2fe2073c998f825dbb3a346bf298). Yellow highlighting identified the changed text and the retained topic headings showed which section changed. Approved both fixes. The PR remained open. |
+| Dec 20 16:46 | [#30 conflict resolution](https://github.com/arvin611ch/ai_in_the_loop/commit/975345b0238669a5d2e36bf4e2827410f2cc5d78) | Kept the Cloudflare link and CP3 setup instructions together after #20 reached main. |
+| Dec 20 16:47 | [#31 rotation proposal](https://github.com/arvin611ch/ai_in_the_loop/pull/31) | Opened the agreed daily rotation for December 21–24 so each member could serve again before the deadline. |
 
-GitHub records two approvals, one change request and four development-branch merges. The two merges without a recorded approval leave a gap under [review rule 3.1](AI_USAGE_GUIDELINES.md). Codex assisted with local test setups, English review wording and this log. The reviewer decided whether to approve or request changes.
+GitHub records three approvals, one change request and four development-branch merges. The two merges without a recorded approval leave a gap under [review rule 3.1](AI_USAGE_GUIDELINES.md). Codex assisted with local test setups, English review wording and this log. The reviewer decided whether to approve or request changes.
 
-Open at the time of review were [#20](https://github.com/arvin611ch/ai_in_the_loop/pull/20), [#24](https://github.com/arvin611ch/ai_in_the_loop/pull/24) and [#25](https://github.com/arvin611ch/ai_in_the_loop/pull/25). On December 20, we verified that the CP3 branch includes the limits and regression tests from #23 in [7bbcbb3](https://github.com/arvin611ch/ai_in_the_loop/commit/7bbcbb3e37134b0a7c192702afd60318683e38be). The November schedule places three second turns after the December 24 deadline. Revised dates still need team agreement. The handover and second term remain unconfirmed.
+The changes from #23 reached main through [7bbcbb3](https://github.com/arvin611ch/ai_in_the_loop/commit/7bbcbb3e37134b0a7c192702afd60318683e38be). Xiao merged #25 and #20 on December 20. Neither merge is included in the four above.
+
+**Shift close (updated December 21).** The eight open PRs at the end of December 20 were #24, #28, #29, #30, #31, #32, #33 and #34. Incoming steward C.W. Arvin Chiang recorded acknowledgment in [#35](https://github.com/arvin611ch/ai_in_the_loop/pull/35) and merged #30 and #31 on December 21. Those actions belong to his shift. This entry does not verify a LINE post or count Jackson’s scheduled December 24 turn as completed.
 
 ## 2026-11-29 — Show what each topic still needs before the guide can be published
 **What:** The server returns a `next_step` for every topic, the first unmet requirement in the order the board checks it: add notes, a second contributor, assign an owner, the owner adds a note, the owner confirms. Each open topic shows its next step, and the guide section lists every topic that blocks publishing, with a link that opens it. Python and the Worker compute the same codes, and both have a test for the order.
