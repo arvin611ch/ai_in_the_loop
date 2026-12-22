@@ -225,3 +225,22 @@ The CP3 development branch needs a repeatable classroom walkthrough without carr
 The CP3 branch needs a public deployment that any team member can update. The existing Worker already targets the Workers runtime with D1, so it now runs unchanged on Cloudflare. A single Worker serves `app/index.html` as static assets and the API on the same origin. That removes the CORS allowlist and the separate Pages copy from this path. The configuration lives in `deployment/cloudflare/`. Members invited to the Cloudflare account can deploy with `npx wrangler deploy`.
 
 Alternative rejected for now: Workers Builds deploys automatically on push, but it needs the Cloudflare GitHub app installed on this repository. The 100,000 daily request limit on the free plan and the one-second polling interval still need checking before a larger trial.
+
+## 2026-12-23 — CP3 steward handover and PR status
+
+**Scheduled handover:** 蕭群恩 (`xiao-0001`, December 22) → 王祥麟 (`Sean-Fang178`, December 23), per [#31](https://github.com/arvin611ch/ai_in_the_loop/pull/31). 蕭群恩 continued the review follow-up on December 23. Confirm the actual handover or any swap in LINE.
+**Open PRs:** #24, #29, #32, #33, #34, #35, #36
+**Acknowledged by incoming steward:** pending confirmation.
+
+| PR | Evidence and pending action |
+|---|---|
+| #28 | Merged as [`27c699e`](https://github.com/arvin611ch/ai_in_the_loop/pull/28) on December 23 at 00:03 Taipei time. A [post-merge note](https://github.com/arvin611ch/ai_in_the_loop/pull/28#issuecomment-7958339097) asks the author to reconcile the prompt log with the review checklist. |
+| #33 | [Review checks](https://github.com/arvin611ch/ai_in_the_loop/pull/33#issuecomment-7958339144) on the merge result of `cc92922` and `27c699e`: 36 Python tests, 23 Worker tests, and the Worker build passed. Author confirmation and human approval are pending. #36 depends on #33. |
+| #34 | [Review follow-up](https://github.com/arvin611ch/ai_in_the_loop/pull/34#issuecomment-7958339179) requests runnable Playwright setup and commands for all three page-function tests. |
+| #35 | [Review follow-up](https://github.com/arvin611ch/ai_in_the_loop/pull/35#issuecomment-7958339138) requests the human merge decision, a note on the AI-executed merges, and the presentation build reference. |
+| #24 | [Draft](https://github.com/arvin611ch/ai_in_the_loop/pull/24) targets `main`. Added the follow-up prompt log in `af73391`. Four Node tests and the Pages sync test passed. Author confirmation and review are pending. |
+| #29 | [Draft](https://github.com/arvin611ch/ai_in_the_loop/pull/29) targets `main`. `70a09e5` uses the local date in filenames and drops the internal topic flag. Two Node tests and the Pages sync test passed. Author confirmation and re-review are pending. |
+| #32 | [Changes requested](https://github.com/arvin611ch/ai_in_the_loop/pull/32). Await the session build reference and links to the task materials. |
+| #36 | [Stacked on #33](https://github.com/arvin611ch/ai_in_the_loop/pull/36). After #33 merges, retarget to `main` and review the resulting diff. |
+
+**Next scheduled handover:** 王祥麟 → 簡惟捷 on December 24. Confirm the open PR list again at handover.
