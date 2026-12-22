@@ -1171,7 +1171,7 @@
           members: state.members.map(({ name }) => name),
           topics: state.topics.map(({ room, hidden, ...topic }) => topic),
           publications: state.publications.map(({ room, ...publication }) => publication),
-          events: state.events,
+          events: state.events.map(({ room, ...event }) => event),
         };
       }
       function roomExportFilename(exportedAt) {

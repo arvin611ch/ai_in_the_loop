@@ -19,7 +19,7 @@ test('the serialized room export omits the invitation code', () => {
     members: [{ id: 'member-1', name: 'Alice' }],
     topics: [{ id: 1, room: code, hidden: 0, title: 'Joins' }],
     publications: [{ id: 1, room: code, guide: '## Joins' }],
-    events: [{ id: 1, action: 'publish', actor: 'Alice' }],
+    events: [{ id: 1, room: code, action: 'publish', actor: 'Alice' }],
   };
 
   const json = JSON.stringify(roomSnapshot(state));
@@ -29,7 +29,7 @@ test('the serialized room export omits the invitation code', () => {
   assert.deepEqual(exported.members, ['Alice']);
   assert.deepEqual(exported.topics, [{ id: 1, title: 'Joins' }]);
   assert.deepEqual(exported.publications, [{ id: 1, guide: '## Joins' }]);
-  assert.deepEqual(exported.events, state.events);
+  assert.deepEqual(exported.events, [{ id: 1, action: 'publish', actor: 'Alice' }]);
 });
 
 test('the export filename uses the local date while the timestamp remains UTC', () => {
