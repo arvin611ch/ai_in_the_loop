@@ -1169,10 +1169,16 @@
           revision: state.revision,
           name: state.name,
           members: state.members.map(({ name }) => name),
-          topics: state.topics.map(({ room, ...topic }) => topic),
+          topics: state.topics.map(({ room, hidden, ...topic }) => topic),
           publications: state.publications.map(({ room, ...publication }) => publication),
           events: state.events,
         };
+      }
+      function roomExportFilename(exportedAt) {
+        const date = new Date(exportedAt);
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return 'study-room-' + date.getFullYear() + '-' + month + '-' + day + '.json';
       }
       function download(name, text, type = 'text/plain;charset=utf-8') {
         const url = URL.createObjectURL(new Blob([text], { type }));
@@ -1276,7 +1282,7 @@
         if (op === 'export-room' && board) {
           const snapshot = roomSnapshot(board);
           download(
-            'study-room-' + snapshot.exportedAt.slice(0, 10) + '.json',
+            roomExportFilename(snapshot.exportedAt),
             JSON.stringify(snapshot, null, 2),
             'application/json;charset=utf-8',
           );
