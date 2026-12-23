@@ -15,6 +15,22 @@ Tool and model: Claude Code, Claude Fable 5.2 (`claude-fable-5-2`).
 5. It merged `main` into my two open branches (#33, #34), ran the tests (36 Python, 23 Worker, all passing) and pushed.
 6. It wrote the handover entry in `DECISIONS.md` that this PR adds.
 
+## 2026-12-23: after xiao-0001's review
+
+What I asked (verbatim):
+
+> #34 #35 一樣給我comment 我親自去留
+
+What the AI did: it drafted the wording of my author's review, which I posted on the PR. It then added the two items xiao-0001 asked for to the entry in `DECISIONS.md`, taken from that review. They are the merge decision with the rule it departed from, and the presentation build as a separate note dated 2026-12-23. The presentation build comes from Sean's record in #39. Neither the AI nor I ran `wrangler`.
+
 ## What I kept, changed or rejected
 
-To be filled in by me after I read the diff (see the PR checklist).
+I posted this as my author's review on the PR on 2026-12-23 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/35#pullrequestreview-6476323131)). Claude Code drafted the wording, and I posted it under my name.
+
+> Kept: the entry as written. The times and PR lists match GitHub, as xiao checked.
+>
+> Changed: nothing by hand.
+>
+> Rejected: nothing.
+>
+> Not done: the outgoing steward's LINE post is not linked.
