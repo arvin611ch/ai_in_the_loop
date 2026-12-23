@@ -10,7 +10,7 @@ Tool and model: OpenAI Codex (GPT-6).
 
 The original guide comparison was added in `a14f85f`. The follow-up `fbf4b8c` keeps Markdown subheadings under their topic and highlights the changed text. Those changes respond to the two cases in the [original review](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6424493468). The original model transcript was unavailable when this record was added.
 
-The December 23 follow-up adds this record for the review and leaves the comparison implementation as tested in `fbf4b8c`. The four comparison tests and Pages sync test passed locally. Author line review of the current pull request is pending.
+The December 23 follow-up adds this record for the review and leaves the comparison implementation as tested in `fbf4b8c`. The four comparison tests and Pages sync test passed locally. The author's line review was still pending when this paragraph was first written; it is recorded in the PR checklist, and the CRLF section below is the one change made after it.
 
 ## CRLF fix, 2026-12-23
 
@@ -29,3 +29,16 @@ the Python suite passing, so this test was the only thing in the repository affe
 The repository has no `.gitattributes`, so every checkout depends on the member's own
 `core.autocrlf`. `* text=auto eol=lf` would prevent this class of problem, but that is a
 team decision and is not in this pull request.
+
+## What I kept, changed or rejected
+
+Kept the comparison implementation as generated in `a14f85f` and `fbf4b8c`. Nothing in
+it was rewritten by hand, and the two findings from the first review were fixed through
+the tool rather than patched afterwards.
+
+Changed one line in `tests/guide-comparison.test.mjs` in `6850cc6`, after reproducing
+the CRLF failure Sean reported rather than taking the report at face value.
+
+Rejected nothing from the tool's output. Left out of this PR: a repository-wide
+`.gitattributes`, which would prevent the whole class of line-ending problem but is a
+team decision and not mine to make inside a feature PR.
