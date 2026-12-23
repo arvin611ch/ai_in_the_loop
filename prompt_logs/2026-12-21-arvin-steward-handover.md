@@ -23,6 +23,8 @@ What I asked (verbatim):
 
 What the AI did: it drafted the wording of my author's review, which I posted on the PR. It then added the two items xiao-0001 asked for to the entry in `DECISIONS.md`, taken from that review. They are the merge decision with the rule it departed from, and the presentation build as a separate note dated 2026-12-23. The presentation build comes from Sean's record in #39. Neither the AI nor I ran `wrangler`.
 
+Later the same day xiao-0001 pointed out that the 03:57 timestamp may be UTC, which would put the deployment after the presentation. I had asked `這樣就好了？ 我跟他們說了`. The AI rewrote the presentation-build note so that it no longer concludes which version was shown. It added what GitHub shows about the timing (commit 828dabb at 03:58:59 +08:00, and #36 opened at 03:59 Taipei time with the interim demo already in its description) and says that only someone on the Cloudflare account can settle it.
+
 ## What I kept, changed or rejected
 
 I posted this as my author's review on the PR on 2026-12-23 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/35#pullrequestreview-6476323131)). Claude Code drafted the wording, and I posted it under my name.
