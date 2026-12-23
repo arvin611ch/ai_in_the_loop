@@ -20,7 +20,7 @@ The session results. The sheet stays blank until the session data exists. Claude
 
 ## Human judgment
 
-To be completed by 王祥麟.
+I read the diff on 2026-12-23 and kept it as written.
 
 ## Session 1 deployed version
 
