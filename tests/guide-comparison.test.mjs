@@ -2,7 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8');
+// Normalised: a CRLF checkout (core.autocrlf=true on Windows) otherwise breaks the
+// literal newline searched for below, and indexOf returns -1.
+const html = readFileSync(new URL('../app/index.html', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const script = html.split('<script>').at(-1).split('</script>')[0];
 new Function(script);
 const compare = new Function(
