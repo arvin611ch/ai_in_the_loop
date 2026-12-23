@@ -21,3 +21,10 @@ The session results. The sheet stays blank until the session data exists. Claude
 ## Human judgment
 
 To be completed by 王祥麟.
+
+## Session 1 deployed version
+
+> 第一場 跑過了
+> 並且 去 補完要做的
+
+Claude Code read `npx wrangler deployments list` and the D1 room list. The only room created on 2026-12-20 with the set B topics is "Musk 測試組". Its board actions ran from 18:05 to 18:07 Taipei time. Version `9e0d671a` (`main 3dc0e97`) was live from 17:03 to 19:11, so the sheet records that version and the room name. The other session 1 fields were not filled in.
