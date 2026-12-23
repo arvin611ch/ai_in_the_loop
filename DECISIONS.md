@@ -232,3 +232,20 @@ Alternative rejected for now: Workers Builds deploys automatically on push, but 
 **Alternatives rejected:** Blocking confirmation while any note is flagged. That turns review into a unanimous vote, which the README says it is not, and one member could hold a topic open. Printing the objecting notes in full. A note can be 8,000 characters, and a name is enough for the reader to ask. Clearing the flags on confirmation. That would erase the only record of who objected.
 **Limits:** The line reflects the checkbox. A member who was overruled without ticking it is not named. A flag stays until its writer edits the note, and that edit reopens the topic for the owner.
 **Led by:** 江晟維 (arvin611ch). The finding is from his Week 15 lab. Claude Code chose this fix and wrote it when he asked it to complete his CP3 work. PR: arvin/guide-open-objections.
+
+## 2026-12-21 — Steward handover: 簡惟捷 → C.W. Arvin Chiang
+**Open PRs:** #24, #28, #29, #30, #31, #32, #33, #34
+**Acknowledged by incoming steward:** yes, 2026-12-21
+
+**Steward actions on 2026-12-21** (Taipei time):
+- 01:10. Version check. The live board at https://study-alignment-board.iamsean2017.workers.dev/ served a 66,387-byte page that matches no commit on `main`. It includes the guide comparison from #24 and the room export from #29.
+- 01:20. Reviewed and approved #30 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/30#pullrequestreview-6431494900)), then merged it as 5e822bd.
+- 01:21. Merged #31 as f227c15. It was approved on 2026-12-20 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/31#pullrequestreview-6430623310)).
+- #29 stays open. It is a draft, its base is a branch that #20 already merged, and the requested test is missing ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7891125222)).
+- Open after these actions: #24, #28, #29, #32, #33, #34.
+
+**Added 2026-12-23 after xiao-0001's review** ([author's review](https://github.com/arvin611ch/ai_in_the_loop/pull/35#pullrequestreview-6476323131)):
+- Merge decision. Arvin decided to merge #30 and #31 and gave the instruction in a Claude Code session at about 01:20 on 2026-12-21. The instruction is quoted in `prompt_logs/2026-12-21-arvin-steward-handover.md`. Claude Code then posted his approval of #30 and carried out both merges under his account. `AI_USAGE_GUIDELINES.md` §1 says the team does not use Codex or Claude Code to approve a pull request or to merge code. Both actions departed from that rule.
+- Presentation build. This note was written on 2026-12-23 and is not part of the 01:10 check above. The 10:10 presentation on 2026-12-21 cannot be tied to a commit, and it is not yet settled which deployment the live board served. Sean's handover record in [#39](https://github.com/arvin611ch/ai_in_the_loop/pull/39) shows Cloudflare version `9f7c2e7c`, created 2026-12-21 03:57, as the latest deployment on 2026-12-23. That record does not say which time zone the timestamp is in. If it is Taipei time, the live board served `9f7c2e7c` during the presentation. If it is UTC, it is 11:57 Taipei time, after the presentation, and then no deployment can be tied to the presentation. Two records on GitHub fit Taipei time. Commit 828dabb on #36 is stamped 03:58:59 +08:00, and #36 was opened at 03:59 Taipei time with a description that already mentions the interim Cloudflare demo. Neither settles it. Someone on the Cloudflare account has to check whether the timestamp in `npx wrangler deployments list` ends in `Z`. Arvin is not on that account and did not run `wrangler`.
+
+**AI assistance:** Claude Code ran the checks, wrote the review and the comments, and carried out the two merges on Arvin's machine at his direction. Each review and comment says so. Claude Code also wrote the 2026-12-23 addition from Arvin's author's review.
