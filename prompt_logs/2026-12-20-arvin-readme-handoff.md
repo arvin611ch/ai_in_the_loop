@@ -22,4 +22,12 @@ Tool and model: Claude Code, Claude Fable 5.2 (`claude-fable-5-2`).
 
 ## What I kept, changed or rejected
 
-To be filled in by me after I read the diff (see the PR checklist).
+I posted this as my author's review on the PR on 2026-12-23 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/34#pullrequestreview-6476317405)). Claude Code drafted the wording when I asked for it (`#34 #35 一樣給我comment 我親自去留`), and I posted it under my name.
+
+> Kept: all five edits, and the warning that `browser-collaboration.cjs` creates its room before it opens the browser.
+>
+> Changed: nothing by hand.
+>
+> Rejected: adding an install command for `playwright-cli` that nobody has run. The README names the package and stops there.
+>
+> Not done: xiao asked for a tested install command and a run command for each of the three scripts. That is still open, and so is saying that Node 22.19 applies to Wrangler only. I have not run the browser tests myself.
