@@ -200,7 +200,10 @@ class BoardTests(unittest.TestCase):
     def test_page_reads_guide_current_instead_of_rebuilding_the_guide(self):
         page = (Path(__file__).resolve().parents[1] / 'app' / 'index.html').read_text(encoding='utf-8')
         self.assertIn('board.guide_current', page)
-        self.assertNotIn('Reviewed by', page)  # the guide layout lives in the two backends only
+        # The page never writes guide text. These two strings exist only where a guide is built.
+        # 'Reviewed by' is not checked: the guide comparison in #24 reads it to find where a topic ends.
+        self.assertNotIn('(not recorded)', page)
+        self.assertNotIn('Disagreement flagged by', page)
 
     def test_guide_matches_the_fixture_shared_with_the_worker(self):
         golden = json.loads((Path(__file__).parent / 'fixtures' / 'guide-golden.json').read_text(encoding='utf-8'))

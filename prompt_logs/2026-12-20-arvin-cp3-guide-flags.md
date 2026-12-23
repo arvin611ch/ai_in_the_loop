@@ -46,6 +46,8 @@ Checks the AI ran (2026-12-23, Python 3.12, Node 24):
 - `git merge-tree` shows that #36, which is stacked on this branch, still merges cleanly.
 - A two-person run in headless Chromium on a throwaway local board, with Alice and Bob in separate browser contexts and Bob on a 420 px screen. It made 18 checks and all passed. After version 1 the publish button reads 已是最新版 and is disabled for both members, also after a reload. When Bob rewords his note and keeps the flag, and Alice confirms the same words, the button still reads 已是最新版 and no second version exists. When Bob withdraws the flag and Alice confirms the same words, the button is enabled again and version 2 has no disagreement line. No page or console errors.
 
+Second commit the same day. While re-reviewing #24 for me, the AI merged #24 and this branch onto `main` together. `test_page_reads_guide_current_instead_of_rebuilding_the_guide` failed, because it required that the page never contains `Reviewed by`, and the guide comparison in #24 reads that line to find where a topic ends. Git reported no conflict in the test file, so `main` would have turned red after the second of the two merges. The test now checks for `(not recorded)` and `Disagreement flagged by`, which appear only where a guide is built. The page on `main`, which still builds the guide itself, contains `(not recorded)`, so the test still catches what it was written for. With the change, 37 Python tests pass on this branch and on #24 plus this branch.
+
 Not done: nobody has tried the page by hand, and it has not run against a deployed Worker.
 
 ## What I kept, changed or rejected
