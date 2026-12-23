@@ -76,7 +76,7 @@ Open a topic and use the write shortcut to focus the editor. Longer text opens a
 
 Each room supports 200 active topics and 100 guide versions. Each topic holds up to 100 notes. At the limit you can still edit notes, remove an empty topic to free a slot, or resubmit the latest guide unchanged.
 
-Publishing the same guide again returns the current version. A changed title, conclusion, source or reviewer can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
+Publishing the same guide again returns the current version. A changed title, conclusion, source, reviewer or disagreement flag can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
 
 ## Export a room
 
@@ -84,7 +84,7 @@ Open 讀書小組 and choose 匯出小組資料 JSON to save the room as last sy
 
 ## Scope and limitations
 
-Use nicknames and non-sensitive examples in trusted groups. Anyone with the link can read and contribute. Member IDs distinguish records, but participants choose their own names and can reuse a name. The development server is for local use. Humans flag disagreements and verify sources. Two different contributor names and a contributing owner are required for confirmation.
+Use nicknames and non-sensitive examples in trusted groups. Anyone with the link can read and contribute. Member IDs distinguish records, but participants choose their own names and can reuse a name. The development server is for local use. Humans flag disagreements and verify sources. The topic owner alone confirms a conclusion, so a confirmed topic can still hold notes marked as disagreeing. The published guide names those members in a `Disagreement flagged by:` line under the topic's conclusion. A member who objected without ticking the box is not named. Two different contributor names and a contributing owner are required for confirmation.
 
 The activity view exports the latest 1,000 successful actions per room as JSON, newest first. Each record includes a UTC timestamp, nickname, action, topic ID and title where applicable, and a disagreement flag for note submissions and edits. Use a separate room per trial. Record baseline time, facilitator interventions and clarification questions separately. Board actions alone cannot establish whether the tool improved outcomes.
 
