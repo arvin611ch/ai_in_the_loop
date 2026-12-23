@@ -757,6 +757,9 @@
           'owner must add a note': t.owner + ' 需要先寫筆記',
           'owner confirms': '等待 ' + t.owner + ' 確認結論',
         })[t.next_step] || '已由 ' + t.resolver + ' 確認';
+      // Members whose notes on this topic are marked as disagreeing. The backends print the same
+      // names in the published guide (flagged_by in app/server.py, flaggedBy in the Worker).
+      const flagged = (t) => [...new Set(t.notes.filter((n) => n.disputed).map((n) => n.author))];
       const badge = (k) =>
         `<span class="status"><i class="dot" style="--tone:${states[k][1]}"></i>${states[k][0]}</span>`;
       const timestamp = (s) => new Date(s.replace(' ', 'T') + 'Z').toLocaleString('zh-TW', { hour12: false });
@@ -865,7 +868,7 @@
       function groupMenu() {
         const url = location.href.split('#')[0] + '#' + room;
         popup(`<h2>讀書小組</h2>
- ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small></section>` : ''}
+ ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small><p>${btn('export-room', '匯出小組資料 JSON')}</p></section>` : ''}
  <form id="switch"><label>加入其他小組<input name="code" required placeholder="邀請碼或連結"></label><button>切換小組</button></form>
  <form data-api="create"><label>建立新小組<input name="name" data-limit="80" required placeholder="例如 資料庫期末複習"></label>${nameInput()}<button class="primary">建立並加入</button></form>
  ${btn('home', '回共用示範組')}<p class="muted">持有連結的人可讀寫，名字由本人填寫。${['127.0.0.1', 'localhost'].includes(location.hostname) ? '這個本機連結只能在同一台電腦開啟。' : ''}請勿放入私人資料。</p>`);
@@ -1107,23 +1110,8 @@
         $('#overview').hidden = view === 'mine';
         $('#progress').textContent =
           '已確認 ' + (topics.length - remaining) + ' / ' + topics.length + ' 個主題';
-        const same =
-          !!board.publications.length &&
-          !remaining &&
-          board.publications[0].guide ===
-            topics
-              .map(
-                (t) =>
-                  '## ' +
-                  t.title +
-                  '\n\n' +
-                  t.resolution +
-                  '\n\nSource: ' +
-                  (t.source || '(not recorded)') +
-                  '\n\nReviewed by: ' +
-                  t.resolver,
-              )
-              .join('\n\n');
+        // The server compares the newest guide with what publishing would store now.
+        const same = !!board.guide_current;
         $('#publish').disabled = !!remaining || !topics.length || same;
         $('#publish').textContent = same ? '已是最新版' : '發布指南';
         const cap = board.storage;
@@ -1359,7 +1347,7 @@
  <div role="alert" class="alert"></div>
  <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${t.notes.length >= 2 ? '<button type="button" data-do="compare" aria-expanded="false" aria-controls="comparison">比較筆記</button>' : ''}${eligible ? btn('review', '整理結論') : ''}</div>
  <div id="comparison" hidden></div>
- <div class="callout">${esc(step(t))}${t.resolution ? `${excerpt(t.resolution, 'resolution')}<small>參考依據　${esc(t.source)}</small>` : ''}</div>
+ <div class="callout">${esc(step(t))}${t.resolution ? `${excerpt(t.resolution, 'resolution')}<small>參考依據　${esc(t.source)}</small>${flagged(t).length ? `<small>指南會註明有不同意見　${esc(flagged(t).join('、'))}</small>` : ''}` : ''}</div>
  <div class="overview-notes">
  <h3>組員筆記 · ${t.notes.length}${disagreements ? '　<span class="dissent">' + disagreements + (t.resolution ? ' 則曾提出異議' : ' 則異議待核對') + '</span>' : ''}</h3>
  ${t.notes.map((n, i) => `<article><small>第 ${i + 1} 則　</small><b>${esc(n.author)}</b>　<small>信心${confidence[n.confidence]}${n.disputed ? ' · 有不同意見' : ''}</small>${excerpt(n.explanation, n.id)}${n.author === actor ? '<details><summary>編輯筆記</summary>' + noteForm(n) + '</details>' : ''}</article>`).join('')}
@@ -1368,7 +1356,7 @@
    member()
      ? `<section><small>未送出的內容暫存在此分頁。變更筆記、題名或負責人後，需重新確認結論。</small>${noteForm()}</section>
  <form data-api="owner"><label>負責人<select required name="owner"><option value="">選擇組員</option>${board.members.map((m) => `<option ${m.name === t.owner ? 'selected' : ''} value="${esc(m.name)}">${esc(m.name)}</option>`).join('')}</select></label><button>指派負責人</button></form>
- ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution" placeholder="各方同意什麼？分歧在哪裡？寫下核對結果與適用條件。">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label><button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
+ ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution" placeholder="各方同意什麼？分歧在哪裡？寫下核對結果與適用條件。">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label>${flagged(t).length ? `<small>${esc(flagged(t).join('、'))} 標記了不同意見。確認後，發布的指南會列出這些名字。</small>` : ''}<button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
      : ''
  }`;
         for (const f of detail.querySelectorAll('form')) {
@@ -1406,8 +1394,26 @@
         if (f.elements.disputed) v.disputed = f.elements.disputed.checked;
         return v;
       }
-      function download(name, text) {
-        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      function roomSnapshot(state) {
+        return {
+          formatVersion: 1,
+          exportedAt: new Date().toISOString(),
+          revision: state.revision,
+          name: state.name,
+          members: state.members.map(({ name }) => name),
+          topics: state.topics.map(({ room, hidden, ...topic }) => topic),
+          publications: state.publications.map(({ room, ...publication }) => publication),
+          events: state.events.map(({ room, ...event }) => event),
+        };
+      }
+      function roomExportFilename(exportedAt) {
+        const date = new Date(exportedAt);
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return 'study-room-' + date.getFullYear() + '-' + month + '-' + day + '.json';
+      }
+      function download(name, text, type = 'text/plain;charset=utf-8') {
+        const url = URL.createObjectURL(new Blob([text], { type }));
         const a = document.createElement('a');
         a.href = url;
         a.download = name;
@@ -1533,6 +1539,14 @@
         if (op === 'remove' && confirm('確定刪除這個空主題？'))
           save('remove', { topic: current.id, version: current.version });
         if (op === 'export') download('activity.json', JSON.stringify(board.events, null, 2));
+        if (op === 'export-room' && board) {
+          const snapshot = roomSnapshot(board);
+          download(
+            roomExportFilename(snapshot.exportedAt),
+            JSON.stringify(snapshot, null, 2),
+            'application/json;charset=utf-8',
+          );
+        }
         if (op === 'download')
           download('study-guide-' + arg + '.md', board.publications.find((p) => p.id === Number(arg)).guide);
       };

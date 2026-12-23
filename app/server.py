@@ -27,6 +27,29 @@ def next_step(topic):
     return 'owner confirms'
 
 
+def flagged_by(topic):
+    """Names of the members whose notes on this topic are marked as disagreeing, in note order."""
+    return list(dict.fromkeys(n['author'] for n in topic['notes'] if n['disputed']))
+
+
+def guide_text(topics):
+    """The Markdown that publishing stores. Same layout as guideText in the Worker.
+
+    A confirmed topic can still hold notes marked as disagreeing, because the owner alone
+    confirms. The guide names who flagged them, so a reader of the download can ask.
+    The line sits right under the conclusion. "Reviewed by" stays the last line of a topic.
+    """
+    sections = []
+    for t in topics:
+        flagged = flagged_by(t)
+        sections.append(
+            f"## {t['title']}\n\n{t['resolution']}\n\n"
+            + (f"Disagreement flagged by: {', '.join(flagged)}\n\n" if flagged else '')
+            + f"Source: {t['source'] or '(not recorded)'}\n\nReviewed by: {t['resolver']}"
+        )
+    return '\n\n'.join(sections)
+
+
 class Board:
     def __init__(self, path):
         self.path = str(path)
@@ -128,6 +151,14 @@ class Board:
             )
             topic['next_step'] = next_step(topic)
             topics.append(topic)
+        publications = [
+            dict(p)
+            # Match the Worker: guide versions start at 1 in each room.
+            for p in db.execute(
+                'SELECT ROW_NUMBER() OVER (ORDER BY p.id) AS id, created, publisher, guide, room '
+                'FROM publications p WHERE room=? ORDER BY p.id DESC', (room,)
+            )
+        ]
         return {
             'revision': revision,
             'room': room,
@@ -143,14 +174,15 @@ class Board:
                 )
             ],
             'topics': topics,
-            'publications': [
-                dict(p)
-                # Match the Worker: guide versions start at 1 in each room.
-                for p in db.execute(
-                    'SELECT ROW_NUMBER() OVER (ORDER BY p.id) AS id, created, publisher, guide, room '
-                    'FROM publications p WHERE room=? ORDER BY p.id DESC', (room,)
-                )
-            ],
+            'publications': publications,
+            # True when publishing now would repeat the newest guide. The page reads this
+            # instead of rebuilding the guide text itself.
+            'guide_current': bool(
+                topics
+                and publications
+                and all(t['status'] == 'agreed' for t in topics)
+                and publications[0]['guide'] == guide_text(topics)
+            ),
         }
 
     def mutate(self, action, data, room=1):
@@ -189,11 +221,7 @@ class Board:
                 topics = state['topics']
                 if not topics or any(t['status'] != 'agreed' for t in topics):
                     raise ValueError('Every topic must be covered and explicitly agreed before publishing')
-                guide = '\n\n'.join(
-                    f"## {t['title']}\n\n{t['resolution']}\n\n"
-                    f"Source: {t['source'] or '(not recorded)'}\n\nReviewed by: {t['resolver']}"
-                    for t in topics
-                )
+                guide = guide_text(topics)
                 history = state['publications']
                 if history and history[0]['guide'] == guide:
                     return {**state, 'duplicate': True}

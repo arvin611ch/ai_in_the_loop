@@ -95,7 +95,7 @@ At each change of shift, the outgoing steward lists open PRs in LINE. The incomi
 | 2026-09-21 – 2026-11-29 | C.W. Arvin Chiang (`arvin611ch`), initial steward |
 | 2026-11-30 – 2026-12-06 | 蕭群恩 (`xiao-0001`) |
 | 2026-12-07 – 2026-12-13 | 王祥麟 (`Sean-Fang178`) |
-| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle to confirm) |
+| 2026-12-14 – 2026-12-20 | 簡惟捷 (`Jackson8787`, identified 2026-12-19) |
 | 2026-12-21 – CP3 | C.W. Arvin Chiang (`arvin611ch`) |
 
 **Handover:** On the first day of each period the outgoing steward posts the open PRs in the LINE group, and the incoming steward replies to confirm. A swap between two members is allowed; record it here as a new entry.
@@ -111,11 +111,11 @@ At each change of shift, the outgoing steward lists open PRs in LINE. The incomi
 |---|---|---|
 | 2026-11-30 – 2026-12-06 | 蕭群恩 (`xiao-0001`) | 王祥麟 |
 | 2026-12-07 – 2026-12-13 | 王祥麟 (`Sean-Fang178`) | 簡惟捷 |
-| 2026-12-14 – 2026-12-20 | 簡惟捷 (GitHub handle pending) | C.W. Arvin Chiang |
+| 2026-12-14 – 2026-12-20 | 簡惟捷 (`Jackson8787`, identified 2026-12-19) | C.W. Arvin Chiang |
 | 2026-12-21 – 2026-12-27 | C.W. Arvin Chiang (`arvin611ch`) | 蕭群恩 |
 | 2026-12-28 – 2027-01-03 | 蕭群恩 | 王祥麟 |
 | 2027-01-04 – 2027-01-10 | 王祥麟 | 簡惟捷 |
-| 2027-01-11 – 2027-01-17 | 簡惟捷 | C.W. Arvin Chiang |
+| 2027-01-11 – 2027-01-17 | 簡惟捷 (`Jackson8787`) | C.W. Arvin Chiang |
 
 **Handover record:** At each handover the incoming steward adds a dated entry here, using the template below. The outgoing steward's LINE post is no longer the only record.
 
@@ -128,6 +128,29 @@ At each change of shift, the outgoing steward lists open PRs in LINE. The incomi
 **Why:** CP1 §1 says everyone serves as steward at least twice, and the first table gave three of us only one turn. With a second round, everyone serves twice by 2027-01-17. Arvin's initial term (2026-09-21 – 2026-11-29) counts as his first turn. If CP3 falls before 2027-01-17, the team shortens the remaining periods in a new entry instead of dropping anyone's turn. The alternate column closes the review gap when the steward opens a PR.
 **Alternative rejected:** Amending the charter down to one turn each. That would quietly weaken a CP1 commitment.
 **Led by:** 王祥麟 (proposal). Takes effect once another member approves this PR.
+
+## 2026-12-19 — 簡惟捷’s first steward rotation and review decisions
+
+簡惟捷 uses [`Jackson8787`](https://github.com/Jackson8787). The November schedule now shows this account to resolve the attribution gap identified in CP2. [PR #21](https://github.com/arvin611ch/ai_in_the_loop/pull/21) and [PR #22](https://github.com/arvin611ch/ai_in_the_loop/pull/22) show work under this account as an author.
+
+This first term covered December 14–20. Times are in Taipei (UTC+8). The December 21 update reconciles the end of the shift with GitHub reviews, commits and the incoming steward’s record.
+
+| Date and time | Evidence | Outcome and reason |
+|---|---|---|
+| Dec 18 15:10 | [#19](https://github.com/arvin611ch/ai_in_the_loop/pull/19) | Merged the Cloudflare deployment setup into `jackson/cp3-study-workspace`. No formal approval recorded. |
+| Dec 19 23:13 | [#23 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/23#pullrequestreview-6424424353) | Tested the topic, note and guide limits. The rejected note retained its draft. Consistent Chinese messages were a follow-up suggestion. Merged into `jackson/cp3-board-navigation` at 23:14. |
+| Dec 19 23:25 | [#24 change request](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6424493468) | A one-digit source edit was hard to spot and a Markdown subheading lost its parent topic. Requested text highlighting and preservation of topic context. |
+| Dec 19 23:30 | [#26](https://github.com/arvin611ch/ai_in_the_loop/pull/26) | Merged automated Python and Worker checks into `jackson/cp3-study-workspace`. No formal approval recorded. |
+| Dec 19 23:33 | [#27 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/27#pullrequestreview-6424548824) | Compared both versions. The Worker avoids redundant room creation attempts and preserves the original member list. Suggested a concurrent first-open test. Merged into `jackson/cp3-study-workspace` at 23:33. |
+| Dec 20 04:26 | [#24 approval](https://github.com/arvin611ch/ai_in_the_loop/pull/24#pullrequestreview-6426179578) | Retested [fbf4b8c](https://github.com/arvin611ch/ai_in_the_loop/pull/24/commits/fbf4b8c7f2ce2fe2073c998f825dbb3a346bf298). Yellow highlighting identified the changed text and the retained topic headings showed which section changed. Approved both fixes. The PR remained open. |
+| Dec 20 16:46 | [#30 conflict resolution](https://github.com/arvin611ch/ai_in_the_loop/commit/975345b0238669a5d2e36bf4e2827410f2cc5d78) | Kept the Cloudflare link and CP3 setup instructions together after #20 reached main. |
+| Dec 20 16:47 | [#31 rotation proposal](https://github.com/arvin611ch/ai_in_the_loop/pull/31) | Opened the agreed daily rotation for December 21–24 so each member could serve again before the deadline. |
+
+GitHub records three approvals, one change request and four development-branch merges. The two merges without a recorded approval leave a gap under [review rule 3.1](AI_USAGE_GUIDELINES.md). Codex assisted with local test setups, English review wording and this log. The reviewer decided whether to approve or request changes.
+
+The changes from #23 reached main through [7bbcbb3](https://github.com/arvin611ch/ai_in_the_loop/commit/7bbcbb3e37134b0a7c192702afd60318683e38be). Xiao merged #25 and #20 on December 20. Neither merge is included in the four above.
+
+**Shift close (updated December 21).** The eight open PRs at the end of December 20 were #24, #28, #29, #30, #31, #32, #33 and #34. Incoming steward C.W. Arvin Chiang recorded acknowledgment in [#35](https://github.com/arvin611ch/ai_in_the_loop/pull/35) and merged #30 and #31 on December 21. Those actions belong to his shift. This entry does not verify a LINE post or count Jackson’s scheduled December 24 turn as completed.
 
 ## 2026-11-29 — Show what each topic still needs before the guide can be published
 **What:** The server returns a `next_step` for every topic, the first unmet requirement in the order the board checks it: add notes, a second contributor, assign an owner, the owner adds a note, the owner confirms. Each open topic shows its next step, and the guide section lists every topic that blocks publishing, with a link that opens it. Python and the Worker compute the same codes, and both have a test for the order.
@@ -202,6 +225,13 @@ The CP3 development branch needs a repeatable classroom walkthrough without carr
 The CP3 branch needs a public deployment that any team member can update. The existing Worker already targets the Workers runtime with D1, so it now runs unchanged on Cloudflare. A single Worker serves `app/index.html` as static assets and the API on the same origin. That removes the CORS allowlist and the separate Pages copy from this path. The configuration lives in `deployment/cloudflare/`. Members invited to the Cloudflare account can deploy with `npx wrangler deploy`.
 
 Alternative rejected for now: Workers Builds deploys automatically on push, but it needs the Cloudflare GitHub app installed on this repository. The 100,000 daily request limit on the free plan and the one-second polling interval still need checking before a larger trial.
+
+## 2026-12-20 — The published guide names who flagged a disagreement
+**What:** When a confirmed topic still has notes marked 有不同意見, its section in the published guide gets a `Disagreement flagged by:` line right under the conclusion, with the names of those members, once each, in note order. `Reviewed by:` stays the last line of a topic, because the guide comparison in PR #24 splits topics there. The topic page tells the owner the same thing before and after confirming. Both backends build the guide in one function each (`guide_text` in `app/server.py`, `guideText` in the Worker), and `tests/fixtures/guide-golden.json` makes both test suites publish the same text. The page no longer rebuilds the guide to decide whether the publish button is needed. It reads a new `guide_current` value from the server.
+**Why:** The Week 15 ethics review (2026-12-17) ran the case where the owner confirms their own answer over a teammate's objection. The guide was identical, character for character, to the guide of a group that agreed. This happened in 4 of 4 tries, on `main` and on the CP3 branch. A classmate who only gets the download saw a source and "Reviewed by" and had no reason to check. `EVALUATION_PLAN.md` rejects AI summaries because one "could hide a factual disagreement", and our own guide did that without AI.
+**Alternatives rejected:** Blocking confirmation while any note is flagged. That turns review into a unanimous vote, which the README says it is not, and one member could hold a topic open. Printing the objecting notes in full. A note can be 8,000 characters, and a name is enough for the reader to ask. Clearing the flags on confirmation. That would erase the only record of who objected.
+**Limits:** The line reflects the checkbox. A member who was overruled without ticking it is not named. A flag stays until its writer edits the note, and that edit reopens the topic for the owner.
+**Led by:** 江晟維 (arvin611ch). The finding is from his Week 15 lab. Claude Code chose this fix and wrote it when he asked it to complete his CP3 work. PR: arvin/guide-open-objections.
 
 ## 2026-12-21 — Steward handover: 簡惟捷 → C.W. Arvin Chiang
 **Open PRs:** #24, #28, #29, #30, #31, #32, #33, #34
