@@ -226,19 +226,51 @@ The CP3 branch needs a public deployment that any team member can update. The ex
 
 Alternative rejected for now: Workers Builds deploys automatically on push, but it needs the Cloudflare GitHub app installed on this repository. The 100,000 daily request limit on the free plan and the one-second polling interval still need checking before a larger trial.
 
+## 2026-12-20 — The published guide names who flagged a disagreement
+**What:** When a confirmed topic still has notes marked 有不同意見, its section in the published guide gets a `Disagreement flagged by:` line right under the conclusion, with the names of those members, once each, in note order. `Reviewed by:` stays the last line of a topic, because the guide comparison in PR #24 splits topics there. The topic page tells the owner the same thing before and after confirming. Both backends build the guide in one function each (`guide_text` in `app/server.py`, `guideText` in the Worker), and `tests/fixtures/guide-golden.json` makes both test suites publish the same text. The page no longer rebuilds the guide to decide whether the publish button is needed. It reads a new `guide_current` value from the server.
+**Why:** The Week 15 ethics review (2026-12-17) ran the case where the owner confirms their own answer over a teammate's objection. The guide was identical, character for character, to the guide of a group that agreed. This happened in 4 of 4 tries, on `main` and on the CP3 branch. A classmate who only gets the download saw a source and "Reviewed by" and had no reason to check. `EVALUATION_PLAN.md` rejects AI summaries because one "could hide a factual disagreement", and our own guide did that without AI.
+**Alternatives rejected:** Blocking confirmation while any note is flagged. That turns review into a unanimous vote, which the README says it is not, and one member could hold a topic open. Printing the objecting notes in full. A note can be 8,000 characters, and a name is enough for the reader to ask. Clearing the flags on confirmation. That would erase the only record of who objected.
+**Limits:** The line reflects the checkbox. A member who was overruled without ticking it is not named. A flag stays until its writer edits the note, and that edit reopens the topic for the owner.
+**Led by:** 江晟維 (arvin611ch). The finding is from his Week 15 lab. Claude Code chose this fix and wrote it when he asked it to complete his CP3 work. PR: arvin/guide-open-objections.
+
+## 2026-12-21 — Steward handover: 簡惟捷 → C.W. Arvin Chiang
+**Open PRs:** #24, #28, #29, #30, #31, #32, #33, #34
+**Acknowledged by incoming steward:** yes, 2026-12-21
+
+**Steward actions on 2026-12-21** (Taipei time):
+- 01:10. Version check. The live board at https://study-alignment-board.iamsean2017.workers.dev/ served a 66,387-byte page that matches no commit on `main`. It includes the guide comparison from #24 and the room export from #29.
+- 01:20. Reviewed and approved #30 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/30#pullrequestreview-6431494900)), then merged it as 5e822bd.
+- 01:21. Merged #31 as f227c15. It was approved on 2026-12-20 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/31#pullrequestreview-6430623310)).
+- #29 stays open. It is a draft, its base is a branch that #20 already merged, and the requested test is missing ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7891125222)).
+- Open after these actions: #24, #28, #29, #32, #33, #34.
+
+**Added 2026-12-23 after xiao-0001's review** ([author's review](https://github.com/arvin611ch/ai_in_the_loop/pull/35#pullrequestreview-6476323131)):
+- Merge decision. Arvin decided to merge #30 and #31 and gave the instruction in a Claude Code session at about 01:20 on 2026-12-21. The instruction is quoted in `prompt_logs/2026-12-21-arvin-steward-handover.md`. Claude Code then posted his approval of #30 and carried out both merges under his account. `AI_USAGE_GUIDELINES.md` §1 says the team does not use Codex or Claude Code to approve a pull request or to merge code. Both actions departed from that rule.
+- Presentation build. This note was written on 2026-12-23 and is not part of the 01:10 check above. The 10:10 presentation on 2026-12-21 cannot be tied to a commit, and it is not yet settled which deployment the live board served. Sean's handover record in [#39](https://github.com/arvin611ch/ai_in_the_loop/pull/39) shows Cloudflare version `9f7c2e7c`, created 2026-12-21 03:57, as the latest deployment on 2026-12-23. That record does not say which time zone the timestamp is in. If it is Taipei time, the live board served `9f7c2e7c` during the presentation. If it is UTC, it is 11:57 Taipei time, after the presentation, and then no deployment can be tied to the presentation. Two records on GitHub fit Taipei time. Commit 828dabb on #36 is stamped 03:58:59 +08:00, and #36 was opened at 03:59 Taipei time with a description that already mentions the interim Cloudflare demo. Neither settles it. Someone on the Cloudflare account has to check whether the timestamp in `npx wrangler deployments list` ends in `Z`. Arvin is not on that account and did not run `wrangler`.
+
+**AI assistance:** Claude Code ran the checks, wrote the review and the comments, and carried out the two merges on Arvin's machine at his direction. Each review and comment says so. Claude Code also wrote the 2026-12-23 addition from Arvin's author's review.
+
 ## 2026-12-23 — Steward handover: 蕭群恩 → 王祥麟
-**Open PRs:** #24, #29, #32, #33, #34, #35, #36
+**Open PRs:** #24, #29, #32, #33, #34, #35, #36, #37, #38 (at acknowledgment, about 16:00)
 **Acknowledged by incoming steward:** yes, 2026-12-23
 
 **Steward actions on 2026-12-23** (Taipei time):
-- Version check. The live board served a 70,949-byte page that matches the `app/index.html` of no branch. `wrangler deployments list` shows version `9f7c2e7c` from 2026-12-21 03:57, with the message "CP3 interim demo: per-guide note and dispute snapshots, preserving comparison and export".
+- Version check. The live board served a 70,949-byte page that matches the `app/index.html` of no branch. The latest deployment in `npx wrangler deployments list` was version `9f7c2e7c`, created `2026-12-20T19:57:59.378Z`. The output ends in `Z`, so this is 2026-12-21 03:57 Taipei time. Its message is "CP3 interim demo: per-guide note and dispute snapshots, preserving comparison and export". No later deployment was listed, so `9f7c2e7c` was live during the 10:10 presentation on 2026-12-21.
 - 16:24. Replied to Arvin's change request on my own #32 ([comment](https://github.com/arvin611ch/ai_in_the_loop/pull/32#issuecomment-7985369361)) and requested re-review from Arvin and from 簡惟捷 as the alternate reviewer.
-- 16:24. #29: merged 70a09e5 onto `main` 27c699e. 30 Python, 19 Worker and 2 room-export tests pass, and all four review points are addressed. It stays open because it is a draft and Arvin's change request is still in place ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7985375798)).
-- 16:24. #24: merged af73391 onto `main` 27c699e. 30 Python, 19 Worker and 4 comparison tests pass, and the base is now `main`. It stays open because it is a draft, its author checklist and Risks text are pending, and Arvin's change request is still in place ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/24#issuecomment-7985383686)).
-- 17:24. Merged #32 as d443940 on Arvin's approval of 2097905 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/32)). CI passed.
-- 17:38. Merged #29 as 0c3c51b on Arvin's approval of df7aaf7. CI passed. The author's own read is still pending in the PR description. The steward merged it anyway so the CP3 demo can name a commit on `main`, and asked xiao to complete those lines ([comment](https://github.com/arvin611ch/ai_in_the_loop/pull/29)).
-- Open after these actions: #24, #33, #34, #35, #36, #39.
+- 16:24. #29 steward check ([note](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7985375798)). This was a local test merge, not a merge on GitHub. I merged 70a09e5 onto `main` 27c699e in a temporary worktree, and 30 Python, 19 Worker and 2 room-export tests passed. 70a09e5 was not the head. Its export test did not put the invitation code into `events`. That part of review point 2 is only covered by the head, df7aaf7, which Arvin later approved. The PR stayed open because it was a draft and Arvin's change request was still in place.
+- 16:24. #24 steward check ([note](https://github.com/arvin611ch/ai_in_the_loop/pull/24#issuecomment-7985383686)). This was also a local test merge: af73391 onto `main` 27c699e, with 30 Python, 19 Worker and 4 comparison tests passing. The base is now `main`. The PR stays open because it is a draft, its author checklist and Risks text are pending, and Arvin's change request is still in place.
+- 17:24. #32 was merged on GitHub as d443940, on Arvin's approval of 2097905 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/32)). CI passed.
+- 17:38. #29 was merged on GitHub as 0c3c51b, on Arvin's approval of df7aaf7. CI passed. The author's own read was still pending in the PR description. The steward decided to merge anyway so the CP3 demo could name a commit on `main`, and asked xiao to complete those lines ([comment](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7987565583)).
+- Open after these actions: #24, #33, #34, #35, #36, #38, #39. xiao closed #37 at 17:24 in favour of this entry.
+
+**Merge execution.** 王祥麟 made both merge decisions. Claude Code carried out both merges under his account. `AI_USAGE_GUIDELINES.md` §1 says the team does not use Codex or Claude Code to merge code. Both merges departed from that rule, as Arvin's did on 2026-12-21.
 
 This entry does not verify the outgoing steward's LINE post.
 
-**AI assistance:** Claude Code ran the checks, wrote the comments and this entry on 王祥麟's machine at his direction. Each comment says so.
+**AI assistance:** Claude Code ran the checks, wrote the comments and this entry, and carried out the two merges on 王祥麟's machine at his direction. Each comment says so. The 2026-12-24 revision answers the review by 簡惟捷 and the comment by xiao-0001 on #39.
+
+## 2026-12-07 — Steward turn: 王祥麟 (first term, 2026-12-07 – 2026-12-13)
+**Open PRs:** none
+**Acknowledged by incoming steward:** not recorded at the time
+
+No pull request was open during this term, and no commit on any branch is dated between 2026-12-07 and 2026-12-13 (Taipei time). There was nothing to review or merge. This entry was written on 2026-12-24 from the GitHub record. It does not claim that a LINE handover took place.

@@ -11,7 +11,7 @@ The account ID and database ID in `wrangler.jsonc` are identifiers, not secrets.
 
 ## Deploy
 
-Requires Node 18 or newer. Run every command from this directory; the build step uses relative paths.
+Requires Node 22.19 or newer. `npx wrangler` fetches the current Wrangler, and Wrangler 4.176.0 declares `node >=22.19.0`. Run every command from this directory; the build step uses relative paths.
 
 ```sh
 cd deployment/cloudflare
