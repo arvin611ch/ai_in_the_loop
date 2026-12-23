@@ -865,7 +865,7 @@
       function groupMenu() {
         const url = location.href.split('#')[0] + '#' + room;
         popup(`<h2>讀書小組</h2>
- ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small></section>` : ''}
+ ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small><p>${btn('export-room', '匯出小組資料 JSON')}</p></section>` : ''}
  <form id="switch"><label>加入其他小組<input name="code" required placeholder="邀請碼或連結"></label><button>切換小組</button></form>
  <form data-api="create"><label>建立新小組<input name="name" data-limit="80" required placeholder="例如 資料庫期末複習"></label>${nameInput()}<button class="primary">建立並加入</button></form>
  ${btn('home', '回共用示範組')}<p class="muted">持有連結的人可讀寫，名字由本人填寫。${['127.0.0.1', 'localhost'].includes(location.hostname) ? '這個本機連結只能在同一台電腦開啟。' : ''}請勿放入私人資料。</p>`);
@@ -1406,8 +1406,26 @@
         if (f.elements.disputed) v.disputed = f.elements.disputed.checked;
         return v;
       }
-      function download(name, text) {
-        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      function roomSnapshot(state) {
+        return {
+          formatVersion: 1,
+          exportedAt: new Date().toISOString(),
+          revision: state.revision,
+          name: state.name,
+          members: state.members.map(({ name }) => name),
+          topics: state.topics.map(({ room, hidden, ...topic }) => topic),
+          publications: state.publications.map(({ room, ...publication }) => publication),
+          events: state.events.map(({ room, ...event }) => event),
+        };
+      }
+      function roomExportFilename(exportedAt) {
+        const date = new Date(exportedAt);
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return 'study-room-' + date.getFullYear() + '-' + month + '-' + day + '.json';
+      }
+      function download(name, text, type = 'text/plain;charset=utf-8') {
+        const url = URL.createObjectURL(new Blob([text], { type }));
         const a = document.createElement('a');
         a.href = url;
         a.download = name;
@@ -1533,6 +1551,14 @@
         if (op === 'remove' && confirm('確定刪除這個空主題？'))
           save('remove', { topic: current.id, version: current.version });
         if (op === 'export') download('activity.json', JSON.stringify(board.events, null, 2));
+        if (op === 'export-room' && board) {
+          const snapshot = roomSnapshot(board);
+          download(
+            roomExportFilename(snapshot.exportedAt),
+            JSON.stringify(snapshot, null, 2),
+            'application/json;charset=utf-8',
+          );
+        }
         if (op === 'download')
           download('study-guide-' + arg + '.md', board.publications.find((p) => p.id === Number(arg)).guide);
       };
