@@ -126,7 +126,13 @@ OpenAI Codex (GPT-6). The earlier log and diffs above describe the state at the 
 
 > 好，那我們先把 #28 修正一下，把我昨天的 Steward 紀錄補齊，然後把合併目標改成 main，push 上去之後我們再來 review Arvin 的 #33。
 
-[Arvin’s review](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6430623141) identified the missing #24 approval and obsolete PR base. Codex checked the review timestamp, merge actors, open PRs and #35. The update preserves the two undocumented approvals as gaps and attributes the December 21 merges to Arvin. No LINE exchange is inferred. The author’s earlier line review covered a5a2e3c. The new lines await human review.
+[Arvin’s review](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6430623141) identified the missing #24 approval and obsolete PR base. Codex checked the review timestamp, merge actors, open PRs and #35. The update preserves the two undocumented approvals as gaps and attributes the December 21 merges to Arvin. No LINE exchange is inferred. The author’s earlier line review covered a5a2e3c. At the time of this edit, the December 21 additions were still awaiting the author’s own review.
+
+**December 23 clarification for [Xiao’s question](https://github.com/arvin611ch/ai_in_the_loop/pull/28#issuecomment-7958339097).** Jackson8787 subsequently reviewed the additions in [a9d2e15](https://github.com/arvin611ch/ai_in_the_loop/commit/a9d2e15b7c1c68ea242e4f227966cbe9b21e297a) and confirmed completion in the [#28 checklist](https://github.com/arvin611ch/ai_in_the_loop/pull/28). The log still showed the earlier status. Separately, [Xiao approved the same revision](https://github.com/arvin611ch/ai_in_the_loop/pull/28#pullrequestreview-6463582783) before the merge.
+
+OpenAI Codex (GPT-6) drafted this clarification and the revised status sentence, using the author’s confirmation and GitHub records. The original diff below is unchanged.
+
+> 好，那我們先把 #28 的 Human Review 紀錄補齊，然後回覆一下群恩的留言。
 
 ```diff
 diff --git a/DECISIONS.md b/DECISIONS.md
