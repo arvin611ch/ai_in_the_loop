@@ -235,7 +235,9 @@ Alternative rejected for now: Workers Builds deploys automatically on push, but 
 - 16:24. Replied to Arvin's change request on my own #32 ([comment](https://github.com/arvin611ch/ai_in_the_loop/pull/32#issuecomment-7985369361)) and requested re-review from Arvin and from 簡惟捷 as the alternate reviewer.
 - 16:24. #29: merged 70a09e5 onto `main` 27c699e. 30 Python, 19 Worker and 2 room-export tests pass, and all four review points are addressed. It stays open because it is a draft and Arvin's change request is still in place ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7985375798)).
 - 16:24. #24: merged af73391 onto `main` 27c699e. 30 Python, 19 Worker and 4 comparison tests pass, and the base is now `main`. It stays open because it is a draft, its author checklist and Risks text are pending, and Arvin's change request is still in place ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/24#issuecomment-7985383686)).
-- No merges.
+- 17:24. Merged #32 as d443940 on Arvin's approval of 2097905 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/32)). CI passed.
+- 17:38. Merged #29 as 0c3c51b on Arvin's approval of df7aaf7. CI passed. The author's own read is still pending in the PR description. The steward merged it anyway so the CP3 demo can name a commit on `main`, and asked xiao to complete those lines ([comment](https://github.com/arvin611ch/ai_in_the_loop/pull/29)).
+- Open after these actions: #24, #33, #34, #35, #36, #39.
 
 This entry does not verify the outgoing steward's LINE post.
 
