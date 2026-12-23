@@ -21,6 +21,33 @@ Tool and model: Claude Code, Claude Fable 5.2 (`claude-fable-5-2`).
 - `node scripts/build.mjs` and the Cloudflare frontend build with `cmp`, as in CI.
 - A two-person run in headless Chromium on a throwaway local board, with Alice and Bob in separate browser contexts and Bob on a 420 px screen. It made 12 checks and all passed: the notice in the confirm form, the line on the confirmed topic, the stored guide containing `Disagreement flagged by: Bob`, the publish button changing to 已是最新版, Bob withdrawing his flag, the topic reopening on Alice's screen, and version 2 without the line. No page or console errors.
 
+## 2026-12-23: revision after xiao-0001's review
+
+Tool and model: Claude Code, Claude Fable 5.2 (`claude-fable-5-2`).
+
+What I asked (verbatim):
+
+> 你看一下ai in the loop 現在有啥是可以merge回去的
+
+> #33 還需要完成實質程式碼合併跟完整修改循環，另外 #33、#34、#35 記得確認 Human Review。
+
+What the AI did:
+
+1. It read xiao-0001's three comments on this PR. The review found that `tests/fixtures/guide-golden.json` did not cover the `(not recorded)` wording. Each backend asserted that wording in its own test, so a change on one side would leave the other side passing.
+2. Confirming a conclusion requires a source in both backends (`required(data, 'source', 500)`), so the replayed steps in the fixture cannot produce an empty source. The AI added a `stored` part to the fixture instead. It holds one topic as it is stored, with an empty source and one flagged note, and the guide both backends must render from it.
+3. It added one test on each side that reads `stored` and calls `guide_text` in `app/server.py` or `guideText` in `deployment/backend/worker/index.js` directly. No product code changed.
+4. It ran the browser steps the reviewer asked for and wrote the reply on the PR.
+
+Checks the AI ran (2026-12-23, Python 3.12, Node 24):
+
+- `python3 -m unittest discover -s tests`: 37 tests pass (36 before this revision).
+- `node --test tests/*.test.mjs` in `deployment/backend`: 24 tests pass, 0 skipped (23 before).
+- The new test fails when it should. In a scratch copy the AI changed the wording in `app/server.py`, in the Python test and in the fixture, and left the Worker alone. All Python tests passed, the Worker's own `(not recorded)` test passed, and only the new Worker test failed. Before this revision that drift would have passed on both sides.
+- `git merge-tree` shows that #36, which is stacked on this branch, still merges cleanly.
+- A two-person run in headless Chromium on a throwaway local board, with Alice and Bob in separate browser contexts and Bob on a 420 px screen. It made 18 checks and all passed. After version 1 the publish button reads 已是最新版 and is disabled for both members, also after a reload. When Bob rewords his note and keeps the flag, and Alice confirms the same words, the button still reads 已是最新版 and no second version exists. When Bob withdraws the flag and Alice confirms the same words, the button is enabled again and version 2 has no disagreement line. No page or console errors.
+
+Not done: nobody has tried the page by hand, and it has not run against a deployed Worker.
+
 ## What I kept, changed or rejected
 
 To be filled in by me after I read the diff (see the PR checklist).

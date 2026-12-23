@@ -4,7 +4,7 @@ globalThis.crypto ??= webcrypto;
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import worker, { mutate, view } from '../worker/index.js';
+import worker, { guideText, mutate, view } from '../worker/index.js';
 
 const fresh = () => ({ topics: [], publications: [] });
 function act(s, action, data = {}) {
@@ -206,6 +206,15 @@ test('the guide matches the fixture shared with the Python server', () => {
   }
   mutate(s, 'publish', { actor: 'Alice' });
   assert.equal(s.publications[0].guide, golden.guide);
+});
+test('a stored topic without a source matches the fixture shared with the Python server', () => {
+  // Confirming requires a source, so no replayed step can produce an empty one. The wording
+  // for it is pinned here, on the same stored topic and expected text the Python test reads.
+  const { stored } = JSON.parse(
+    readFileSync(new URL('../../../tests/fixtures/guide-golden.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(guideText(stored.topics), stored.guide);
+  assert.match(stored.guide, /Source: \(not recorded\)/);
 });
 class MemoryD1 {
   row = null;

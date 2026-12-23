@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-from app.server import NEXT_STEPS, Board, handler
+from app.server import NEXT_STEPS, Board, guide_text, handler
 
 
 class BoardTests(unittest.TestCase):
@@ -215,6 +215,14 @@ class BoardTests(unittest.TestCase):
             act('owner', wanted['owner'], owner=wanted['owner'])
             act('resolve', wanted['owner'], resolution=wanted['resolution'], source=wanted['source'])
         self.assertEqual(board.mutate('publish', {'actor': 'Alice'})['publications'][0]['guide'], golden['guide'])
+
+    def test_stored_topic_without_a_source_matches_the_fixture_shared_with_the_worker(self):
+        # Confirming requires a source, so no replayed step can produce an empty one. The wording
+        # for it is pinned here, on the same stored topic and expected text the Worker test reads.
+        stored = json.loads(
+            (Path(__file__).parent / 'fixtures' / 'guide-golden.json').read_text(encoding='utf-8'))['stored']
+        self.assertEqual(guide_text(stored['topics']), stored['guide'])
+        self.assertIn('Source: (not recorded)', stored['guide'])
 
     def test_board_from_before_the_source_field_still_opens(self):
         import sqlite3
