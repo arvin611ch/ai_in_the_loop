@@ -52,4 +52,12 @@ Not done: nobody has tried the page by hand, and it has not run against a deploy
 
 ## What I kept, changed or rejected
 
-To be filled in by me after I read the diff (see the PR checklist).
+I posted this as my author's review on the PR on 2026-12-23 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/33#pullrequestreview-6476219027)). Claude Code drafted the wording when I asked for it (`好了之後給我#33的comment  我留一下然後就同意了`), and I posted it under my name.
+
+> Kept: the line sits under the conclusion, so `Reviewed by:` stays the last line of a topic and #24's comparison keeps working. The shared fixture stays as the check that the two backends write the same text.
+>
+> Changed: nothing by hand. Today's two commits came from xiao's review (the `(not recorded)` wording is now in the shared fixture) and from testing this branch together with #24 (the page test no longer forbids `Reviewed by`).
+>
+> Rejected: blocking the owner from confirming while a note is flagged. The owner still decides, and the guide says who disagreed.
+>
+> Not done: I have not tried the five steps by hand in a browser. The browser checks so far were run by Claude Code.
