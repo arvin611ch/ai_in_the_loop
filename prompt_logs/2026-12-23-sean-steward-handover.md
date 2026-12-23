@@ -18,4 +18,4 @@ Tool and model: Claude Code, Claude Opus 5.5 (`claude-opus-5-5`).
 
 ## What I kept, changed or rejected
 
-To be filled in by me after I read the diff.
+I read the diff on 2026-12-23 and kept it as written.
