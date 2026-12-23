@@ -225,3 +225,18 @@ The CP3 development branch needs a repeatable classroom walkthrough without carr
 The CP3 branch needs a public deployment that any team member can update. The existing Worker already targets the Workers runtime with D1, so it now runs unchanged on Cloudflare. A single Worker serves `app/index.html` as static assets and the API on the same origin. That removes the CORS allowlist and the separate Pages copy from this path. The configuration lives in `deployment/cloudflare/`. Members invited to the Cloudflare account can deploy with `npx wrangler deploy`.
 
 Alternative rejected for now: Workers Builds deploys automatically on push, but it needs the Cloudflare GitHub app installed on this repository. The 100,000 daily request limit on the free plan and the one-second polling interval still need checking before a larger trial.
+
+## 2026-12-23 — Steward handover: 蕭群恩 → 王祥麟
+**Open PRs:** #24, #29, #32, #33, #34, #35, #36
+**Acknowledged by incoming steward:** yes, 2026-12-23
+
+**Steward actions on 2026-12-23** (Taipei time):
+- Version check. The live board served a 70,949-byte page that matches the `app/index.html` of no branch. `wrangler deployments list` shows version `9f7c2e7c` from 2026-12-21 03:57, with the message "CP3 interim demo: per-guide note and dispute snapshots, preserving comparison and export".
+- 16:24. Replied to Arvin's change request on my own #32 ([comment](https://github.com/arvin611ch/ai_in_the_loop/pull/32#issuecomment-7985369361)) and requested re-review from Arvin and from 簡惟捷 as the alternate reviewer.
+- 16:24. #29: merged 70a09e5 onto `main` 27c699e. 30 Python, 19 Worker and 2 room-export tests pass, and all four review points are addressed. It stays open because it is a draft and Arvin's change request is still in place ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/29#issuecomment-7985375798)).
+- 16:24. #24: merged af73391 onto `main` 27c699e. 30 Python, 19 Worker and 4 comparison tests pass, and the base is now `main`. It stays open because it is a draft, its author checklist and Risks text are pending, and Arvin's change request is still in place ([steward note](https://github.com/arvin611ch/ai_in_the_loop/pull/24#issuecomment-7985383686)).
+- No merges.
+
+This entry does not verify the outgoing steward's LINE post.
+
+**AI assistance:** Claude Code ran the checks, wrote the comments and this entry on 王祥麟's machine at his direction. Each comment says so.
