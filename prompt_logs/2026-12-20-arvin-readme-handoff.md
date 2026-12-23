@@ -20,6 +20,16 @@ Tool and model: Claude Code, Claude Fable 5.2 (`claude-fable-5-2`).
 - Node version: `npm view wrangler@4.176.0 engines` returns `node >=22.19.0`.
 - Cloudflare path: `deployment/cloudflare/README.md` says one Worker serves `app/index.html` and the API, and line 41 says not to copy the Pages file there.
 
+## 2026-12-23: run lines for the other two scripts
+
+What I asked (verbatim):
+
+> 這樣就好了？ 我跟他們說了
+
+What the AI did: it read xiao-0001's review of 2026-12-23, which withdrew the install-command request and asked for the run lines of `tests/browser-recovery.js` and `tests/browser-navigation.js`. It added the two lines to the block in `README.md` and one sentence saying the files can run in one session or alone.
+
+Check the AI ran: it started the Python server on a disposable database and called each of the three files with a Playwright page, which is what `run-code` does, in headless Chromium through the `playwright` npm package. All three passed with a fresh page for each file, and all three passed one after another on the same page. It still did not install `@playwright/cli`, so the `playwright-cli` commands themselves remain unrun.
+
 ## What I kept, changed or rejected
 
 I posted this as my author's review on the PR on 2026-12-23 ([review](https://github.com/arvin611ch/ai_in_the_loop/pull/34#pullrequestreview-6476317405)). Claude Code drafted the wording when I asked for it (`#34 #35 一樣給我comment 我親自去留`), and I posted it under my name.

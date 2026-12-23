@@ -60,11 +60,13 @@ node scripts/build.mjs
 
 The browser tests are optional. Start a local server on a disposable database first, for example `python3 -m app.server --db /tmp/browser-test.sqlite3`, because two of them create rooms.
 
-`tests/browser-flow.js`, `tests/browser-recovery.js` and `tests/browser-navigation.js` are each one async function that takes a Playwright page. Run them from the repository root with Playwright CLI and Chrome. `playwright-cli` comes from the npm package `@playwright/cli`.
+`tests/browser-flow.js`, `tests/browser-recovery.js` and `tests/browser-navigation.js` are each one async function that takes a Playwright page. Run them from the repository root with Playwright CLI and Chrome. `playwright-cli` comes from the npm package `@playwright/cli`. Each `run-code` line below runs one file. They can run one after another in the same session, or one at a time.
 
 ```sh
 playwright-cli open http://127.0.0.1:8000/ --browser chrome
 playwright-cli run-code "$(cat tests/browser-flow.js)"
+playwright-cli run-code "$(cat tests/browser-recovery.js)"
+playwright-cli run-code "$(cat tests/browser-navigation.js)"
 playwright-cli close
 ```
 
