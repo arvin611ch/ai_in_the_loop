@@ -40,8 +40,27 @@ export function nextStep(t) {
   return 'owner confirms';
 }
 
+// Same layout as guide_text in app/server.py. A confirmed topic can still hold notes marked as
+// disagreeing, because the owner alone confirms. The guide names who flagged them, right under
+// the conclusion. "Reviewed by" stays the last line of a topic.
+export function flaggedBy(t) {
+  return [...new Set(t.notes.filter((n) => n.disputed).map((n) => n.author))];
+}
+export function guideText(topics) {
+  return topics
+    .map((t) => {
+      const flagged = flaggedBy(t);
+      return (
+        `## ${t.title}\n\n${t.resolution}\n\n` +
+        (flagged.length ? `Disagreement flagged by: ${flagged.join(', ')}\n\n` : '') +
+        `Source: ${t.source || '(not recorded)'}\n\nReviewed by: ${t.resolver}`
+      );
+    })
+    .join('\n\n');
+}
+
 export function view(state) {
-  const members = state.members || [];
+  const members = [...(state.members || [])];
   for (const t of state.topics)
     for (const n of t.notes)
       if (!members.some((m) => m.name === n.author)) members.push({ id: members.length + 1, name: n.author });
@@ -52,6 +71,13 @@ export function view(state) {
     ...state,
     members,
     topics: state.topics.map((t) => ({ ...t, status: status(t), next_step: nextStep(t) })),
+    // True when publishing now would repeat the newest guide. The page reads this instead of
+    // rebuilding the guide text itself.
+    guide_current:
+      state.topics.length > 0 &&
+      state.publications.length > 0 &&
+      state.topics.every((t) => status(t) === 'agreed') &&
+      state.publications[0].guide === guideText(state.topics),
   };
 }
 
@@ -85,13 +111,7 @@ export function mutate(state, action, data) {
     if (!state.topics.length || state.topics.some((t) => status(t) !== 'agreed'))
       throw new Error('Every topic must be covered and explicitly agreed before publishing');
 
-    const guide = state.topics
-      .map(
-        (t) =>
-          `## ${t.title}\n\n${t.resolution}\n\n` +
-          `Source: ${t.source || '(not recorded)'}\n\nReviewed by: ${t.resolver}`,
-      )
-      .join('\n\n');
+    const guide = guideText(state.topics);
     if (state.publications[0]?.guide === guide) return { ...state, duplicate: true };
     if (state.publications.length >= 100) throw new Error('已達 100 版指南上限。');
     state.publications.unshift({
@@ -247,11 +267,6 @@ export default {
       const room = codes[0] ?? '1';
       if (codes.length > 1 || !/^(1|[1-9][0-9]{11})$/.test(room))
         return reply(400, { error: '邀請碼格式不正確。' });
-      if (room === '1' && !url.searchParams.has('since'))
-        await db
-          .prepare('INSERT OR IGNORE INTO study_board (id, revision, data) VALUES (1, 0, ?)')
-          .bind(JSON.stringify(initialState()))
-          .run();
       let data;
       if (request.method === 'POST') {
         const body = await request.text();
@@ -292,7 +307,15 @@ export default {
           .prepare('SELECT revision, data FROM study_board WHERE id=?')
           .bind(Number(room))
           .first();
-        if (!row) return reply(400, { error: '找不到這個小組，請檢查邀請碼。' });
+        if (!row) {
+          if (room !== '1') return reply(400, { error: '找不到這個小組，請檢查邀請碼。' });
+          // Create the shared demo board on first use rather than writing on every request.
+          await db
+            .prepare('INSERT OR IGNORE INTO study_board (id, revision, data) VALUES (1, 0, ?)')
+            .bind(JSON.stringify(initialState()))
+            .run();
+          continue;
+        }
         if (
           request.method === 'GET' &&
           lastInline?.room === room &&

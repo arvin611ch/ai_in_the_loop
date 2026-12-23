@@ -3,7 +3,8 @@ import { webcrypto } from 'node:crypto';
 globalThis.crypto ??= webcrypto;
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { mutate, view } from '../worker/index.js';
+import { readFileSync } from 'node:fs';
+import worker, { guideText, mutate, view } from '../worker/index.js';
 
 const fresh = () => ({ topics: [], publications: [] });
 function act(s, action, data = {}) {
@@ -119,6 +120,101 @@ test('a stored board from before the source field still publishes', () => {
   };
   mutate(s, 'publish', { actor: 'Alice' });
   assert.match(s.publications[0].guide, /Source: \(not recorded\)/);
+});
+test('the guide names who flagged a disagreement, once per member', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'SQL' });
+  note(s);
+  note(s, 'Bob', { disputed: true });
+  note(s, 'Carol', { disputed: true });
+  note(s, 'Bob', { disputed: true });
+  act(s, 'owner', { owner: 'Alice' });
+  act(s, 'resolve', { resolution: 'Alice confirms her own answer.', source: 'Slides p. 14' });
+  assert.equal(view(s).topics[0].status, 'agreed');
+  act(s, 'publish');
+  assert.equal(
+    s.publications[0].guide,
+    '## SQL\n\nAlice confirms her own answer.\n\n' +
+      'Disagreement flagged by: Bob, Carol\n\nSource: Slides p. 14\n\nReviewed by: Alice',
+  );
+  const plain = ready();
+  act(plain, 'publish');
+  assert.doesNotMatch(plain.publications[0].guide, /Disagreement/);
+});
+test('a flag added or withdrawn after publishing changes the next guide', () => {
+  const s = ready();
+  act(s, 'publish');
+  const first = s.publications[0].guide;
+  const confirm = () =>
+    act(s, 'resolve', { actor: 'Bob', resolution: 'Verified against lecture notes', source: 'Week 5 slides, p. 12' });
+  const edit = (disputed) =>
+    act(s, 'edit', { note: 1, explanation: 'Test notes', confidence: 'high', disputed });
+  edit(true);
+  confirm();
+  assert.equal(act(s, 'publish').duplicate, undefined);
+  assert.equal(
+    s.publications[0].guide,
+    first.replace('\n\nSource:', '\n\nDisagreement flagged by: Alice\n\nSource:'),
+  );
+  edit(false);
+  confirm();
+  act(s, 'publish');
+  assert.equal(s.publications[0].guide, first);
+  assert.equal(s.publications.length, 3);
+});
+test('guide_current tells the page when publishing would repeat, and is not stored', () => {
+  const s = fresh();
+  act(s, 'topics', { title: 'Transactions' });
+  const current = () => view(s).guide_current;
+  assert.equal(current(), false);
+  note(s);
+  note(s, 'Bob');
+  act(s, 'owner', { owner: 'Bob' });
+  const confirm = () =>
+    act(s, 'resolve', { actor: 'Bob', resolution: 'Verified against lecture notes', source: 'Slides' });
+  confirm();
+  assert.equal(current(), false, 'agreed, but no guide yet');
+  act(s, 'publish');
+  assert.equal(current(), true);
+  assert.equal(act(s, 'publish').duplicate, true, 'the server agrees with its own flag');
+  note(s, 'Alice', { disputed: true });
+  assert.equal(current(), false, 'reopened');
+  confirm();
+  assert.equal(current(), false, 'same conclusion, but the guide now names Alice');
+  act(s, 'publish');
+  assert.equal(current(), true);
+  mutate(s, 'topics', { actor: 'Alice', title: 'Isolation' });
+  assert.equal(current(), false, 'a new uncovered topic');
+  assert.equal(s.guide_current, undefined, 'derived in view(), not stored');
+  // A stored value cannot override the derived one.
+  assert.equal(view({ ...s, guide_current: true }).guide_current, false);
+});
+test('the guide matches the fixture shared with the Python server', () => {
+  const golden = JSON.parse(
+    readFileSync(new URL('../../../tests/fixtures/guide-golden.json', import.meta.url), 'utf8'),
+  );
+  const s = fresh();
+  for (const wanted of golden.topics) {
+    mutate(s, 'topics', { actor: 'Alice', title: wanted.title });
+    const on = (action, actor, extra) => {
+      const t = s.topics.at(-1);
+      mutate(s, action, { actor, topic: t.id, version: t.version, ...extra });
+    };
+    for (const n of wanted.notes) on('notes', n.author, n);
+    on('owner', wanted.owner, { owner: wanted.owner });
+    on('resolve', wanted.owner, { resolution: wanted.resolution, source: wanted.source });
+  }
+  mutate(s, 'publish', { actor: 'Alice' });
+  assert.equal(s.publications[0].guide, golden.guide);
+});
+test('a stored topic without a source matches the fixture shared with the Python server', () => {
+  // Confirming requires a source, so no replayed step can produce an empty one. The wording
+  // for it is pinned here, on the same stored topic and expected text the Python test reads.
+  const { stored } = JSON.parse(
+    readFileSync(new URL('../../../tests/fixtures/guide-golden.json', import.meta.url), 'utf8'),
+  );
+  assert.equal(guideText(stored.topics), stored.guide);
+  assert.match(stored.guide, /Source: \(not recorded\)/);
 });
 class MemoryD1 {
   row = null;
@@ -282,4 +378,28 @@ test('non-BMP characters count once', () => {
   const s = ready();
   note(s, 'Alice', { explanation: '😀'.repeat(8000) });
   assert.throws(() => note(s, 'Alice', { explanation: '😀'.repeat(8001) }));
+});
+test('room 1 is created once instead of written on every request', async () => {
+  const env = { DB: new MemoryD1() };
+  const inserts = [];
+  const prepare = env.DB.prepare.bind(env.DB);
+  env.DB.prepare = (sql) => {
+    if (sql.startsWith('INSERT')) inserts.push(sql);
+    return prepare(sql);
+  };
+  const first = await worker.fetch(req('/api/board'), env);
+  assert.equal(first.status, 200);
+  assert.equal((await first.json()).revision, 0);
+  assert.equal(inserts.length, 1);
+  assert.equal((await worker.fetch(req('/api/board'), env)).status, 200);
+  assert.equal((await worker.fetch(req('/api/board?since=0'), env)).status, 200);
+  assert.equal((await worker.fetch(req('/api/topics', { actor: 'Alice', title: 'SQL' }), env)).status, 200);
+  assert.equal(inserts.length, 1);
+});
+test('view does not change the stored member list', () => {
+  const s = ready();
+  s.members = [{ id: 1, name: 'Alice' }];
+  const members = view(s).members;
+  assert.deepEqual(members.map((m) => m.name), ['Alice', 'Bob']);
+  assert.deepEqual(s.members, [{ id: 1, name: 'Alice' }]);
 });

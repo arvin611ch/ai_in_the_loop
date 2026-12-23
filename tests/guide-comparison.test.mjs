@@ -16,6 +16,12 @@ const compare = new Function(
 const topic = (title, conclusion = 'Explanation', source = 'Slides p.12') =>
   `## ${title}\n\n${conclusion}\n\nSource: ${source}\n\nReviewed by: A`;
 
+// #33 puts a disagreement line between the conclusion and Source, so the split below
+// still ends a topic on Source + Reviewed by. These two features are coupled by that
+// literal, and nothing tested them together until this test.
+const flaggedTopic = (title, names, conclusion = 'Explanation', source = 'Slides p.12') =>
+  `## ${title}\n\n${conclusion}\n\nDisagreement flagged by: ${names}\n\nSource: ${source}\n\nReviewed by: A`;
+
 test('highlights a one-digit source change and keeps the conclusion heading under its topic', () => {
   const old = topic('SQL', 'Join\n\n## Edge cases\n\nKeep unmatched rows.');
   const unchanged = topic('Unchanged');
@@ -58,4 +64,26 @@ test('opening an older comparison uses its own predecessor and renders once', ()
   const rendered = body.innerHTML;
   handler({ target });
   assert.equal(body.innerHTML, rendered);
+});
+
+test('a guide carrying #33 disagreement lines still splits into topics', () => {
+  const changed = flaggedTopic('SQL', 'Carol');
+  const steady = flaggedTopic('Keys', 'Dave');
+  const diff = compare(
+    changed + '\n\n' + steady,
+    changed.replace('p.12', 'p.13') + '\n\n' + steady,
+  );
+  assert.match(diff, /## SQL/);
+  assert.doesNotMatch(diff, /Keys/);          // the unchanged flagged topic cancels out
+  assert.doesNotMatch(diff, /## SQL[\s\S]*## Keys/);  // and the two did not merge into one section
+});
+
+test('withdrawing a disagreement shows up as a change', () => {
+  const steady = topic('Keys');
+  const diff = compare(
+    flaggedTopic('SQL', 'Carol') + '\n\n' + steady,
+    topic('SQL') + '\n\n' + steady,
+  );
+  assert.match(diff, /Disagreement flagged by/);
+  assert.doesNotMatch(diff, /Keys/);
 });

@@ -1,6 +1,6 @@
 # Study Alignment Board — Group 15
 
-The [CP2 deployment](https://xiaoce.me/study-board/) may run an older build. Run this branch locally to try the CP3 changes.
+Try the [live study board on Cloudflare](https://study-alignment-board.iamsean2017.workers.dev/). For a classroom rehearsal, create a new study group and share its invite link with your partner.
 
 A shared study board for making topic coverage, confidence, disagreement and ownership visible. No in-product AI, API keys, third-party Python packages or build step.
 
@@ -9,7 +9,7 @@ A shared study board for making topic coverage, confidence, disagreement and own
 Requires Python 3.10 or newer. The CP3 local server was tested with Python 3.11 on macOS.
 
 ```sh
-git clone --branch jackson/cp3-study-workspace https://github.com/arvin611ch/ai_in_the_loop.git
+git clone https://github.com/arvin611ch/ai_in_the_loop.git
 cd ai_in_the_loop
 ```
 
@@ -49,6 +49,8 @@ Visible tabs check the room revision once a second. An unchanged board returns a
 
 Run these commands from the repository root. Use Node 24 for the Worker tests, including the SQLite migration and rollback cases. Earlier versions without the SQLite test adapter skip those cases.
 
+GitHub Actions (`.github/workflows/tests.yml`) runs the Python tests on Linux and Windows and the Worker tests on Node 24 for every pull request. The Worker job fails if any SQLite case is skipped. The Playwright browser flows are not part of CI.
+
 ```sh
 python3 -m unittest discover -s tests -v
 cd deployment/backend
@@ -56,17 +58,29 @@ node --test tests/*.test.mjs
 node scripts/build.mjs
 ```
 
-For an optional two-tab regression test, start a disposable local server, then use Playwright CLI with Chrome from the repository root. This creates a test room with sample notes.
+The browser tests are optional. Start a local server on a disposable database first, for example `python3 -m app.server --db /tmp/browser-test.sqlite3`, because two of them create rooms.
+
+`tests/browser-flow.js`, `tests/browser-recovery.js` and `tests/browser-navigation.js` are each one async function that takes a Playwright page. Run them from the repository root with Playwright CLI and Chrome. `playwright-cli` comes from the npm package `@playwright/cli`. Each `run-code` line below runs one file. They can run one after another in the same session, or one at a time.
 
 ```sh
 playwright-cli open http://127.0.0.1:8000/ --browser chrome
 playwright-cli run-code "$(cat tests/browser-flow.js)"
+playwright-cli run-code "$(cat tests/browser-recovery.js)"
+playwright-cli run-code "$(cat tests/browser-navigation.js)"
 playwright-cli close
 ```
 
-The intentional stale submission should return HTTP 400. The test checks draft recovery after a refresh and reload, publication, reassignment and mobile task search.
+`browser-flow.js` creates a test room with sample notes. Every request in it should return HTTP 200. When the other person saves first, the test checks that the stale note cannot be submitted, then checks draft recovery after loading the latest version and after a reload, note comparison, publication, reassignment and mobile task search. `browser-navigation.js` changes no room.
+
+`tests/browser-collaboration.cjs` is a standalone Node script. It needs the `playwright` npm package where Node can find it. It starts Microsoft Edge unless `BROWSER_CHANNEL` names another installed browser. It creates a room with three topics and 60 notes before it opens the browser, so a missing browser still leaves that room behind.
+
+```sh
+BROWSER_CHANNEL=chrome node tests/browser-collaboration.cjs 8000
+```
 
 After editing `app/index.html`, run `python3 deployment/sync_pages.py` from the repository root. Apply the SQL migration in `deployment/backend/drizzle/0001_board_parts.sql` before deploying the new Worker and then the generated Pages file. See the [Worker handoff](deployment/backend/README.md) before rolling back.
+
+The live board at https://study-alignment-board.iamsean2017.workers.dev is deployed another way. One `npx wrangler deploy` in `deployment/cloudflare/` publishes `app/index.html` and the Worker together, and it does not use the Pages file. See the [Cloudflare deployment](deployment/cloudflare/README.md).
 
 ## Long notes and guides
 
@@ -76,11 +90,17 @@ Run `node --test tests/guide-comparison.test.mjs` to check the comparison logic.
 
 Open a topic and use the write shortcut to focus the editor. Longer text opens as a three-line preview. Expand it in place or open reading mode. The reader formats headings, list markers, quotes, bold, inline code and fenced code. Raw HTML stays text. The 8,000 character limit counts Unicode code points. A combined emoji can use several code points.
 
-Publishing the same guide again returns the current version. A changed title, conclusion, source or reviewer can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
+Each room supports 200 active topics and 100 guide versions. Each topic holds up to 100 notes. At the limit you can still edit notes, remove an empty topic to free a slot, or resubmit the latest guide unchanged.
+
+Publishing the same guide again returns the current version. A changed title, conclusion, source, reviewer or disagreement flag can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
+
+## Export a room
+
+Open 讀書小組 and choose 匯出小組資料 JSON to save the room as last synced. The file includes topics, saved notes, conclusions, members’ display names, published guides and the most recent activity available on the board (up to 1,000 entries). Keep it within your group if it contains classmates’ work. The export omits the invitation code and unsent drafts. There is no import option.
 
 ## Scope and limitations
 
-Use nicknames and non-sensitive examples in trusted groups. Anyone with the link can read and contribute. Member IDs distinguish records, but participants choose their own names and can reuse a name. The development server is for local use. Humans flag disagreements and verify sources. Two different contributor names and a contributing owner are required for confirmation.
+Use nicknames and non-sensitive examples in trusted groups. Anyone with the link can read and contribute. Member IDs distinguish records, but participants choose their own names and can reuse a name. The development server is for local use. Humans flag disagreements and verify sources. The topic owner alone confirms a conclusion, so a confirmed topic can still hold notes marked as disagreeing. The published guide names those members in a `Disagreement flagged by:` line under the topic's conclusion. A member who objected without ticking the box is not named. Two different contributor names and a contributing owner are required for confirmation.
 
 The activity view exports the latest 1,000 successful actions per room as JSON, newest first. Each record includes a UTC timestamp, nickname, action, topic ID and title where applicable, and a disagreement flag for note submissions and edits. Use a separate room per trial. Record baseline time, facilitator interventions and clarification questions separately. Board actions alone cannot establish whether the tool improved outcomes.
 

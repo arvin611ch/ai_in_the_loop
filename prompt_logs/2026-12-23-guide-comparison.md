@@ -42,3 +42,26 @@ the CRLF failure Sean reported rather than taking the report at face value.
 Rejected nothing from the tool's output. Left out of this PR: a repository-wide
 `.gitattributes`, which would prevent the whole class of line-ending problem but is a
 team decision and not mine to make inside a feature PR.
+
+## 2026-12-24: merged main after #33 and #34
+
+`main` moved to `1f2a6f5`. The merge conflicts only in `DECISIONS.md`, where this PR and
+#33 both append an entry. Both are kept, in date order: the 2026-12-19 comparison proposal
+before #33's 2026-12-20 entry, which matches the chronological order of the surrounding
+section.
+
+#33 and this PR are coupled by one literal. #33 adds a `Disagreement flagged by:` line to a
+confirmed topic, and `guideChanges` splits topics with a lookbehind on
+`\nSource: ...\n\nReviewed by: ...`. The flagged line sits between the conclusion and
+`Source:`, so the split still ends a topic in the right place. Nothing in either suite
+tested the two together: the comparison helper built guides without the flagged line, and
+#33's fixture never goes through `guideChanges`.
+
+Two tests now cover it. One checks that a guide with flagged lines in both topics still
+splits, that an unchanged flagged topic cancels out and that the two topics do not merge
+into one section. The other checks that withdrawing a flag shows up as a change. Both were
+confirmed to fail when the flagged line is moved below `Reviewed by:`, which is the
+ordering that would break the split, while the four earlier tests stay green.
+
+Suites after the merge: 37 Python, 24 Worker and 6 root Node tests, and
+`deployment/sync_pages.py` reports no difference.

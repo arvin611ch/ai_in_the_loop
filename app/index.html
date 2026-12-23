@@ -144,7 +144,6 @@
       main {
         margin-left: 228px;
         padding: 32px clamp(24px, 5vw, 84px) 80px;
-        max-width: 1500px;
       }
       .row {
         display: flex;
@@ -611,6 +610,26 @@
       .tools {
         margin: 10px 0;
       }
+      #detail.comparing { width: min(1120px, 100vw); }
+      #comparison { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      #comparison:not([hidden]) { display: grid; }
+      #comparison select { min-width: 0; text-overflow: ellipsis; margin: 5px 0 10px; }
+      .passage {
+        max-height: 58dvh;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+      #detail:has([data-api=resolve]) .passage { max-height: 36dvh; }
+      .dissent { color: #9b392a; font-weight: 600; }
+      #detail.comparing .overview-notes { display: none; }
+      #detail.comparing [data-api=resolve] { border-top: 1px solid var(--line); padding-top: 14px; }
+      @media (max-width: 680px) {
+        #comparison { grid-template-columns: 1fr; gap: 10px; }
+        #detail .passage, #detail:has([data-api=resolve]) .passage { max-height: 26dvh; }
+      }
       #capacity:empty {
         display: none;
       }
@@ -742,6 +761,9 @@
           'owner must add a note': t.owner + ' 需要先寫筆記',
           'owner confirms': '等待 ' + t.owner + ' 確認結論',
         })[t.next_step] || '已由 ' + t.resolver + ' 確認';
+      // Members whose notes on this topic are marked as disagreeing. The backends print the same
+      // names in the published guide (flagged_by in app/server.py, flaggedBy in the Worker).
+      const flagged = (t) => [...new Set(t.notes.filter((n) => n.disputed).map((n) => n.author))];
       const badge = (k) =>
         `<span class="status"><i class="dot" style="--tone:${states[k][1]}"></i>${states[k][0]}</span>`;
       const timestamp = (s) => new Date(s.replace(' ', 'T') + 'Z').toLocaleString('zh-TW', { hour12: false });
@@ -798,19 +820,25 @@
           (long ? btn('expand', '展開全文') + btn('read:' + key, '專注閱讀') : '')
         );
       }
+      // Match on the original string: case conversion can change UTF-16 offsets.
+      function searchPattern() {
+        const text = $('#search').value.trim();
+        return text ? new RegExp(text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'iu') : null;
+      }
       // Highlight text nodes only. Never interpolate the query into Markdown or HTML.
       function markMatches(root) {
-        const query = $('#search').value.trim().toLowerCase();
+        const query = searchPattern();
         if (!query || $('#scope').value === 'title') return;
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
         for (const node of nodes) {
-          const at = node.data.toLowerCase().indexOf(query);
-          if (at < 0 || at >= node.length) continue;
+          const hit = query.exec(node.data);
+          if (!hit) continue;
+          const at = hit.index;
           const range = document.createRange();
           range.setStart(node, at);
-          range.setEnd(node, Math.min(at + query.length, node.length));
+          range.setEnd(node, at + hit[0].length);
           range.surroundContents(document.createElement('mark'));
           return;
         }
@@ -844,7 +872,7 @@
       function groupMenu() {
         const url = location.href.split('#')[0] + '#' + room;
         popup(`<h2>讀書小組</h2>
- ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small></section>` : ''}
+ ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small><p>${btn('export-room', '匯出小組資料 JSON')}</p></section>` : ''}
  <form id="switch"><label>加入其他小組<input name="code" required placeholder="邀請碼或連結"></label><button>切換小組</button></form>
  <form data-api="create"><label>建立新小組<input name="name" data-limit="80" required placeholder="例如 資料庫期末複習"></label>${nameInput()}<button class="primary">建立並加入</button></form>
  ${btn('home', '回共用示範組')}<p class="muted">持有連結的人可讀寫，名字由本人填寫。${['127.0.0.1', 'localhost'].includes(location.hostname) ? '這個本機連結只能在同一台電腦開啟。' : ''}請勿放入私人資料。</p>`);
@@ -865,6 +893,37 @@
         location.hash = code;
       }
       window.onhashchange = () => location.reload();
+      const errorMessages = new Map([
+        ['This classroom board has reached its 200-topic limit', '這個小組已達 200 個主題上限。'],
+        ['Note limit reached for this topic', '這個主題已達 100 篇筆記上限，仍可編輯自己的筆記。'],
+        ['This topic changed. Refresh, review the latest notes, and try again', '主題已更新，請重新開啟後核對草稿。'],
+        ['Every topic must be covered and explicitly agreed before publishing', '還有主題未確認，請同步後再試。'],
+        ['The assigned owner must record the resolution', '請由負責人確認結論。'],
+        ['Two distinct named contributors must add notes; one of them must review the resolution',
+          '請至少兩位組員各寫一篇筆記，再由其中一位負責確認結論。'],
+        ['Topic does not exist', '找不到主題，請同步後再試。'],
+        ['Invalid confidence', '請重新選擇信心程度。'],
+        ['Disputed must be true or false', '請確認是否有不同意見。'],
+        ['Board is busy. Refresh and try again', '看板忙碌中，請同步後再試。'],
+        ['Storage temporarily unavailable. Please retry', '暫時無法存取資料，請稍後再試。'],
+        ['Request too large', '送出的內容太長，請縮短後再試。'],
+        ['Invalid request size', '送出的內容大小不符，請檢查後再試。'],
+        ['Origin not allowed', '請從讀書看板的網站開啟此頁。'],
+        ['Not found', '找不到指定的頁面或資料。'],
+      ]);
+      function errorText(error) {
+        const message = error.message || '';
+        if (errorMessages.has(message)) return errorMessages.get(message);
+        if (error.name === 'TimeoutError') return '連線逾時，請稍後再試。';
+        if (error instanceof TypeError) return '暫時無法連線，請確認網路後再試。';
+        const field = /^(\w+): enter 1–(\d+) characters$/.exec(message);
+        if (field) {
+          const labels = { actor: '名字', name: '小組名稱', title: '主題名稱', explanation: '筆記',
+            owner: '負責人', resolution: '共同結論', source: '參考依據' };
+          return (labels[field[1]] || '此欄位') + '請輸入 1 至 ' + field[2] + ' 個字。';
+        }
+        return /[一-鿿]/.test(message) ? message : '操作失敗，請重新整理後再試。';
+      }
       async function request(action = 'board', data, conditional = false) {
         const r = await fetch(
           API_BASE +
@@ -873,9 +932,10 @@
             '?room=' +
             encodeURIComponent(room) +
             (conditional && board?.revision != null ? '&since=' + board.revision : ''),
-          data
-            ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }
-            : { signal: AbortSignal.timeout?.(15000) },
+          {
+            signal: AbortSignal.timeout?.(15000),
+            ...(data && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+          },
         );
         const value = await r.json();
         if (!r.ok) throw Error(value.error);
@@ -946,10 +1006,10 @@
           $('#refresh').textContent = '重新連線';
           if (!board && !modal.open) {
             groupMenu();
-            notice(e.message);
+            notice(errorText(e));
           } else if (detail.open && detail.querySelector('[data-do=latest]'))
             requireReview('同步失敗，草稿已保留。請重新連線後重試。');
-          else if (force) notice(e.message);
+          else if (force) notice(errorText(e));
         } finally {
           if (token === seq) syncing = false;
         }
@@ -1002,21 +1062,14 @@
             notice(next.duplicate ? '內容與最新版相同，已保留原版。' : actions[action] + '成功');
         } catch (e) {
           const stale = e.message.includes('This topic changed');
-          if (stale && detail.open && current.id === data.topic) {
+          const timedOut = e.name === 'TimeoutError';
+          if ((stale || timedOut) && detail.open && current.id === data.topic) {
             modal.close();
-            requireReview('其他人已更新此主題，草稿已保留。');
+            requireReview(timedOut
+              ? '送出逾時，資料可能已儲存。草稿已保留，請先查看最新版本，避免重複送出。'
+              : '其他人已更新此主題，草稿已保留。');
             detail.scrollTop = 0;
-          } else
-            notice(
-              {
-                'This topic changed. Refresh, review the latest notes, and try again': '主題已更新，請重新開啟後核對草稿。',
-                'Failed to fetch': '暫時無法連線，請確認網路後再試。',
-                'Every topic must be covered and explicitly agreed before publishing':
-                  '還有主題未確認，請同步後再試。',
-                'The assigned owner must record the resolution': '請由負責人確認結論。',
-                'Topic does not exist': '找不到主題，請同步後再試。',
-              }[e.message] || e.message,
-            );
+          } else notice(timedOut ? '送出逾時，請先同步確認結果再重試。' : errorText(e));
         } finally {
           busy = false;
         }
@@ -1061,23 +1114,8 @@
         $('#overview').hidden = view === 'mine';
         $('#progress').textContent =
           '已確認 ' + (topics.length - remaining) + ' / ' + topics.length + ' 個主題';
-        const same =
-          !!board.publications.length &&
-          !remaining &&
-          board.publications[0].guide ===
-            topics
-              .map(
-                (t) =>
-                  '## ' +
-                  t.title +
-                  '\n\n' +
-                  t.resolution +
-                  '\n\nSource: ' +
-                  (t.source || '(not recorded)') +
-                  '\n\nReviewed by: ' +
-                  t.resolver,
-              )
-              .join('\n\n');
+        // The server compares the newest guide with what publishing would store now.
+        const same = !!board.guide_current;
         $('#publish').disabled = !!remaining || !topics.length || same;
         $('#publish').textContent = same ? '已是最新版' : '發布指南';
         const cap = board.storage;
@@ -1212,21 +1250,20 @@
       function match(t, q) {
         if (!q) return { title: true };
         if ($('#scope').value === 'title') {
-          const index = t.title.toLowerCase().indexOf(q);
-          return index < 0 ? null : { title: true, text: t.title, index };
+          const hit = q.exec(t.title);
+          return hit && { title: true, text: t.title, index: hit.index, length: hit[0].length };
         }
         if (!fields.has(t)) {
           const values = [['題名', t.title], ['負責人', t.owner], ['結論', t.resolution], ['依據', t.source],
             ...t.notes.flatMap(n => [['作者', n.author], [n.author + ' 的筆記', n.explanation]])];
-          fields.set(t, values.map(([label, text]) => ({ label, text, lower: (text || '').toLowerCase() })));
+          fields.set(t, values.map(([label, text]) => ({ label, text: text || '' })));
         }
         for (const field of fields.get(t)) {
-          const index = field.lower.indexOf(q);
-          if (index >= 0) return { ...field, index, title: field.label === '題名' };
+          const hit = q.exec(field.text);
+          if (hit) return { ...field, index: hit.index, length: hit[0].length, title: field.label === '題名' };
         }
       }
-      function highlight(hit, length) {
-        const { text, index, title } = hit;
+      function highlight({ text, index, title, length }) {
         const start = title ? 0 : Math.max(0, index - 14);
         const end = title ? text.length : index + length + 24;
         return (start ? '…' : '') + esc(text.slice(start, index)) +
@@ -1246,10 +1283,10 @@
       }
       function renderList() {
         if (!board) return;
-        const q = $('#search').value.trim().toLowerCase();
+        const q = searchPattern();
         if (view === 'events') {
           const rows = board.events.filter(e =>
-            !q || [e.actor, actions[e.action], e.title].some(value => value?.toLowerCase().includes(q)));
+            !q || [e.actor, actions[e.action], e.title].some(value => q.test(value || '')));
           $('#list').innerHTML = paginate(rows, '筆').map(e =>
             `<article tabindex="-1"><time>${timestamp(e.created)}</time>　${esc(e.actor)}　${actions[e.action]}　${esc(e.title)}</article>`
           ).join('') || '<p class="empty">沒有符合條件的活動。' + btn('clear', '清除搜尋') + '</p>';
@@ -1269,9 +1306,9 @@
         $('#list').innerHTML =
           '<div class="grid labels"><span>主題與下一步</span><span>狀態</span><span>負責人</span></div>' +
           (visible.map(({ t, hit }) => {
-            const title = q && hit.title ? highlight(hit, q.length) : esc(t.title);
+            const title = q && hit.title ? highlight(hit) : esc(t.title);
             const preview = hit.title ? '' :
-              `<span class="match">${esc(hit.label)} · ${highlight(hit, q.length)}</span>`;
+              `<span class="match">${esc(hit.label)} · ${highlight(hit)}</span>`;
             return btn('topic:' + t.id,
               `<span><strong>${title}</strong><small>${t.notes.length} 則筆記　${esc(step(t))}</small>${preview}</span>${badge(t.status)}<span>${esc(t.owner || '未指派')}</span>${icon('go')}`, 'grid');
           }).join('') ||
@@ -1298,10 +1335,59 @@
  <label><input name="disputed" type="checkbox" ${n?.disputed ? 'checked' : ''}>我有不同意見</label></div>
  <button class="primary">${n ? '儲存修改' : '提交筆記'}</button></form>`;
       }
+      function compareNotes(previous = [], updated = []) {
+        const panel = $('#comparison');
+        const toggle = $('[data-do=compare]');
+        const opening = panel.hidden;
+        panel.hidden = !opening;
+        toggle.setAttribute('aria-expanded', String(opening));
+        toggle.textContent = opening ? '返回全部筆記' : '比較筆記';
+        detail.classList.toggle('comparing', opening);
+        const form = detail.querySelector('[data-api=resolve]');
+        if (form) {
+          if (opening) panel.after(form);
+          else detail.append(form);
+        }
+        if (!opening || panel.childElementCount) return;
+        const notes = current.notes;
+        // Start with the first contribution and a contrasting author when possible.
+        const first = notes[0];
+        const second = notes.find(n => n.author !== first.author && !!n.disputed !== !!first.disputed)
+          || notes.find(n => n.author !== first.author) || notes[1];
+        const options = notes.map((n, i) => {
+          const text = Array.from(n.explanation.replace(/\s+/g, ' '));
+          const snippet = text.slice(0, 24).join('') + (text.length > 24 ? '…' : '');
+          return `<option value="${i}">${i + 1} · ${esc(n.author)}${n.disputed ? '（異議）' : ''}${updated.includes(n.id) ? '（更新）' : ''} · ${esc(snippet)}</option>`;
+        }).join('');
+        panel.innerHTML = ['甲', '乙'].map(side =>
+          `<div><label>筆記${side}<select>${options}</select></label><div class="meta"></div>
+          <div class="readable passage" tabindex="0" role="region" aria-label="筆記${side}全文"></div></div>`
+        ).join('');
+        const selectors = [...panel.querySelectorAll('select')];
+        const selected = previous.map(id => notes.findIndex(n => n.id === id));
+        const restore = selected.length === 2 && selected.every(index => index >= 0);
+        selectors[0].value = String(restore ? selected[0] : 0);
+        selectors[1].value = String(restore ? selected[1] : notes.indexOf(second));
+        selectors.forEach((select, i) => {
+          const column = panel.children[i];
+          select.onchange = () => {
+            const n = notes[Number(select.value)];
+            for (const option of selectors[1 - i].options) option.disabled = option.value === select.value;
+            column.querySelector('.meta').innerHTML = '<small>信心' + confidence[n.confidence] + '</small>' +
+              (n.disputed ? '　<span class="dissent">提出異議</span>' : '');
+            const passage = column.querySelector('.passage');
+            passage.innerHTML = markdown(n.explanation);
+            passage.scrollTop = 0;
+          };
+          select.onchange();
+        });
+      }
       function showTopic(id, keep = false) {
         const t = board.topics.find((t) => t.id === id);
         if (!t) return;
         current = t;
+        detail.classList.remove('comparing');
+        const disagreements = t.notes.filter(n => n.disputed).length;
         const prior = detail.scrollTop;
         const eligible =
           t.owner === actor &&
@@ -1311,15 +1397,18 @@
           close +
           `<h2>${esc(t.title)}</h2>${badge(t.status)}　${btn('rename', '重新命名')}${!t.notes.length && t.creator === actor ? btn('remove', '刪除空主題', 'link danger') : ''}
  <div role="alert" class="alert"></div>
- <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${eligible ? btn('review', '整理結論') : ''}</div>
- <div class="callout">${esc(step(t))}${t.resolution ? `${excerpt(t.resolution, 'resolution')}<small>參考依據　${esc(t.source)}</small>` : ''}</div>
- <h3>組員筆記 · ${t.notes.length}</h3>
- ${t.notes.map((n) => `<article><b>${esc(n.author)}</b>　<small>信心${confidence[n.confidence]}${n.disputed ? ' · 有不同意見' : ''}</small>${excerpt(n.explanation, n.id)}${n.author === actor ? '<details><summary>編輯筆記</summary>' + noteForm(n) + '</details>' : ''}</article>`).join('')}
+ <div class="row tools">${member() ? btn('write', '直接寫筆記', 'primary') : btn('identify', '加入小組寫筆記', 'primary')}${t.notes.length >= 2 ? '<button type="button" data-do="compare" aria-expanded="false" aria-controls="comparison">比較筆記</button>' : ''}${eligible ? btn('review', '整理結論') : ''}</div>
+ <div id="comparison" hidden></div>
+ <div class="callout">${esc(step(t))}${t.resolution ? `${excerpt(t.resolution, 'resolution')}<small>參考依據　${esc(t.source)}</small>${flagged(t).length ? `<small>指南會註明有不同意見　${esc(flagged(t).join('、'))}</small>` : ''}` : ''}</div>
+ <div class="overview-notes">
+ <h3>組員筆記 · ${t.notes.length}${disagreements ? '　<span class="dissent">' + disagreements + (t.resolution ? ' 則曾提出異議' : ' 則異議待核對') + '</span>' : ''}</h3>
+ ${t.notes.map((n, i) => `<article><small>第 ${i + 1} 則　</small><b>${esc(n.author)}</b>　<small>信心${confidence[n.confidence]}${n.disputed ? ' · 有不同意見' : ''}</small>${excerpt(n.explanation, n.id)}${n.author === actor ? '<details><summary>編輯筆記</summary>' + noteForm(n) + '</details>' : ''}</article>`).join('')}
+ </div>
  ${
    member()
      ? `<section><small>未送出的內容暫存在此分頁。變更筆記、題名或負責人後，需重新確認結論。</small>${noteForm()}</section>
  <form data-api="owner"><label>負責人<select required name="owner"><option value="">選擇組員</option>${board.members.map((m) => `<option ${m.name === t.owner ? 'selected' : ''} value="${esc(m.name)}">${esc(m.name)}</option>`).join('')}</select></label><button>指派負責人</button></form>
- ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label><button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
+ ${eligible ? `<form data-api="resolve"><label>共同結論<textarea required data-limit="8000" name="resolution" placeholder="各方同意什麼？分歧在哪裡？寫下核對結果與適用條件。">${esc(t.resolution)}</textarea></label><label>參考依據<input name="source" data-limit="500" required value="${esc(t.source)}" placeholder="例如 第 5 週投影片 p.12"></label>${flagged(t).length ? `<small>${esc(flagged(t).join('、'))} 標記了不同意見。確認後，發布的指南會列出這些名字。</small>` : ''}<button class="primary">確認結論</button></form>` : '<p class="muted">至少兩位組員寫過筆記後，參與撰寫的負責人才能確認結論。</p>'}`
      : ''
  }`;
         for (const f of detail.querySelectorAll('form')) {
@@ -1357,8 +1446,26 @@
         if (f.elements.disputed) v.disputed = f.elements.disputed.checked;
         return v;
       }
-      function download(name, text) {
-        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      function roomSnapshot(state) {
+        return {
+          formatVersion: 1,
+          exportedAt: new Date().toISOString(),
+          revision: state.revision,
+          name: state.name,
+          members: state.members.map(({ name }) => name),
+          topics: state.topics.map(({ room, hidden, ...topic }) => topic),
+          publications: state.publications.map(({ room, ...publication }) => publication),
+          events: state.events.map(({ room, ...event }) => event),
+        };
+      }
+      function roomExportFilename(exportedAt) {
+        const date = new Date(exportedAt);
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return 'study-room-' + date.getFullYear() + '-' + month + '-' + day + '.json';
+      }
+      function download(name, text, type = 'text/plain;charset=utf-8') {
+        const url = URL.createObjectURL(new Blob([text], { type }));
         const a = document.createElement('a');
         a.href = url;
         a.download = name;
@@ -1380,6 +1487,7 @@
         const b = e.target.closest('button[data-do]');
         if (!b) return;
         const [op, arg] = b.dataset.do.split(':');
+        if (op === 'compare') compareNotes();
         if (op === 'expand') {
           const folded = b.previousElementSibling.classList.toggle('folded');
           b.textContent = folded ? '展開全文' : '收合';
@@ -1456,7 +1564,23 @@
         }
         if (op === 'latest') {
           const topic = current;
-          if (await sync(true) && detail.open && current === topic) showTopic(topic.id);
+          if (await sync(true) && detail.open && current === topic) {
+            const selected = detail.classList.contains('comparing')
+              ? [...detail.querySelectorAll('#comparison select')].map(el => topic.notes[el.selectedIndex].id)
+              : [];
+            showTopic(topic.id);
+            if (selected.length && current.notes.length >= 2) {
+              const before = new Map(topic.notes.map(n => [n.id, n]));
+              const changed = current.notes.filter(n => {
+                const old = before.get(n.id);
+                return !old || old.explanation !== n.explanation || old.confidence !== n.confidence ||
+                  old.disputed !== n.disputed;
+              });
+              compareNotes(selected, changed.map(n => n.id));
+              if (changed.length)
+                $('#detail .alert').textContent = changed.length + ' 則筆記有更新，請在比較選單核對標示「更新」的內容。';
+            }
+          }
         }
         if (op === 'rename') {
           if (!member()) return identify();
@@ -1467,6 +1591,14 @@
         if (op === 'remove' && confirm('確定刪除這個空主題？'))
           save('remove', { topic: current.id, version: current.version });
         if (op === 'export') download('activity.json', JSON.stringify(board.events, null, 2));
+        if (op === 'export-room' && board) {
+          const snapshot = roomSnapshot(board);
+          download(
+            roomExportFilename(snapshot.exportedAt),
+            JSON.stringify(snapshot, null, 2),
+            'application/json;charset=utf-8',
+          );
+        }
         if (op === 'download')
           download('study-guide-' + arg + '.md', board.publications.find((p) => p.id === Number(arg)).guide);
       };
