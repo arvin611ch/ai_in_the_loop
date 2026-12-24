@@ -54,5 +54,27 @@
       "source": "Week 5 slides, p. 12"
     }
   ],
-  "guide": "## LEFT JOIN and WHERE\n\nPut conditions on the right table in ON, not WHERE.\n\nDisagreement flagged by: Bob, Carol\n\nSource: Lecture 6 slides, p. 14\n\nReviewed by: Alice\n\n## Atomicity\n\nEvery change in a transaction takes effect, or none does.\n\nSource: Week 5 slides, p. 12\n\nReviewed by: Bob"
+  "guide": "## LEFT JOIN and WHERE\n\nPut conditions on the right table in ON, not WHERE.\n\nDisagreement flagged by: Bob, Carol\n\nSource: Lecture 6 slides, p. 14\n\nReviewed by: Alice\n\n## Atomicity\n\nEvery change in a transaction takes effect, or none does.\n\nSource: Week 5 slides, p. 12\n\nReviewed by: Bob",
+  "stored": {
+    "about": "A topic confirmed before the source field existed has an empty source. No request can create one today, because confirming requires a source, so the steps above cannot reach the '(not recorded)' wording. Both backends render these stored topics directly and must produce exactly this guide.",
+    "topics": [
+      {
+        "title": "Normal forms",
+        "resolution": "Agreed earlier",
+        "resolver": "Bob",
+        "source": "",
+        "notes": [
+          {
+            "author": "Alice",
+            "disputed": false
+          },
+          {
+            "author": "Carol",
+            "disputed": true
+          }
+        ]
+      }
+    ],
+    "guide": "## Normal forms\n\nAgreed earlier\n\nDisagreement flagged by: Carol\n\nSource: (not recorded)\n\nReviewed by: Bob"
+  }
 }

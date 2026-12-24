@@ -642,6 +642,10 @@
       #capacity:empty {
         display: none;
       }
+      .changes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; margin-top: 1rem; }
+      .changes pre { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; padding: 0.8rem; border-inline-start: 3px solid #be7359; background: #fff6f1; color: #392620; }
+      .changes mark { background: #ffe08a; color: #302000; }
+      .changes div + div pre { border-color: #28816a; background: #eef9f4; color: #143b31; }
     </style>
   </head>
   <body>
@@ -910,7 +914,7 @@
       function groupMenu() {
         const url = location.href.split('#')[0] + '#' + room;
         popup(`<h2>讀書小組</h2>
- ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small></section>` : ''}
+ ${board ? `<section><h3>${esc(board.name)}</h3><label>邀請連結<input readonly value="${esc(url)}" onclick="this.select()"></label>${btn('copy', '複製連結')} <small>邀請碼 ${esc(room)}</small><p>${btn('export-room', '匯出小組資料 JSON')}</p></section>` : ''}
  <form id="switch"><label>加入其他小組<input name="code" required placeholder="邀請碼或連結"></label><button>切換小組</button></form>
  <form data-api="create"><label>建立新小組<input name="name" data-limit="80" required placeholder="例如 資料庫期末複習"></label>${nameInput()}<button class="primary">建立並加入</button></form>
  ${btn('home', '回共用示範組')}<p class="muted">持有連結的人可讀寫，名字由本人填寫。${['127.0.0.1', 'localhost'].includes(location.hostname) ? '這個本機連結只能在同一台電腦開啟。' : ''}請勿放入私人資料。</p>`);
@@ -1201,11 +1205,59 @@
           list.innerHTML =
             board.publications
               .map(
-                (p) =>
-                  `<article><div class="row between"><h2>第 ${p.id} 版</h2>${btn('download:' + p.id, '下載 Markdown', '')}</div><small>${timestamp(p.created)}　${esc(p.publisher)} 發布</small><details data-guide="${p.id}" ${p === board.publications[0] ? 'open' : ''}><summary>閱讀指南</summary><div class="guide readable">${p === board.publications[0] ? readGuide(p) : ''}</div></details></article>`,
+                (p, i, versions) =>
+                  `<article><div class="row between"><h2>第 ${p.id} 版</h2>${btn('download:' + p.id, '下載 Markdown', '')}</div><small>${timestamp(p.created)}　${esc(p.publisher)} 發布</small>
+                  ${versions[i + 1] ? `<details data-compare="${p.id}"><summary>與第 ${versions[i + 1].id} 版比較</summary><div></div></details>` : ''}
+                  <details data-guide="${p.id}" ${p === board.publications[0] ? 'open' : ''}><summary>閱讀指南</summary><div class="guide readable">${p === board.publications[0] ? readGuide(p) : ''}</div></details></article>`,
               )
               .join('') || '<p class="empty">確認所有主題後，就能從讀書看板發布第一版指南。</p>';
         else renderList();
+      }
+      // Compare the published text, never the current editable topics.
+      function guideChanges(before, after) {
+        // A published topic ends with its source and reviewer. Headings in
+        // the conclusion belong to that topic, even at the same Markdown level.
+        const sections = text => text.trim().split(/(?<=\nSource: [^\n]*\n\nReviewed by: [^\n]*)\n\n(?=## )/);
+        function unmatched(left, right) {
+          const counts = new Map();
+          for (const part of right) counts.set(part, (counts.get(part) || 0) + 1);
+          return left.filter(part => {
+            const count = counts.get(part);
+            if (!count) return true;
+            counts.set(part, count - 1);
+            return false;
+          });
+        }
+        const oldParts = sections(before);
+        const newParts = sections(after);
+        const removed = unmatched(oldParts, newParts);
+        const added = unmatched(newParts, oldParts);
+        if (!removed.length && !added.length) return '<p>段落內容相同，忽略排序與段落前後空白。</p>';
+        const title = part => part.split('\n', 1)[0];
+        function highlight(part, others, own) {
+          const heading = title(part);
+          const matches = others.filter(other => title(other) === heading);
+          if (matches.length !== 1 || own.filter(other => title(other) === heading).length !== 1)
+            return esc(part);
+          const value = Array.from(part);
+          const other = Array.from(matches[0]);
+          let start = 0;
+          while (start < Math.min(value.length, other.length) && value[start] === other[start]) start++;
+          let end = value.length;
+          let otherEnd = other.length;
+          while (end > start && otherEnd > start && value[end - 1] === other[otherEnd - 1]) {
+            end--;
+            otherEnd--;
+          }
+          return esc(value.slice(0, start).join('')) +
+            (end > start ? '<mark>' + esc(value.slice(start, end).join('')) + '</mark>' : '') +
+            esc(value.slice(end).join(''));
+        }
+        const column = (label, parts, allParts, allOthers) =>
+          '<div><strong>' + label + '（' + parts.length + ' 段）</strong>' +
+          parts.map(part => '<pre>' + highlight(part, allOthers, allParts) + '</pre>').join('') + '</div>';
+        return '<div class="changes">' + column('舊版移除或修改', removed, oldParts, newParts) +
+          column('新版新增或修改', added, newParts, oldParts) + '</div>';
       }
       const savedViews = new Map();
       const pageSize = 20;
@@ -1436,8 +1488,26 @@
         if (f.elements.disputed) v.disputed = f.elements.disputed.checked;
         return v;
       }
-      function download(name, text) {
-        const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+      function roomSnapshot(state) {
+        return {
+          formatVersion: 1,
+          exportedAt: new Date().toISOString(),
+          revision: state.revision,
+          name: state.name,
+          members: state.members.map(({ name }) => name),
+          topics: state.topics.map(({ room, hidden, ...topic }) => topic),
+          publications: state.publications.map(({ room, ...publication }) => publication),
+          events: state.events.map(({ room, ...event }) => event),
+        };
+      }
+      function roomExportFilename(exportedAt) {
+        const date = new Date(exportedAt);
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return 'study-room-' + date.getFullYear() + '-' + month + '-' + day + '.json';
+      }
+      function download(name, text, type = 'text/plain;charset=utf-8') {
+        const url = URL.createObjectURL(new Blob([text], { type }));
         const a = document.createElement('a');
         a.href = url;
         a.download = name;
@@ -1563,6 +1633,14 @@
         if (op === 'remove' && confirm('確定刪除這個空主題？'))
           save('remove', { topic: current.id, version: current.version });
         if (op === 'export') download('activity.json', JSON.stringify(board.events, null, 2));
+        if (op === 'export-room' && board) {
+          const snapshot = roomSnapshot(board);
+          download(
+            roomExportFilename(snapshot.exportedAt),
+            JSON.stringify(snapshot, null, 2),
+            'application/json;charset=utf-8',
+          );
+        }
         if (op === 'download')
           download('study-guide-' + arg + '.md', board.publications.find((p) => p.id === Number(arg)).guide);
       };
@@ -1570,8 +1648,18 @@
         'toggle',
         (e) => {
           const details = e.target;
-          if (details.open && details.hasAttribute('data-evidence')) return showEvidence(details);
-          if (!details.open || !details.dataset.guide) return;
+          if (!details.open) return;
+          if (details.dataset.compare) {
+            const body = details.querySelector('div');
+            if (body.hasChildNodes()) return;
+            const versions = board.publications;
+            const i = versions.findIndex(p => p.id === Number(details.dataset.compare));
+            if (i >= 0 && versions[i + 1])
+              body.innerHTML = guideChanges(versions[i + 1].guide, versions[i].guide);
+            return;
+          }
+          if (details.dataset.evidence !== undefined) return showEvidence(details);
+          if (!details.dataset.guide) return;
           const body = details.querySelector('.guide');
           const publication = board.publications.find((p) => p.id === Number(details.dataset.guide));
           if (publication && !body.hasChildNodes()) body.innerHTML = readGuide(publication);
