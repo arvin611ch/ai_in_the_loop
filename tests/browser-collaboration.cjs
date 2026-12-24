@@ -136,6 +136,18 @@ async function exercise(port) {
     assert.match(guide, /家教多 70 元/);
     const result = await (await fetch(base + '/api/board?room=' + board.room)).json();
     assert.equal(result.publications.length, 1);
+    const groups = a.locator('.guide .evidence');
+    assert.equal(await groups.count(), 3);
+    assert.equal(await groups.locator('article').count(), 0);
+    const first = groups.first();
+    await first.locator('details:not([data-disputes]) summary').click();
+    await first.locator('article').first().waitFor();
+    assert.equal(await first.locator('article').count(), 23);
+    const disputes = first.locator('[data-disputes]');
+    await disputes.locator('summary').click();
+    await disputes.locator('article').first().waitFor();
+    assert.equal(await disputes.locator('article').count(),
+      result.topics[0].notes.filter(n => n.disputed).length);
     for (const text of drafts)
       assert.equal(result.topics[0].notes.filter(n => n.explanation === text).length, 1);
     assert.deepEqual(result.topics.map(t => t.notes.length), [23, 20, 20]);

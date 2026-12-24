@@ -278,3 +278,7 @@ This entry does not verify the outgoing steward's LINE post.
 **Acknowledged by incoming steward:** not recorded at the time
 
 No pull request was open during this term, and no commit on any branch is dated between 2026-12-07 and 2026-12-13 (Taipei time). There was nothing to review or merge. This entry was written on 2026-12-24 from the GitHub record. It does not claim that a LINE handover took place.
+
+## 2026-12-21 — Keep the notes behind a published conclusion (pending team review)
+
+Jackson8787 requested that readers be able to revisit the reasoning behind each guide without changing the four-step demo. The proposed guide keeps the conclusion visible and lets readers expand notes or just the flagged ones. The publication stores a copy so later edits cannot change an older version. Earlier publications lack that history, so the reader says so. This uses more storage and keeps past text accessible to room members. A live lookup would be cheaper but could show the wrong reasoning for an old conclusion. This builds on #33 and preserves its Markdown summary.

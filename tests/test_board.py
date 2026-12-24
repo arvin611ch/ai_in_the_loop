@@ -35,6 +35,24 @@ class BoardTests(unittest.TestCase):
         return self.act('resolve', 'Bob', resolution='Checked against lecture notes: all or nothing.',
                         source='Week 5 slides, p. 12')
 
+    def test_guide_keeps_published_notes_even_if_summary_is_unchanged(self):
+        topic = self.ready()['topics'][0]
+        self.act('publish')
+        self.act('edit', note=topic['notes'][0]['id'], explanation='Changed', confidence='low', disputed=False)
+        self.act('resolve', 'Bob', resolution=topic['resolution'], source=topic['source'])
+        self.assertFalse(self.board.state()['guide_current'])
+        latest, first = self.act('publish')['publications']
+        self.assertEqual(first['guide'], latest['guide'])
+        self.assertFalse(first['evidence'][0]['notes'][0]['disputed'])
+        self.assertEqual(first['evidence'][0]['notes'][0]['explanation'], topic['notes'][0]['explanation'])
+        self.assertEqual(latest['evidence'][0]['notes'][0]['explanation'], 'Changed')
+        self.assertTrue(self.act('publish')['duplicate'])
+        with self.board.connect() as db:
+            db.execute('UPDATE publications SET evidence=NULL')
+        new, old, _ = self.act('publish')['publications']
+        self.assertIsNone(old['evidence'])
+        self.assertEqual(new['evidence'], latest['evidence'])
+
     def test_empty_topic_is_uncovered(self):
         self.assertEqual(self.board.state()['topics'][0]['status'], 'not covered')
 
