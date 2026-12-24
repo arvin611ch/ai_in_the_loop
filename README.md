@@ -84,6 +84,10 @@ The live board at https://study-alignment-board.iamsean2017.workers.dev is deplo
 
 ## Long notes and guides
 
+In 讀書指南, expand 與第 1 版比較 on version 2 to see what changed since version 1. Each later version compares with its immediate predecessor. The two columns show the old and new Markdown sections, including sources and reviewers. Matching sections are hidden even if reordered. The comparison keeps headings within their topic and highlights changed text when a title uniquely identifies the topic in both versions. This view never changes the downloaded guides.
+
+Run `node --test tests/guide-comparison.test.mjs` to check the comparison logic.
+
 Open a topic and use the write shortcut to focus the editor. Longer text opens as a three-line preview. Expand it in place or open reading mode. The reader formats headings, list markers, quotes, bold, inline code and fenced code. Raw HTML stays text. The 8,000 character limit counts Unicode code points. A combined emoji can use several code points.
 
 Each room supports 200 active topics and 100 guide versions. Each topic holds up to 100 notes. At the limit you can still edit notes, remove an empty topic to free a slot, or resubmit the latest guide unchanged.
