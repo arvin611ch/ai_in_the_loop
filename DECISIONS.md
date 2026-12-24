@@ -279,6 +279,12 @@ This entry does not verify the outgoing steward's LINE post.
 
 No pull request was open during this term, and no commit on any branch is dated between 2026-12-07 and 2026-12-13 (Taipei time). There was nothing to review or merge. This entry was written on 2026-12-24 from the GitHub record. It does not claim that a LINE handover took place.
 
+## 2026-11-30 — Steward turn: 蕭群恩 (first term, 2026-11-30 – 2026-12-06)
+**Open PRs:** [#16](https://github.com/arvin611ch/ai_in_the_loop/pull/16) at the start of the term
+**Acknowledged by incoming steward:** not recorded at the time
+
+[#16](https://github.com/arvin611ch/ai_in_the_loop/pull/16), the steward's own CP2 evidence update, was the only pull request open when the term began. C.W. Arvin Chiang [approved 2394b09](https://github.com/arvin611ch/ai_in_the_loop/pull/16#pullrequestreview-6103308876) on 2026-11-29. 王祥麟, the alternate for the steward's own PRs, merged it as [f676191](https://github.com/arvin611ch/ai_in_the_loop/commit/f676191) at 00:03 on 2026-11-30. Its final head was fbc843a. No other pull request was opened, and no other commit on any branch is dated between 2026-11-30 and 2026-12-06 (Taipei time). There was nothing else to review or merge. This entry was written on 2026-12-24 from the GitHub record. It does not claim that a LINE handover took place.
+
 ## 2026-12-21 — Keep the notes behind a published conclusion (pending team review)
 
 Jackson8787 requested that readers be able to revisit the reasoning behind each guide without changing the four-step demo. The proposed guide keeps the conclusion visible and lets readers expand notes or just the flagged ones. The publication stores a copy so later edits cannot change an older version. Earlier publications lack that history, so the reader says so. This uses more storage and keeps past text accessible to room members. A live lookup would be cheaper but could show the wrong reasoning for an old conclusion. This builds on #33 and preserves its Markdown summary.
