@@ -92,7 +92,7 @@ Open a topic and use the write shortcut to focus the editor. Longer text opens a
 
 Each room supports 200 active topics and 100 guide versions. Each topic holds up to 100 notes. At the limit you can still edit notes, remove an empty topic to free a slot, or resubmit the latest guide unchanged.
 
-Publishing the same guide again returns the current version. A changed title, conclusion, source, reviewer or disagreement flag can produce a new snapshot after confirmation. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
+Republishing returns the current version when both the guide text and the saved notes are unchanged. A changed title, conclusion, source, reviewer, disagreement flag or note can produce a new snapshot after confirmation. The comparison panel checks only the guide text, so two versions with different notes can show identical text. The Worker shows the room's serialized storage estimate and warns at 85 percent of its 12 MB application limit. This does not guarantee that every deployment can handle a 12 MB payload.
 
 ## Export a room
 

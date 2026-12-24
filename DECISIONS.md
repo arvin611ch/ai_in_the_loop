@@ -288,3 +288,18 @@ No pull request was open during this term, and no commit on any branch is dated 
 ## 2026-12-21 — Keep the notes behind a published conclusion (pending team review)
 
 Jackson8787 requested that readers be able to revisit the reasoning behind each guide without changing the four-step demo. The proposed guide keeps the conclusion visible and lets readers expand notes or just the flagged ones. The publication stores a copy so later edits cannot change an older version. Earlier publications lack that history, so the reader says so. This uses more storage and keeps past text accessible to room members. A live lookup would be cheaper but could show the wrong reasoning for an old conclusion. This builds on #33 and preserves its Markdown summary.
+
+## 2026-12-24 — Steward handover: 王祥麟 → 簡惟捷
+
+**Open PRs:** [#24](https://github.com/arvin611ch/ai_in_the_loop/pull/24), [#36](https://github.com/arvin611ch/ai_in_the_loop/pull/36), [#39](https://github.com/arvin611ch/ai_in_the_loop/pull/39) at noon, Taipei time.
+**Acknowledged by incoming steward:** yes, 2026-12-24. 簡惟捷 announced the takeover in LINE at 12:00 and listed these three PRs. Sean’s [written handover](https://github.com/arvin611ch/ai_in_the_loop/pull/39) listed seven open PRs. Four (#33, #34, #35 and #38) merged before noon. 簡惟捷 recalls that around noon Sean told him the handover sheet was ready and asked him to review it.
+
+**Second shift.** 簡惟捷 handled the two teammates’ PRs. Arvin served as alternate for #36, authored by 簡惟捷, under the December 20 rotation.
+
+- 15:15. 簡惟捷 [approved Sean’s revision](https://github.com/arvin611ch/ai_in_the_loop/pull/39#pullrequestreview-6492613160) at 9acd426 after [requesting changes](https://github.com/arvin611ch/ai_in_the_loop/pull/39#pullrequestreview-6482090040). The revision separated local trial merges from GitHub merges and identified which export test covered invitation codes in activity events.
+- 15:24. 簡惟捷 merged #24 (b5bed33) and #39 (16bc694). The guide comparison kept topic headings and highlighted edits. The earlier approvals on #24 covered fbf4b8c and af73391. Its final head was e2d2f5d.
+- 15:26. 簡惟捷 requested Arvin’s review of #36 after integrating main at 60cae01. The integration kept #24’s comparison panel alongside the saved notes and flagged disagreements.
+- 17:46–17:48. Arvin [approved 60cae01](https://github.com/arvin611ch/ai_in_the_loop/pull/36#pullrequestreview-6494317665) and merged #36 as [1e6e438](https://github.com/arvin611ch/ai_in_the_loop/commit/1e6e43838f6ea1dc512ceedc7e3ce17a882e9aaf). His review flagged the author checklist and a README omission. 簡惟捷 confirmed his read of 60cae01 after the merge and asked Codex to tick that item. The README now explains why editing a note can produce a new version with identical guide text.
+- 18:53. A fresh clone of 1e6e438 served the demo locally. All 38 Python, 25 Worker and 8 other JavaScript tests passed, along with the Chrome collaboration checks. [CI on main](https://github.com/arvin611ch/ai_in_the_loop/actions/runs/51558990838) passed. This verifies the merged source. The December 21 presentation used a separate build.
+
+**AI assistance:** OpenAI Codex ran the local checks and drafted the record and README clarification. The shift log was compiled the same evening from GitHub, the incoming steward’s LINE message and the test output.
